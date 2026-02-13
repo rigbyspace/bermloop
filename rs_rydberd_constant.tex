@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\newfontfamily\greekfont{Segoe UI This}
+\newcommand{\koppa}{\text{\greekfont ϙ}}
+
+% --- DOCUMENT GEOMETRY AND SPACING ---
+\geometry{margin=.4in}
+\setstretch{1.2}
+
+% --- THEOREM AND DEFINITION STYLES (FROM MASTER DOCUMENT) ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{law}{Law}[section]
+
+% --- GLOBAL FORMATTING ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{\textbf{RigbySpace Derivation of the Rydberg Constant and Spectral Series}\\
+\large A Discrete Theory of Atomic Structural Stability}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document derives the Rydberg constant and spectral equation from the first principles of RigbySpace Dynamics. We model the atom not as a continuous system governed by classical mechanics, but as a stable barycentric cycle whose energy levels correspond to quantized states of structural potential. The derivation proceeds by defining the principal quantum number as the rank of the state's structural entropy, where a stability constraint enforces a quadratic relationship between energy and rank. We define the discrete Rydberg constant as an explicit rational pair derived from the fundamental structural properties of the particle and the vacuum coupling constant. This framework provides a deterministic, integer-only explanation for atomic spectral lines, where energy transitions are identified with changes in the structural complexity of a discrete state.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Ontological Prerequisites and RS Atom Model}
+
+The derivation relies strictly on the foundational ontology established in the RigbySpace Master Reference. We first review the necessary primitives and then define the structural model of the atom.
+
+\subsection{Fundamental Definitions from RigbySpace}
+
+\begin{definition}[Explicit Rational Pair]
+A valid physical state is an unreduced integer pair $s = (n, d) \in \mathbb{Z} \times \mathbb{Z}$ where $d \neq 0$. The integer $n$ represents magnitude history, and $d$ represents inertial basis or geometric capacity. No simplification or reduction by common factors is permitted.
+\end{definition}
+
+\begin{definition}[Discrete Rank]
+For an integer $m \ge 0$, define its rank $\rho(m)$ as the integer corresponding to its structural depth via doubling thresholds. The set of possible ranks is $\{0, 1, 2, \dots\}$.
+\end{definition}
+
+\begin{definition}[Structural Entropy]
+The Structural Entropy of a state $s=(n,d)$ is identified with the rank of its denominator: $H(s) := \rho(d)$.
+\end{definition}
+
+\begin{definition}[Vacuum Resolution Frequency]
+The energy of a physical process is identified with the Vacuum Resolution Frequency ($\Omega_{\text{vac}}$), which is the integer count of vacuum generator applications required to balance a specific structural tension.
+\end{definition}
+
+\subsection{The RS Atom Model: A Stable Barycentric Cycle}
+
+In RigbySpace, a bound atomic state is defined as a stable barycentric cycle. This cycle represents a state of equilibrium between the particle's internal structural potential and the surrounding vacuum field. The atom is modeled as a central projective matter state coupled to a linear vacuum field.
+
+\begin{definition}[Principal Quantum Number]
+The principal quantum number $n$ of an atomic state is defined as the rank of the state's structural potential (mass level): $n = \rho(H(s)) \in \mathbb{Z}_{\ge 1}$. A higher value of $n$ represents a higher level of structural complexity in the system.
+\end{definition}
+
+\subsection{The Energetic Transition: Structural Relaxation}
+
+An energetic transition, corresponding to the emission or absorption of a photon, is a change in the structural complexity of the atom. When an atom transitions from a high-complexity state ($n_i$) to a low-complexity state ($n_f$), it releases excess structural tension. The released energy ($\Delta E$) is defined as the Vacuum Resolution Frequency ($\Omega_{\text{vac}}$) required to balance the difference in structural potential between the two states.
+
+\section{Derivation of the Discrete Rydberg Constant}
+
+We derive the discrete Rydberg constant ($R_{RS}$) by defining a fundamental energy level ($E_n$) based on the structural properties of the particle and the coupling constant of the vacuum. The derivation must justify the quadratic relationship between energy and the principal quantum number.
+
+\subsection{The Structural Potential Constraint}
+
+The existence of discrete energy levels $E_n$ is a direct consequence of the Stability Constraint within the RS framework. For a bound state to be stable, the structural tension generated by its internal components must be balanced by the vacuum's capacity to resolve that tension. We define the energy level $E_n$ as the structural potential of a state with principal quantum number $n$.
+
+\begin{proposition}[Quadratic Structural Decay]
+For a stable atomic state with principal quantum number $n$, its structural potential $E_n$ is inversely proportional to the square of $n$.
+\end{proposition}
+
+\begin{proof}
+The proof relies on the relationship between structural complexity (rank) and the energy required for resolution.
+\begin{enumerate}
+    \item We define the structural potential as a function of the principal quantum number $n$, where $n = \rho(H(s))$. The stability of state $n$ requires a balance between inward structural tension and outward vacuum resolution.
+    \item The total structural tension required to maintain the state scales with the structural complexity. A transition in standard theory is defined by a change in energy $E \propto 1/r^2$. The principal quantum number $n$ corresponds to a discrete structural scale or rank. We define a discrete characteristic length $L_n$ proportional to the principal quantum number $n$.
+    \item We model the energy level $E_n$ as inversely proportional to the square of this structural length scale: $E_n \propto 1/L_n^2$. As the principal quantum number $n$ increases, the structural scale expands, and the required potential decreases quadratically with $n$. This establishes the relationship $E_n \propto 1/n^2$ in the discrete structural domain.
+\end{enumerate}
+\end{proof}
+
+\subsection{The Constant of Proportionality}
+
+The constant of proportionality, or the Rydberg constant $R_{RS}$, must be an explicit rational pair derived from fundamental RS primitives. The components required are the particle's mass, charge, and the vacuum coupling constant.
+
+\begin{definition}[Discrete Rydberg Constant $R_{RS}$]
+The discrete Rydberg constant $R_{RS} = (n_R, d_R)$ is an explicit rational pair defined by the following structural relation:
+\[ R_{RS} := \alpha_{\text{lat}}^2 \boxplus m_{RS} \]
+where $\alpha_{\text{lat}}$ is the Lattice Coupling Constant (Master Reference, Section 13.3) and $m_{RS}$ is the mass level of the particle. The squared nature of $\alpha_{\text{lat}}$ reflects the quadratic nature of the stability constraint derived above.
+\end{definition}
+
+\begin{theorem}[RS Rydberg Equation]
+The energy released during a transition from state $n_i$ to state $n_f$ is defined as the required vacuum resolution frequency $\Delta \Omega_{vac}$, which is given by:
+\[ \Delta \Omega_{vac} = R_{RS} \boxplus \left( \left(1, n_i^2\right) \oplus \left(-1, n_f^2\right) \right) \]
+\end{theorem}
+
+\begin{proof}
+We express the transition energy as the difference in structural potential between the two states. The structural potential $E_n$ is defined by the stability constraint as proportional to $1/n^2$, where $1/n^2$ is represented as the Explicit Rational Pair $(1, n^2)$.
+
+\begin{enumerate}
+    \item **Potential Difference:** The difference in potential between initial state $n_i$ and final state $n_f$ is expressed by the Mediant Addition operator $\oplus$ on the corresponding structural potential pairs: $E_i \oplus (-E_f) = (1, n_i^2) \oplus (-1, n_f^2)$.
+    \item **Energy Normalization:** The constant of proportionality $R_{RS}$ acts as the scaling factor for this difference. We apply the Standard Addition operator $\boxplus$ to combine the constant with the potential difference. The result is the total energy released: $\Delta \Omega_{vac} = R_{RS} \boxplus ( (1, n_i^2) \oplus (-1, n_f^2) )$.
+\end{enumerate}
+This derivation expresses the full spectral series entirely within the integer arithmetic of RigbySpace.
+\end{proof}
+
+\section{Glossary of Translated Concepts}
+
+We provide a precise translation of standard physical terms to their RigbySpace counterparts.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.42\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth}}
+\textbf{Continuum Concept} & \textbf{RigbySpace Ontic Structure}\\ \hline
+Energy Levels & Quantized states of Structural Entropy rank $n = \rho(H(s))$\\
+Principal Quantum Number $n$ & Structural rank $n = \rho(H(s))$\\
+Rydberg Constant $R_{\infty}$ & Discrete Rydberg Constant $R_{RS} = \alpha_{\text{lat}}^2 \boxplus m_{RS}$\\
+Spectral Transition $\Delta E$ & Change in Vacuum Resolution Frequency $\Delta \Omega_{vac}$\\
+Electron Mass $m_e$ & Mass level $m_L = \rho(d)$ or Imbalance Ledger $||\koppa||$\\
+Fine-Structure Constant $\alpha$ & Lattice Coupling Constant $\alpha_{\text{lat}}$\\
+\end{longtable}
+
+\section{Conclusion}
+
+The Rydberg constant and spectral equation are derived as deterministic consequences of structural integrity within the discrete, integer-only framework of RigbySpace Dynamics. The observed energy levels are not based on continuous quantum numbers, but on the quantized rank of a state's structural potential. The quadratic dependency of the energy levels arises from a necessary balance between structural tension and resolution frequency in a discrete system. The resulting discrete Rydberg constant and equation provide an axiomatic explanation for atomic spectral lines that is fully consistent with a deterministic ontology.
+
+\end{document}

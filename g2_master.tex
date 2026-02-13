@@ -1,0 +1,1212 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- STANDARD & ROBUST PREAMBLE ---
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% --- TIKZ LIBRARIES ---
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, backgrounds, decorations.markings}
+
+% --- DOCUMENT GEOMETRY AND SPACING ---
+\geometry{margin=.4in}
+\setstretch{1.2}
+
+% --- THEOREM AND DEFINITION STYLES ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+% --- PYTHON CODE LISTING STYLE ---
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,               
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% --- GLOBAL FORMATTING ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+
+\begin{document}
+\part{Physical Interpretation of State Structures}
+%=========================================================
+
+\section{Emergent Physical Primitives}
+
+\subsection{State Attribute Correspondence}
+While the ontic primitives remain the unreduced integer tuples, a consistent mapping to descriptive physical attributes clarifies the framework's connection to phenomenology. A state's primary attributes are Magnitude ($M$), History ($H$), and Orientation ($\Theta$), which are not independent primitives but are defined as direct functions of the underlying integer components. For a linear state $s=(n,d)\in S_L$, this correspondence is exact: Magnitude is the history component $n$, History is the structural entropy of the inertial basis $H(s)=\rho(d)$, and Orientation is its phase label. These are not new objects but labels for existing structural properties.
+
+\subsection{Decoupling of Causal Index and Physical Duration}
+The framework maintains a strict decoupling between the universal, ordered succession of transformations and the duration experienced by a specific state. The Causal Index $k \in \mathbb{Z}_{\ge 0}$ is the absolute, monotonic counter of lawful operations. Physical Duration $T$, as defined by the duration functional $T(\{s_k\})$, is an emergent property contingent upon the state's structural entropy. A state accumulates physical duration if and only if its History component is non-zero ($H(s) = \rho(d) > 0$). A trajectory with persistently zero History evolves along the causal index but accrues zero physical duration.
+
+\subsection{Energy as Dynamical Cost}
+Energy is not a scalar property intrinsic to a state but is identified with the dynamical cost of a process. As defined in the master axioms, the Vacuum Resolution Frequency $\Omega_{\mathrm{vac}}$ is the integer count of vacuum operations required to balance a structural tension. This count is the ontic correlate of energy. It is a measure of the system's response to interaction, not a quantity possessed by an isolated object.
+
+\section{The Particle Spectrum from State Configuration}
+
+\subsection{Theorem: The Photon as the Numerical ZERO}
+The fundamental particle identified as the photon is uniquely represented by the linear state $s_\gamma = (0,1) \in S_L$.
+
+\textbf{Proof.} The properties of the state $(0,1)$ are analyzed against the defined physical attributes.
+\begin{enumerate}
+    \item \textbf{Zero Mass-Level.} The mass-level is defined as $m_L(s) = \rho(d)$. For $s_\gamma=(0,1)$, $m_L(s_\gamma) = \rho(1) = 0$ by the definition of the rank function. The state possesses the minimal non-zero inertial mass $m_I=1$ but has a mass-level of zero.
+    \item \textbf{Null-Duration Propagation.} Physical duration accumulates only when the History component $H(s)=\rho(d)$ is greater than zero. For $s_\gamma$, $H(s_\gamma)=0$. Consequently, the indicator function in the duration functional $T(\{s_k\})=\sum \mathbf{1}_{H(s_k)>0}$ is always zero. The state traverses the causal index $k$ without accruing any physical duration $T$. This formally recovers the property of propagation along a null-like path.
+    \item \textbf{Energy Mediation.} Although the magnitude component $n=0$, the state can participate in a coupled interaction (e.g., via the reciprocal $\psi$) that induces a structural tension in the system. The resolution of this tension requires a non-zero Vacuum Resolution Frequency ($\Omega_{\mathrm{vac}}>0$). The state thus functions as a mediator of energy without possessing intrinsic magnitude or mass-level.
+\end{enumerate}
+The state $(0,1)$ is the sole state in $S_L$ that satisfies these three structural conditions.
+
+\subsection{Theorem: The Neutrino as the Minimal Massive State}
+The fundamental particle identified as the neutrino corresponds to the class of linear states possessing the minimal non-zero mass-level, $m_L=1$.
+
+\textbf{Proof.} Following the Mass Gap theorem (P1), the smallest positive integer value for the mass-level is 1.
+\begin{enumerate}
+    \item \textbf{Minimal Mass-Level.} A state $s=(n,d)$ has $m_L(s)=1$ if and only if $\rho(d)=1$. By definition of the rank function, this condition is satisfied for any inertial basis $d$ such that $T_1 \le d < T_2$, which is $2 \le d < 4$. The simplest neutrino states are therefore those with an inertial basis of $d=2$ or $d=3$.
+    \item \textbf{Duration Accumulation.} For any such state, the History component is $H(s)=\rho(d)=1$. The indicator function $\mathbf{1}_{H>0}$ is therefore always unity. Such a state accumulates one unit of physical duration $T$ for every one unit of causal index $k$. It represents the minimal rate of duration accumulation for any history-bearing state.
+    \item \textbf{Structural Constraint on Interaction.} The state's position at the floor of the massive spectrum imposes severe constraints on its interactions. Any transformation that would decrease its rank to 0 would constitute annihilation of its mass-level. Its stability is therefore tied to transformations that preserve or minimally alter its rank, a structural property that manifests phenomenologically as weak interaction.
+\end{enumerate}
+
+\subsection{Corollary: The Particle Hierarchy as a Rank Hierarchy}
+The fundamental particles are classified by their History component, $H=m_L=\rho(d)$. The mass spectrum is a direct reflection of the discrete spectrum of the integer-valued rank function.
+\begin{itemize}
+    \item $H=0$: Massless gauge bosons (e.g., the photon).
+    \item $H=1$: Minimal massive leptons (e.g., the neutrino).
+    \item $H>1$: Higher-mass particles, whose greater structural depth (rank) admits more complex interaction pathways.
+\end{itemize}
+
+\section{Wave-Particle Duality as a History-Dependent Regime}
+
+\subsection{Theorem: Duality as a Structural Transition}
+Wave-like behavior corresponds to the dynamical regime where a state's History component is zero ($H=0$). Particle-like behavior corresponds to the regime where the History component is non-zero ($H>0$).
+
+\textbf{Proof.} The distinction arises from the informational content of the state. A trajectory is a sequence of states on the universal causal graph.
+\begin{enumerate}
+    \item \textbf{Wave Regime ($H=0$).} A state with zero structural entropy, such as the photon $s_\gamma$, does not increment its physical duration $T$. Its inertial basis $d$ does not carry a structure that records the history of its transformations in a cumulative way. Lacking a unique, recorded trajectory between its emission and absorption, the state's evolution is not localized to a single path. This path delocalization, an absence of distinguishing historical information, is the ontological basis for interference phenomena.
+    \item \textbf{Particle Regime ($H>0$).} A state with non-zero structural entropy possesses an inertial basis $d$ whose rank $\rho(d)$ is a record of its structural history. Each transformation that alters $d$ is registered. This accumulation of a unique, ordered history localizes the state to a specific trajectory on the causal graph. The existence of this recorded path is the origin of classical particle behavior.
+\end{enumerate}
+The phenomenon described as "wavefunction collapse" is hereby identified with the physical process of a state undergoing a transformation from an $H=0$ regime to an $H>0$ regime upon interaction. The acquisition of a non-zero History component marks the transition from delocalized, wave-like propagation to localized, particle-like existence.
+
+%=========================================================
+\part{Gravitational Dynamics as an Informational Constraint}
+%=========================================================
+
+\section{Formal Correspondence with Continuum Gravity}
+
+The phenomenon of gravitation is not introduced as a fundamental force but emerges as a necessary consequence of the conservation of information within the discrete algebraic structure. The core concepts of General Relativity find direct, formal analogues in the ontic primitives of the framework, as established in the following correspondence.
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}lp{0.65\textwidth}@{}}
+\toprule
+\textbf{Continuum Primitive} & \textbf{Rigbyspace Ontic Structure} \\
+\midrule
+\textbf{Stress-Energy Tensor ($T_{\mu\nu}$)} & The \textbf{Structural Entropy} of a state, $S(s) = \rho(d)$. This integer-valued function quantifies the information density or complexity encoded in the state's causal history (its inertial basis $d$). \\
+\addlinespace
+\textbf{Einstein Tensor ($G_{\mu\nu}$)} & The \textbf{Phase Viscosity Drift}, $D(N) = \sum \sigma(\tau_k)$. This integer sum represents the aggregate structural tension, or failure of phase closure, over a complete evolutionary cycle, manifesting as a torsion in the system's trajectory. \\
+\addlinespace
+\textbf{Spacetime Metric ($g_{\mu\nu}$)} & The integer structure of the \textbf{Boost Transformation}. The preservation of the Interval functional $I(E)$ under this transformation defines the discrete equivalent of a metric structure. \\
+\addlinespace
+\textbf{Cosmological Constant ($\Lambda$)} & The structural pressure exerted by the \textbf{minimal non-zero inertial basis}, $d=1$. This corresponds to the photon field ($H=0$), which represents the irreducible structural floor of the vacuum. \\
+\bottomrule
+\end{tabular}
+\caption{Translation dictionary mapping the conceptual primitives of General Relativity to their formal, discrete counterparts in Rigbyspace.}
+\end{table}
+
+\section{The Field Constraint as an Information Conservation Law}
+
+The discrete analogue of the Einstein Field Equation is not a geometric axiom but a derivable theorem that enforces informational consistency. It mandates a direct and necessary relationship between the generation of structural information (mass-energy) and the resulting geometric torsion of the system's trajectory (curvature).
+
+\begin{lemma}[Complexity Growth Regimes]
+The growth rate of Structural Entropy, $\Delta S(s) = \Delta\rho(d)$, is determined by the operative arithmetic regime.
+\begin{enumerate}
+    \item \textbf{Mediant Regime ($\oplus$):} For a sequence of states $s_{k+1}=s_k \oplus s_{\text{op}}$, the rank growth is minimal, bounded by $\rho(d_{k+1}) \le \max(\rho(d_k), \rho(d_{\text{op}}))+1$, which is characteristic of near-logarithmic growth over time.
+    \item \textbf{Standard Regime ($\boxplus$):} For a sequence of states $s_{k+1}=s_k \boxplus s_{\text{op}}$, the rank growth is substantial, bounded by $\rho(d_{k+1}) \le \rho(d_k) + \rho(d_{\text{op}})+1$, which is characteristic of linear or super-linear growth.
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=0.9]
+    \draw[->] (0,0) -- (7,0) node[right] {Causal Index ($k$)};
+    \draw[->] (0,0) -- (0,5) node[above] {Structural Entropy $S(s) = \rho(d)$};
+    
+    \draw[thick, red!80!black, domain=0.01:6.5, samples=100] plot (\x, {ln(\x*2+1)/ln(1.5)}) node[right, font=\tiny, black] {Mediant Regime ($\oplus$): Minimal Growth};
+    
+    \draw[thick, blue!80!black, dashed] (0,0) -- (6,4.5) node[right, font=\tiny, black] {Standard Regime ($\boxplus$): Substantial Growth};
+    
+    \node at (3.5,-0.7) {\footnotesize Comparison of Entropy Generation Rates};
+\end{tikzpicture}
+\caption{A geometric representation of the distinct entropy growth rates under the two arithmetic regimes. Massive interactions ($\boxplus$) are the primary source of the structural information that induces gravitational effects.}
+\end{figure}
+
+This lemma establishes that significant information, in the form of structural entropy, is generated almost exclusively by massive interactions under Standard Arithmetic. This generated information must be accounted for in the system's global dynamics.
+
+\begin{theorem}[The Rigbyspace Field Constraint]
+For any stable, closed evolutionary cycle, the net Phase Viscosity Drift, $D(N)$, is directly proportional to the total change in Structural Entropy, $\Delta S_{\text{total}}$, accumulated by the states within that cycle.
+\[ D(N) \propto \Delta S_{\text{total}} \]
+\end{theorem}
+
+\textbf{Proof Sketch.} A system with zero net change in structural entropy follows an ideal, closed phase trajectory, resulting in $D(N)=0$. The introduction of massive interactions ($\boxplus$) generates new structural entropy ($\Delta S_{\text{total}} > 0$). This new information must be embedded into the system's state. This embedding manifests as a persistent residual displacement in the phase return map, preventing ideal closure. The sum of these displacements is precisely the drift $D(N)$. Therefore, the magnitude of the trajectory's torsion is a necessary consequence of, and is proportional to, the amount of information generated.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=1.3, >=Stealth]
+    \coordinate (A) at (0.5,1.0);
+    \coordinate (D) at (6.5,3.5);
+    
+    \draw[step=1cm, gray!10, very thin] (-0.5,-0.5) grid (7,4.5);
+    \draw[->, gray!80] (-0.2,0) -- (7,0) node[right, font=\tiny] {Causal Evolution};
+    \draw[->, gray!80] (0,-0.2) -- (0,4.5) node[above, font=\tiny] {State Configuration};
+
+    \draw[dashed, gray!60, line width=1pt] (A) -- (D) node[midway, below, sloped, font=\footnotesize] {Inertial Path ($\Delta S = 0$, $D(N)=0$)};
+
+    \draw[ultra thick, blue!80!black, tension=0.8] plot [smooth] coordinates {(A) (2.0,3.5) (4.5,1.5) (D)};
+    
+    \draw[->, red!80, thick] (2.0,2.25) -- (2.0,3.4) node[midway, left, font=\tiny, black] {$\sigma(\tau_1)>0$};
+    \draw[->, red!80, thick] (4.5,2.75) -- (4.5,1.6) node[midway, right, font=\tiny, black] {$\sigma(\tau_2)<0$};
+
+    \fill (A) circle (1.5pt) node[below left] {$s_0$};
+    \fill (D) circle (1.5pt) node[above right] {$s_k$};
+    
+    \node[draw=blue!20, fill=blue!5, rounded corners, font=\scriptsize, align=center] at (3.5,0.2) {
+        \textbf{Field Constraint:} Path Torsion ($D(N)=\sum \sigma$) is mandated by \\ 
+        Historical Information Generation ($\Delta S_{\text{total}} = \sum \Delta \rho(d)$).
+    };
+\end{tikzpicture}
+\caption{A visualization of the Field Constraint. An inertial trajectory (gray, dashed) corresponds to a process with no net information gain. An interacting trajectory (blue, solid) generates structural entropy, which forces a deviation from the inertial path. The cumulative deviation, or drift ($D(N)$), is the manifestation of curvature.}
+\end{figure}
+
+%=========================================================
+\part{Discrete Wave Mechanics and the Iso-Tension Constraint}
+%=========================================================
+
+\section{Ontological Mapping of Quantum Mechanical Primitives}
+The formalism of continuum quantum mechanics, with its reliance on Hilbert spaces and complex analytic functions, is here demonstrated to be a descriptive convenience rather than an ontological necessity. Each of its core primitives is shown to correspond to a specific, constructive, integer-based structure within the Rigbyspace framework.
+
+\subsection{The Wavefunction as a Barycentric Cycle}
+The wavefunction, $\Psi(x,t)$, is not a complex-valued probability amplitude field. Instead, it is identified with a stable \textbf{Barycentric Structure}, an ordered triple of coupled states, $B = (\Sigma_E, \Sigma_M, \Sigma_R)$, which form a limit cycle under the system's deterministic evolution laws. This triadic cycle, corresponding to the phases of Emission, Memory, and Return, constitutes the discrete dynamical attractor that defines a particle's state at a given locus. The stability of this integer cycle is the ontological basis for the quantization and stability of quantum states.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[>=Stealth, thick]
+    \coordinate (coordE) at (0,0);
+    \coordinate (coordM) at (2.2,-2);
+    \coordinate (coordR) at (-2.2,-2);
+
+    \node (E) at (coordE) [circle, draw=blue!80, fill=blue!5, minimum size=1.2cm] {$\Sigma_E$};
+    \node (M) at (coordM) [circle, draw=blue!80, fill=blue!5, minimum size=1.2cm] {$\Sigma_M$};
+    \node (R) at (coordR) [circle, draw=blue!80, fill=blue!5, minimum size=1.2cm] {$\Sigma_R$};
+
+    \draw[->, blue!80!black] (E.south east) to [bend left=20] node[midway, right, font=\tiny] {Interaction} (M.north west);
+    \draw[->, blue!80!black] (M.south west) to [bend left=20] node[midway, below, font=\tiny] {Propagation} (R.south east);
+    \draw[->, blue!80!black] (R.north west) to [bend left=20] node[midway, left, font=\tiny] {Restoration} (E.south west);
+\end{tikzpicture}
+\caption{The Barycentric Structure as a discrete state cycle. The stability of this triadic attractor is the ontic foundation of a quantum eigenstate, replacing the continuum wavefunction.}
+\end{figure}
+
+\subsection{Temporal Evolution as Vacuum Resolution Frequency}
+The time evolution operator of standard quantum mechanics, represented by $i\hbar\partial_t$, is formally replaced by the \textbf{Reciprocal Resolution Frequency}, $\omega_\lambda$. This is the integer count of vacuum generator applications (e.g., $\lambda$) required to resolve the metric suspensions induced by the matter dynamics over one complete barycentric cycle. The imaginary unit $i$ finds its physical origin in the action of the transformative reciprocal operator $\psi$, whose component-exchanging nature constitutes a discrete symplectic rotation. The frequency $\omega_\lambda$ is therefore the measure of the vacuum's linear, restorative response to the non-linear evolution of the matter state.
+
+\subsection{The Laplacian as Projective Curvature}
+The spatial kinetic energy term, represented by the Laplacian operator $\nabla^2$, measures the local curvature of the wavefunction. In Rigbyspace, this corresponds to the \textbf{Projective Curvature}, $\kappa(P)$, an integer-valued quantity. For a projective state $P=(X,Y,Z)\in S_P$ evolving to $P'$ under a matter transformation, the curvature measures the deviation from linear evolution. A primary form is given by:
+\[ \kappa(P) := X' - 2X \]
+This integer quantity represents the structural tension inherent in the spatial configuration of the state, the discrete analog of potential energy.
+
+\section{The Iso-Tension Constraint as a Stability Condition}
+A stable bound state, or quantum eigenstate, is a configuration that persists through causal evolution. Within this framework, such stability requires a precise balance between the disruptive structural tension generated by the matter state's spatial configuration and the restorative capacity of the vacuum's temporal evolution.
+
+\begin{axiom}[Iso-Tension Balance]
+A barycentric structure is stable if and only if the net structural tension, summed over a complete cycle, vanishes modulo the cycle capacity $N^2$. The spatial tension, proportional to the Projective Curvature $\kappa(P)$, must be dynamically balanced by the temporal tension, proportional to the Resolution Frequency $\omega_\lambda$.
+\end{axiom}
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=1.2]
+    \draw[fill=gray!20] (0,0) -- (-0.4,-0.6) -- (0.4,-0.6) -- cycle;
+    \draw[ultra thick, gray!80] (-2.5,0.05) -- (2.5,0.05);
+    \node (K) [draw, fill=red!10, minimum size=1cm, anchor=south] at (-1.8,0.05) {$\kappa(P)$};
+    \node (W) [draw, fill=blue!10, minimum size=1cm, anchor=south] at (1.8,0.05) {$\omega_\lambda$};
+    \node at (-1.8, 1.3) [font=\scriptsize, align=center] {Spatial Tension \\ (Polynomial)};
+    \node at (1.8, 1.3) [font=\scriptsize, align=center] {Temporal Tension \\ (Linear)};
+    \node at (0, -1.2) [font=\footnotesize, align=center, draw, dashed, inner sep=5pt] {
+        \textbf{Stability Condition:} \\
+        Rank of Spatial Tension $\approx$ Rank of Temporal Tension
+    };
+\end{tikzpicture}
+\caption{A schematic of the Iso-Tension Constraint. Stability requires the balancing of the polynomial-growth spatial tension ($\kappa$) and the linear-growth temporal resolution frequency ($\omega$). This balance is achieved when their respective structural complexities (ranks) are matched.}
+\end{figure}
+
+\begin{theorem}[The Discrete Schrödinger Constraint]
+A barycentric wave structure forms a stable bound state if and only if the discrete ranks of its projective curvature magnitude and its temporal resolution frequency satisfy the relation:
+\[ \rho(|\kappa(P)|) - 1 \le \rho(\omega_\lambda) \le \rho(|\kappa(P)|) + 1 \]
+\end{theorem}
+\textbf{Proof Sketch.} The proof arises from the distinct scaling properties of the system's generators. (1) Matter generators produce polynomial growth in state components, yielding a Projective Curvature $\kappa(P)$ whose magnitude scales non-linearly. (2) Vacuum generators produce linear, additive growth. To balance a curvature of magnitude $|\kappa(P)|$, the vacuum requires a number of resolution steps $\omega_\lambda$ on the order of $|\kappa(P)|$. (3) For the two processes to remain locked in a stable cycle, their structural complexities, as measured by the rank function $\rho$, must match. An imbalance where $\rho(|\kappa(P)|) \gg \rho(\omega_\lambda)$ implies the spatial deformation outpaces the vacuum's ability to restore it, leading to collapse. The reverse, $\rho(\omega_\lambda) \gg \rho(|\kappa(P)|)$, implies the vacuum over-resolves the state, leading to delocalization. Stability thus requires $\rho(|\kappa(P)|) \approx \rho(\omega_\lambda)$, with the $\pm 1$ margin accounting for the discrete, integer nature of the rank function. This identity is the discrete, structural homolog of the Schrödinger equation.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (6,0) node[right, font=\tiny] {Rank of Curvature, $\rho(\kappa)$};
+    \draw[->] (0,0) -- (0,6) node[above, font=\tiny] {Rank of Frequency, $\rho(\omega)$};
+    
+    \fill[green!10] (1,0) -- (6,5) -- (6,6) -- (5,6) -- (0,1) -- cycle;
+    \draw[dashed, gray] (0,0) -- (6,6) node[pos=0.8, sloped, above, font=\tiny] {Ideal Balance Line};
+    
+    \draw[red!40, thin] (0,1) -- (5,6);
+    \draw[red!40, thin] (1,0) -- (6,5);
+    
+    \node at (3.5,3.5) [font=\tiny, rotate=45] {Zone of Stability};
+    \node at (1,4) [font=\tiny, color=red] {Delocalization};
+    \node at (4.5,1.5) [font=\tiny, color=red] {Collapse};
+\end{tikzpicture}
+\caption{The stability zone for discrete eigenstates in the rank-space of curvature and frequency. Stable solutions must lie within the band defined by the Discrete Schrödinger Constraint.}
+\end{figure}
+
+\section{Fine Structure as Residual Arithmetic Torsion}
+
+\begin{theorem}[Structural Origin of the Lamb Shift]
+The Iso-Tension Constraint ensures stability at the level of discrete rank. However, exact closure of a barycentric cycle requires the integer sum of tensions to vanish modulo the cycle capacity $N^2$. If this sum is a non-zero integer remainder, $\Delta_\lambda$, this residual torsion must be absorbed by the vacuum generator, altering the cycle period. The resulting deterministic frequency shift between two states with different internal curvature distributions but identical rank is the discrete origin of radiative corrections such as the Lamb Shift.
+\end{theorem}
+\textbf{Interpretation.} This result replaces the concept of stochastic vacuum fluctuations with a deterministic, arithmetic non-closure. Two barycentric cycles may be degenerate under the coarse measure of rank, but differ in their integer remainder $\Delta_\lambda$. This difference in their arithmetic fine structure produces a calculable, finite shift in their respective cycle frequencies. The Lamb shift is therefore not a quantum electrodynamic oddity, but a direct consequence of the system's underlying integer arithmetic.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=0.7, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}]
+    \draw[step=1, gray!10, thin] (-4,-4) grid (4,4);
+    \draw[->, gray] (-4.5,0) -- (4.5,0) node[right, font=\tiny] {$n_x$};
+    \draw[->, gray] (0,-4.5) -- (0,4.5) node[above, font=\tiny] {$n_y$};
+    \draw[thick, blue, postaction={decorate}] (3,0) .. controls (3,3) and (1,3) .. (0,2) .. controls (-1,1) and (-3,1) .. (-3,0) .. controls (-3,-3) and (-1,-3) .. (0,-2) .. controls (1,-1) and (3,-1) .. (3,0);
+    \foreach \p in {(3,0), (0,2), (-3,0), (0,-2)} \filldraw[blue!60!black] \p circle (2.5pt);
+    \node at (2,2) [font=\tiny, blue] {Stable Attractor $\mathcal{A}$};
+    \node at (-2,-2) [font=\tiny, red] {Residual Torsion $\Delta_\lambda$};
+    \draw[->, red, dashed, thick] (0,-2) -- (0.5,-2.5);
+\end{tikzpicture}
+\caption{A phase-space representation of a discrete eigenstate as a closed attractor in the integer lattice. The residual torsion $\Delta_\lambda$ represents a small, deterministic drift from perfect closure, which manifests as a fine-structure energy shift.}
+\end{figure}
+
+\section{Formal Verification Procedure}
+The logical necessity of the Iso-Tension Constraint can be demonstrated through a constructive procedure that operates solely on the integer primitives. This procedure validates that the rank equality emerges as a necessary condition for magnitude balance, without circular reasoning.
+
+\textbf{Procedure.}
+\begin{enumerate}
+    \item Initialize a projective state $P_0 \in S_P$.
+    \item Evolve $P_0$ to $P_1$ via one application of an admissible matter generator.
+    \item Compute the integer Projective Curvature $\kappa = P_1.X - 2P_0.X$ and its discrete rank, $\rho(|\kappa|)$.
+    \item Simulate the vacuum response by applying the linear accumulator $\lambda$ to a base state $(1,1)$ until its magnitude component exceeds or equals $|\kappa|$. The number of applications is the Resolution Frequency $\omega_\lambda$.
+    \item Compute the discrete rank of this frequency, $\rho(\omega_\lambda)$.
+    \item Verify that the condition $|\rho(|\kappa|) - \rho(\omega_\lambda)| \le 1$ holds.
+\end{enumerate}
+The following formal algorithm specifies this verification.
+
+\begin{lstlisting}[language=Python, caption={Formal Integer-Based Verification of the Iso-Tension Constraint}]
+def constructive_magnitude(x):
+    if x > 0: return x
+    if x < 0: return -x
+    return 0
+
+def discrete_rank(m):
+    mag = constructive_magnitude(m)
+    if mag == 0: return 0
+    k = 0;
+    threshold = 1
+    while True:
+        next_thresh = threshold * 2
+        if mag < next_thresh: return k
+        threshold = next_thresh
+        k += 1
+
+class ProjectiveState:
+    def __init__(self, X, Y, Z):
+        self.X, self.Y, self.Z = int(X), int(Y), int(Z)
+
+def matter_generator_B(P):
+    X, Y, Z = P.X, P.Y, P.Z
+    A = Y*Y;
+    B = 4*X*A; C = 8*A*A
+    D = 3*X*X + 1*Z*Z 
+    X3 = 2*Y*D*D - 2*B
+    Y3 = D*(B - X3) - C
+    Z3 = 8*Y*Y*Y*Z*Z*Z
+    return ProjectiveState(X3, Y3, Z3)
+
+# Formal Verification Procedure
+P0 = ProjectiveState(1, 1, 1)
+P1 = matter_generator_B(P0)
+    
+kappa = P1.X - 2 * P0.X
+mag_kappa = constructive_magnitude(kappa)
+rank_kappa = discrete_rank(kappa)
+    
+# Vacuum response simulation
+vac_n = 1; vac_d = 1;
+omega = 0
+while vac_n < mag_kappa:
+    vac_n += vac_d # Application of accumulator lambda
+    omega += 1
+    
+rank_omega = discrete_rank(omega)
+constraint_satisfied = constructive_magnitude(rank_kappa - rank_omega) <= 1
+\end{lstlisting}
+
+%=========================================================
+\part{Relativistic Wave Mechanics and the Dirac Constraint}
+%=========================================================
+
+\section{The Structural Necessity of First-Order Evolution}
+The stability of matter within a discrete, non-linear dynamical system imposes severe constraints on the form of its evolution laws. While non-relativistic stability is achieved through the Iso-Tension Constraint, the introduction of matter generators with polynomial growth characteristics necessitates a further structural limitation to prevent catastrophic complexity divergence. A second-order evolution law, acting on the multiplicative structure of matter transformations, would induce a super-exponential increase in the magnitude of state components. This, in turn, causes the structural entropy, or rank $\rho(d)$, to diverge, exceeding any finite structural capacity of the system. This unbounded growth constitutes a "rank explosion," a condition of terminal instability. Therefore, any stable, interacting matter state must evolve under a first-order law that linearizes the accumulation of structural complexity, resolving tension at each causal step.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (6,0) node[right, font=\footnotesize] {Causal Index ($k$)};
+    \draw[->] (0,0) -- (0,5) node[above, font=\footnotesize] {Structural Entropy $\rho(d)$};
+    
+    \draw[thick, blue] (0,0) -- (5.5,1.5) node[right, font=\footnotesize] {First-Order Evolution (Stable Rank Growth)};
+    
+    \draw[thick, red, domain=0:1.7, samples=50] plot (\x, {\x*\x*\x}) node[above, font=\footnotesize] {Rank Explosion};
+    
+    \node at (3,4) [draw, dashed, font=\footnotesize, align=center, fill=white] {Second-Order Evolution on Polynomial Generators \\ Induces Unbounded Rank Divergence};
+\end{tikzpicture}
+\caption{A representation of rank divergence. A stable, first-order evolution maintains linear or sub-linear growth in structural entropy. A second-order law applied to the non-linear matter generators results in a divergent, non-physical trajectory.}
+\end{figure}
+
+\section{Formal Correspondence with the Dirac Ontology}
+The primitives of the continuum Dirac theory are systematically replaced by discrete, constructive objects. This mapping is not an analogy but a formal identification of the underlying structural realities.
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}lp{0.65\textwidth}@{}}
+\toprule
+\textbf{Dirac Primitive} & \textbf{Rigbyspace Ontic Structure} \\
+\midrule
+\textbf{Dirac Spinor ($\Psi$)} & A \textbf{Coupled State}, an ordered pair of linear states $\Psi = (S_A, S_B)$ where $S_A, S_B \in S_L$. The two channels represent the distinct, coupled phases of a single barycentric cycle, providing the structural basis for interference. \\
+\addlinespace
+\textbf{Gamma Matrices ($\gamma^\mu$)} & The integer matrix representations of the fundamental operators acting on the coupled state space. These include the transformative reciprocal $\psi$ and permutation operators that generate the required sign-flips and component exchanges to maintain chiral symmetry. \\
+\addlinespace
+\textbf{Mass Term ($m$)} & The \textbf{Mass-Gap} condition, $m_L = \rho(d) \ge 1$. Mass is not a scalar parameter but the structural property that enables the coupling between the two chiral channels of the coupled state, transforming propagation into a stable, self-interacting cycle. \\
+\bottomrule
+\end{tabular}
+\caption{Translation dictionary mapping the conceptual primitives of the Dirac equation to their formal, discrete counterparts.}
+\end{table}
+
+\section{Derivation of the Discrete Dirac Constraint}
+The Dirac Constraint emerges as the fundamental law governing the stability of a massive particle. It is an expression of information conservation, ensuring that the structural torque generated by self-interaction is perfectly balanced by a restorative symplectic flux.
+
+\begin{definition}[Structural Tension and Chirality]
+For a state evolving through a sequence of configurations, the structural tension $\tau$ is the integer cross-determinant of successive state components, e.g., $\tau_k = n_k d_{k+1} - n_{k+1} d_k$. This quantity is strictly antisymmetric under permutation of the sequence, providing a rigorous definition of chirality. A positive tension ($\tau > 0$) corresponds to a right-handed orientation, while a negative tension ($\tau < 0$) corresponds to a left-handed orientation.
+\end{definition}
+
+\begin{theorem}[The Discrete Dirac Constraint]
+A massive particle, represented by a Coupled State, is stable if and only if the symplectic flux, mediated by the transformative reciprocal operator $\psi$, exactly balances the structural torque generated by the internal matter dynamics at each causal step. This requires that the sum of the structural tensions across the coupled channels vanishes.
+\[ \tau_A(k) + \tau_B(k) = 0 \quad \forall k \]
+\end{theorem}
+\textbf{Proof Sketch.} A massive particle is a stable, closed cycle under the matter generators. These generators induce a non-linear evolution, creating a structural tension or torque at each step. If this torque were to accumulate within a single channel, the state's rank would diverge. Stability requires a mechanism to resolve this tension at the same rate it is generated. The transformative reciprocal $\psi$ acts as a symplectic twist on the Coupled State, swapping components between the channels. This action inverts the orientation of the torque relative to the evolving structure. For the cycle to remain closed and stable, the torque generated in one channel must be precisely cancelled by the anti-torque in the other. This condition of perfect chiral symmetry, enforced by the action of $\psi$, is the Discrete Dirac Constraint. It is the conservation law that permits a high-frequency, self-interacting process to persist as a stable particle.
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[>=Stealth, node distance=2cm]
+    \coordinate (s1coord) at (0,0);
+    \coordinate (s2coord) at (3,0);
+    \node (s1) at (s1coord) [draw, rectangle, rounded corners, thick, align=center, minimum width=2.5cm, fill=white] {Channel A \\ $(n_A, d_A)$};
+    \node (s2) at (s2coord) [draw, rectangle, rounded corners, thick, align=center, minimum width=2.5cm, fill=white] {Channel B \\ $(n_B, d_B)$};
+    
+    \coordinate (midpoint) at ($(s1.south)!0.5!(s2.south)$);
+    \node (twist) at (midpoint) [yshift=-1.5cm, circle, draw, thick, fill=blue!10, inner sep=5pt] {$\psi$};
+    
+    \node (s1_next) at (s1coord) [yshift=-3cm, draw, rectangle, dashed, align=center] {$(d_B, n_A)$};
+    \node (s2_next) at (s2coord) [yshift=-3cm, draw, rectangle, dashed, align=center] {$(d_A, n_B)$};
+
+    \draw [->, thick] (s1) -- (twist);
+    \draw [->, thick] (s2) -- (twist);
+    \draw [->, thick] (twist) -- (s1_next) node [midway, left, font=\tiny] {Symplectic Flux};
+    \draw [->, thick] (twist) -- (s2_next) node [midway, right, font=\tiny] {Structural Torque};
+    
+    \draw [<->, bend left=45, thick, gray] (s1) to node [above, black, font=\footnotesize] {Chiral Symmetry: $\tau_A + \tau_B = 0$} (s2);
+\end{tikzpicture}
+\caption{A visualization of the action of the transformative reciprocal $\psi$ on a Coupled State. The operator mediates a symplectic flux between the two chiral channels, ensuring that the structural torque generated by matter interaction is perfectly balanced, a condition required for stability.}
+\end{figure}
+
+\section{Spin as an Emergent Structural Property}
+Within this framework, spin ceases to be an abstract, postulated quantum number and becomes a direct, observable property of the state's chiral dynamics.
+
+\begin{definition}[Spin Orientation]
+For a Coupled State, the spin orientation is defined by the sign of the structural tension in a designated reference channel. A state is designated "spin-up" if its reference channel exhibits positive tension ($\tau>0$) and "spin-down" if it exhibits negative tension ($\tau<0$). A spin-flip operation is any transformation, such as a channel permutation, that inverts the sign of this tension. This provides a deterministic, mechanistic basis for the spin degree of freedom.
+\end{definition}
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[scale=1.2, >=Stealth]
+    \coordinate (A) at (-1.5,0);
+    \coordinate (B) at (1.5,0);
+    \fill (A) circle (2pt) node[left] {Channel A};
+    \fill (B) circle (2pt) node[right] {Channel B};
+    
+    \draw[thick, blue!80, ->] (A) arc (180:0:1.5cm) node[midway, above] {$\tau > 0$ (Spin-Up)};
+    \draw[thick, red!80, ->] (B) arc (0:-180:1.5cm) node[midway, below] {$\tau < 0$ (Spin-Down)};
+    
+    \node at (0,0) [font=\footnotesize, draw, fill=gray!5] {Chiral Orientation};
+\end{tikzpicture}
+\caption{A schematic of spin orientation as the sign of the structural tension. The two opposing chiralities of the coupled channels form a balanced pair, with the sign of the tension in a given channel defining its spin state.}
+\end{figure}
+
+%=========================================================
+\part{Discrete Electrodynamics as an Informational Conservation Law}
+%=========================================================
+
+\section{Ontological Mapping of Electrodynamic Primitives}
+The laws of electromagnetism are demonstrated to be necessary consequences of the system's algebraic structure, serving as bookkeeping identities for the conservation of structural information. The fundamental primitives of electrodynamic theory are hereby formally identified with specific ontic structures and their dynamics within the Rigbyspace framework.
+
+\begin{definition}[The Electric Field as Longitudinal Tension]
+The \textbf{Electric Field}, $E$, is identified with the \textbf{Longitudinal Structural Tension}, $\tau_L$. This integer-valued quantity measures the structural stress generated along the primary axis of a state's evolution, corresponding to the rate of change of its magnitude history. It is the direct manifestation of the force required to alter a state's informational content.
+\end{definition}
+
+\begin{definition}[The Magnetic Field as Transverse Tension]
+The \textbf{Magnetic Field}, $B$, is identified with the \textbf{Transverse Structural Tension}, $\tau_T$. This tension is induced orthogonally to the direction of primary evolution by the action of the transformative reciprocal operator, $\psi$, on a coupled state. It represents the structural torque generated by the symplectic exchange of a state's magnitude and inertial basis components.
+\end{definition}
+
+\begin{figure}[hbt!]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.2]
+    \draw[->, gray!50, dashed] (0,0) -- (4,0) node[right] {Causal Index ($k$)};
+    \draw[->, blue, very thick] (1,0) -- (3,0) node[midway, below] {$E \equiv \tau_L$};
+    \draw[->, red, very thick] (3,0) -- (3,1.5) node[midway, right] {$B \equiv \tau_T$};
+    \draw[->, purple, thick] (1,0) -- (3,1.5) node[midway, above left, font=\footnotesize] {Total Structural Tension};
+    \fill (1,0) circle (1.5pt) node[below left] {$s_k$};
+    \fill (3,0) circle (1.5pt) node[below right] {$s_{k+1}$};
+  \end{tikzpicture}
+  \caption{A geometric representation of the decomposition of total structural tension into its longitudinal (Electric) and transverse (Magnetic) components. The transverse component arises from a rotation in the structural phase space mediated by $\psi$.}
+\end{figure}
+
+\begin{definition}[Charge and Current as Magnitude Dynamics]
+\textbf{Electric Charge}, $q$, is identified with the unreduced integer \textbf{Magnitude Source}, $n$, of a linear state $(n,d)$. A state with $n \neq 0$ is a source of structural entropy generation. \textbf{Electric Current}, $J$, is identified with \textbf{Mediant Geodesic Flow}, the propagation of magnitude source $n$ under the action of the Mediant Addition operator ($\oplus$), representing charge transport without massive interaction.
+\end{definition}
+
+\section{Derivation of the Maxwellian Constraints from First Principles}
+The four classical laws of electromagnetism are derived here as theorems demonstrating the consistency requirements for information flow on the discrete state lattice.
+
+\subsection{Gauss's Law for Electricity: The Source Constraint}
+\begin{theorem}
+The total flux of Longitudinal Structural Tension ($\tau_L$) emanating from any closed region of the state space is proportional to the total Magnitude Source ($n$) contained within that region.
+\end{theorem}
+\textbf{Proof.} A non-zero Magnitude Source ($n>0$) is the primitive definition of charge. Any interaction involving such a state via Standard Arithmetic ($\boxplus$) necessarily increases the system's total structural entropy ($\Delta\rho(d) > 0$). According to the Rigbyspace Field Constraint, this generation of new structural information must induce a corresponding structural tension in the state's local environment. This tension, directed along the evolutionary path, is the Longitudinal Tension, or Electric Field. A region with zero net magnitude source ($\sum n = 0$) cannot generate a net tension flux, as this would imply the existence of un-sourced curvature, violating the Field Constraint. Therefore, the total flux of $\tau_L$ is a direct and necessary measure of the enclosed source magnitude $n$.
+
+\subsection{Gauss's Law for Magnetism: The Closure Constraint}
+\begin{theorem}
+The total flux of Transverse Structural Tension ($\tau_T$) through any closed surface is identically zero.
+\end{theorem}
+\textbf{Proof.} The Transverse Structural Tension (Magnetic Field) is defined as the tension induced by the `ψ` operator acting on a coupled state $(S_A, S_B)$. As established in the derivation of the Dirac Constraint, the action of `ψ` is perfectly antisymmetric. The transverse tension induced in channel A is equal and opposite to that induced in channel B: $\tau_A(k) = - \tau_B(k)$. Since transverse tension is only ever generated in these matched, anti-symmetric pairs, the sum of all transverse tensions over any region or closed cycle must be identically zero.
+\[ \sum_{\text{cycle}} \tau_T = \sum_{\text{cycle}} (\tau_A + \tau_B) = \sum_{\text{cycle}} (\tau_A - \tau_A) = 0. \]
+The non-existence of magnetic monopoles is therefore not an empirical observation but a necessary consequence of the algebraic structure of the transformative reciprocal operator.
+
+\subsection{Faraday's and Ampere-Maxwell's Laws: The Dynamic Coupling Constraint}
+\begin{theorem}
+A change in Transverse Tension (Magnetic Field) over a causal step necessarily induces a rotational Longitudinal Tension (Electric Field), and, conversely, a change in Longitudinal Tension or a flow of Magnitude Source (Current) necessarily induces a rotational Transverse Tension.
+\end{theorem}
+\textbf{Proof.} These two laws are symmetric and inseparable facets of the `ψ` operator's information-preserving action on a coupled state. Let the state at causal index $k$ be $(S_A, S_B) = ((n_A, d_A), (n_B, d_B))$. After one application of `ψ`, the state at $k+1$ is $((d_B, n_A), (d_A, n_B))$.
+\begin{enumerate}
+    \item \textbf{Faraday's Law:} A change in the "magnetic" channel's inertial basis over time, $\Delta d_B$, represents a time-varying Magnetic Field. After the `ψ` operation, this changing component $d_B$ becomes the new magnitude of the "electric" channel: $n_A(k+1) = d_B(k)$. A time-varying $d_B$ thus directly causes a time-varying $n_A$. A change in magnitude, $\Delta n_A$, constitutes a Longitudinal Tension ($\tau_L$), or Electric Field. Thus, a changing Magnetic Field induces an Electric Field.
+    \item \textbf{Ampere-Maxwell Law:} A change in the "electric" channel's magnitude, $\Delta n_A$, represents either a Current or a time-varying Electric Field. After the `ψ` operation, this changing component $n_A$ becomes the new inertial basis of the "magnetic" channel: $d_B(k+1) = n_A(k)$. A time-varying $n_A$ thus directly causes a time-varying $d_B$. This change in the inertial basis of the magnetic channel is the definition of an induced Transverse Tension ($\tau_T$), or Magnetic Field.
+\end{enumerate}
+These two effects are simultaneous and reciprocal consequences of the single, discrete component-swapping action of `ψ`. They are the fundamental constraints required to ensure that structural information is conserved during relativistic propagation.
+
+\begin{figure}[hbt!]
+  \centering
+  \begin{tikzpicture}[>=Stealth, box/.style={draw, minimum width=2.2cm, minimum height=0.8cm, align=center, font=\small}]
+    \node[box] (A) at (0,1.5) {Channel A\\$(n_A, d_A)$};
+    \node[box] (B) at (0,0) {Channel B\\$(n_B, d_B)$};
+    \node[circle, draw, fill=gray!10] (psi) at (3,0.75) {$\psi$};
+    \node[box] (An) at (6,1.5) {Channel A'\\$(d_B, n_A)$};
+    \node[box] (Bn) at (6,0) {Channel B'\\$(d_A, n_B)$};
+    \draw[->, thick, blue] (A.east) -- (psi);
+    \draw[->, thick, blue] (B.east) -- (psi);
+    \draw[->, thick, red] (psi) -- (An.west);
+    \draw[->, thick, red] (psi) -- (Bn.west);
+  \end{tikzpicture}
+  \caption{A schematic of the component exchange mediated by the transformative reciprocal. This single, discrete operation is the structural origin of the coupling between electric and magnetic phenomena, simultaneously enforcing Faraday's Law and the Ampere-Maxwell Law.}
+\end{figure}
+
+%=========================================================
+\part{Mathematical Foundations of Unreduced Dynamics and Convergence}
+%=========================================================
+
+\section{The Algebra of Unreduced Pairs and Mediant Ordering}
+The entire framework is built upon the rejection of equivalence classes in favor of unreduced integer pairs, which retain the full causal history of a state. This necessitates a formal algebra based on integer operations alone.
+
+\begin{definition}[Explicit Rational Pair, ERP]
+A state is an ordered pair $(n,d) \in \mathbb{Z} \times \mathbb{Z}_{>0}$, designated as an Explicit Rational Pair. No assumption of coprimality is imposed, and no reduction by common divisors is permitted. The pair $(2,2)$ is a physically and mathematically distinct entity from $(1,1)$, possessing a higher structural entropy.
+\end{definition}
+
+\begin{definition}[Cross-Determinant Ordering]
+For two ERPs, $a=(n_a, d_a)$ and $b=(n_b, d_b)$, the ordering is defined by the integer cross-determinant, previously defined as $\Delta_{\times}(a,b)$. We state the ordering relation explicitly:
+\[ a < b \iff n_a d_b < n_b d_a \]
+This provides a total ordering on the ERPs without recourse to division or real-valued comparison.
+\end{definition}
+
+\section{Constructive Proof of Convergence via Nested Intervals}
+The convergence of a dynamical cycle to an irrational barycenter is proven here through a constructive, integer-only method that completely avoids the machinery of real analysis. This serves as the framework's foundational proof of stability.
+
+\begin{definition}[Interval Width]
+The width of an interval defined by two ERPs $a=(n_a,d_a)$ and $b=(n_b,d_b)$ is not a real number but an unreduced rational pair itself, defined by the cross-determinant and the product of denominators:
+\[ W(a,b) := (n_b d_a - n_a d_b, d_a d_b) = (\Delta_{\times}(a,b), d_a d_b) \]
+\end{definition}
+
+\begin{theorem}[Contraction of Interval Width]
+Let an interval be defined by $[a,b]$. The sub-intervals formed by the mediant, $[a, a \oplus b]$ and $[a \oplus b, b]$, have strictly smaller widths than the parent interval. The numerator of the width, $\Delta_{\times}(a,b)$, is preserved, while the denominator strictly increases. This guarantees that a recursive process of subdivision by mediants will cause the interval width to contract. For a process that remains within the interval, this forces convergence.
+\end{theorem}
+\textbf{Interpretation.} This theorem is the cornerstone of the framework's claim to be independent of the continuum. It provides a deterministic, integer-based mechanism that guarantees convergence. The process does not "approach a limit"; rather, the bounding integer-defined interval is demonstrably contracted by a deterministic procedure until its width is below any possible resolution. This is the structural reality of convergence.
+
+\section{Spectral Analysis and the Pell Equation Connection}
+While the constructive proof is foundational, spectral analysis of the cycle's net transformation matrix provides a powerful tool for verification. It connects the discrete dynamics to the integer structures underlying the phenomenological constants.
+
+\begin{theorem}[Integer Spectral Properties of Cycles]
+Any finite, periodic sequence of primitive operators has a net transformation represented by an integer matrix $M$. The dynamics of the cycle are governed by the integer coefficients of its characteristic polynomial, $\det(M - \kappa I) = \kappa^2 - T\kappa + D = 0$, where $T = \mathrm{tr}(M)$ and $D = \det(M)$. For cycles constructed to correspond to a phenomenological constant "$\sqrt{N}$", the integers $T$ and $D$ will be precisely those derived from a fundamental integer solution $(x,y)$ to the Pell equation $x^2 - Ny^2 = D$.
+\end{theorem}
+\textbf{Interpretation.} This establishes a direct, constructive path from an integer-diophantine relation (Pell's equation) to the required algebraic structure of the integer matrix ($T, D$) that governs the stable oscillation. The roots of the characteristic polynomial, while not used directly in the system's evolution, describe the exponential growth rate of the integer components of the states and the algebraic structure of the multi-phase oscillatory pattern. The system's evolution is driven entirely by the integer matrix $M$; the spectral properties are a descriptive language for the resulting behavior.
+
+\section{Canonical Constructive Derivations of Foundational Constants}
+The following examples, drawn from the detailed appendices of the source material, demonstrate the constructive process for generating the phenomenological constants as attractors of simple, deterministic integer cycles.
+
+\subsection{The Golden Ratio: The Simplest Attractor}
+This constant, which an external observer would label $\phi$, emerges from the simplest possible recursive cycle, involving a single operator.
+\begin{enumerate}
+    \item \textbf{Operator Sequence:} The cycle consists of the repeated application of a single operator, the `step` or `Aggregate Transform` ($\eta$), which adds the second component to the first and then swaps them: $\eta(n,d) = (n+d, n)$.
+    \item \textbf{Matrix Representation:} This single-step cycle is represented by the integer matrix $M_\phi = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$.
+    \item \textbf{Spectral Analysis:} The characteristic polynomial is $\det(M_\phi - \kappa I) = (1-\kappa)(-\kappa) - 1 = \kappa^2 - \kappa - 1 = 0$. The integer coefficients $(T=1, D=-1)$ govern the dynamics.
+    \item \textbf{Emergent Behavior:} Iterating this operation on an initial state like $(1,1)$ generates the sequence of unreduced Fibonacci pairs: $(2,1), (3,2), (5,3), \dots$. The ratio of the integer components of these states, $n_k/d_k$, forms a sequence whose barycenter is the phenomenological mask known as the Golden Ratio.
+\end{enumerate}
+
+\subsection{The Square Root of Two: A Two-Phase Cycle}
+This constant emerges from a minimal 2-step integer cycle, demonstrating a slightly more complex oscillatory structure.
+\begin{enumerate}
+    \item \textbf{Operator Sequence:} The cycle is defined by the alternating application of the `accumulator` ($\lambda$) and the `step` ($\eta$):
+    \begin{itemize}
+        \item Phase 1: $\lambda(n,d) = (n+d, d)$
+        \item Phase 2: $\eta(n,d) = (n+d, n)$
+    \end{itemize}
+    \item \textbf{Matrix Representation:} The net transformation over one full cycle is given by the matrix product $M_{\sqrt{2}} = \eta \circ \lambda$:
+    \[ M_{\sqrt{2}} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix} \]
+    \item \textbf{Spectral Analysis:} The characteristic polynomial is $\det(M_{\sqrt{2}} - \kappa I) = (1-\kappa)^2 - 2 = \kappa^2 - 2\kappa - 1 = 0$. The integer coefficients $(T=2, D=-1)$ correspond to the fundamental solution $(x=1, y=1)$ of the Pell equation $x^2 - 2y^2 = -1$.
+    \item \textbf{Emergent Behavior:} Iterating this 2-step cycle generates a sequence of unreduced pairs. The ratios of the states after an even number of steps cluster around the barycenter an observer would label "$\sqrt{2}$". The ratios of states after an odd number of steps cluster around a different barycenter, "$\sqrt{2}+1$". The constant is thus one phase of a stable, two-phase rational oscillation.
+\end{enumerate}
+
+\section{Derivation of the Square Root of 3 ($\sqrt{3}$)}
+
+The convergence to $\sqrt{3}$ is achieved through a 3-step cycle combining the Aggregate and Linear transforms.
+
+\subsection{The Operator Sequence}
+The cycle is defined by the sequence:
+\begin{enumerate}
+    \item \textbf{Aggregate ($\eta$):} $\eta(p,q) = (p+q, p)$.
+    \item \textbf{Aggregate ($\eta$):} Apply again.
+    \item \textbf{Linear ($\lambda$):} $\lambda(p,q) = (p+q, q)$.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The matrix is $M_{\sqrt{3}} = H \cdot H \cdot L$:
+
+\begin{equation}
+M_{\sqrt{3}} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{3}} - \kappa I) = (2-\kappa)^2 - 3 = \kappa^2 - 4\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 2 \pm \sqrt{3}$. The dominant eigenvalue is $\kappa_1 = 2 + \sqrt{3}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{3}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 2 - (2+\sqrt{3}) & 3 \\ 1 & 2 - (2+\sqrt{3}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-\sqrt{3}p + 3q = 0 \implies 3q = \sqrt{3}p \implies \frac{p}{q} = \frac{3}{\sqrt{3}} = \sqrt{3}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, every node/.style={transform shape}]
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.5cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick, shorten >=2pt, shorten <=2pt]
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {State $(p+q, p)$};
+    \node[state] (S3) at (4, -2) {State $(2p+q, p+q)$};
+    \node[state] (S4) at (0, -2) {State $(2p+3q, p+2q)$};
+
+    \draw[arrow] (S1) -- node[midway, above] {$\eta$} (S2);
+    \draw[arrow] (S2) -- node[midway, right] {$\eta$} (S3);
+    \draw[arrow] (S3) -- node[midway, below] {$\lambda$} (S4);
+    \draw[arrow] (S4) -- node[midway, left] {Cycle} (S1);
+    
+    \node[draw=none, align=center] at (2, -3.5) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (2p+3q, p+2q)$};
+\end{tikzpicture}
+\end{center}
+
+\section{Derivation of the Square Root of 5 ($\sqrt{5}$)}
+
+The convergence to $\sqrt{5}$ requires a symmetric cycle derived from the fundamental Pell solution $(9, 4)$ for the equation $x^2 - 5y^2 = 1$. The integer constraints necessitate a longer operator sequence than the previous cases, reflecting the higher structural entropy of the state.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 5-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply the Linear Transform twice.
+    \[ \lambda^2(p, q) = (p+2q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \[ \psi(p, q) = (q, p) \]
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply the Linear Transform four times.
+    \[ \lambda^4(p, q) = (p+4q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply the Linear Transform twice.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The elementary matrices are $L^k = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$ and $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. The cycle matrix $M_{\sqrt{5}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{5}} = L^2 \cdot S \cdot L^4 \cdot S \cdot L^2 = \begin{pmatrix} 9 & 20 \\ 4 & 9 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{5}} - \kappa I) = (9-\kappa)^2 - 80 = \kappa^2 - 18\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 9 \pm \sqrt{80} = 9 \pm 4\sqrt{5}$. The dominant eigenvalue is $\kappa_1 = 9 + 4\sqrt{5}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{5}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 9 - (9+4\sqrt{5}) & 20 \\ 4 & 9 - (9+4\sqrt{5}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-4\sqrt{5}p + 20q = 0 \implies 20q = 4\sqrt{5}p \implies 5q = \sqrt{5}p \implies \frac{p}{q} = \frac{5}{\sqrt{5}} = \sqrt{5}$.
+\end{enumerate}
+
+This confirms that the cycle generates a rational sequence converging exactly to $\sqrt{5}$, governed by the eigenvalue $9+4\sqrt{5}$.
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.2cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\footnotesize]
+
+    % Nodes
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {State $(p', q')$};
+    \node[state] (S3) at (8, 0) {State $(p'', q'')$};
+    \node[state] (S4) at (8, -2.5) {State $(p''', q''')$};
+    \node[state] (S5) at (4, -2.5) {State $(p'''', q'''')$};
+    \node[state] (S6) at (0, -2.5) {State $(9p+20q, \dots)$};
+
+    % Arrows
+    \draw[arrow] (S1) -- node[label] {$\lambda^2$} (S2);
+    \draw[arrow] (S2) -- node[label] {$\psi$} (S3);
+    \draw[arrow] (S3) -- node[label] {$\lambda^4$} (S4);
+    \draw[arrow] (S4) -- node[label] {$\psi$} (S5);
+    \draw[arrow] (S5) -- node[label] {$\lambda^2$} (S6);
+    \draw[arrow] (S6) -- node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (9p+20q, 4p+9q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{5}$ demonstrates the necessity of symmetric operator sequences for odd-period continued fractions. The standard period is $[4]$, but the corresponding matrix would yield a shifted limit. By wrapping the core period with symmetric Linear Transforms ($L^2 - S L^4 S - L^2$), we construct a matrix that aligns perfectly with the Pell solution $(9, 4)$, forcing the system to oscillate around the true irrational axis.
+
+\section{Derivation of the Square Root of 7 ($\sqrt{7}$)}
+
+The convergence to $\sqrt{7}$ utilizes a symmetric sequence derived from the Pell solution $(8, 3)$ for the equation $x^2 - 7y^2 = 1$. The sequence is notably longer due to the structure of the continued fraction period $[2; 1, 1, 1, 4]$, requiring multiple intermediate swaps to maintain integer integrity.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 9-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{7}}$ is the product:
+\begin{equation}
+M_{\sqrt{7}} = L^2 \cdot S \cdot L \cdot S \cdot L \cdot S \cdot L \cdot S \cdot L^2 = \begin{pmatrix} 8 & 21 \\ 3 & 8 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{7}} - \kappa I) = (8-\kappa)^2 - 63 = \kappa^2 - 16\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 8 \pm \sqrt{63} = 8 \pm 3\sqrt{7}$. The dominant eigenvalue is $\kappa_1 = 8 + 3\sqrt{7}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{7}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 8 - (8+3\sqrt{7}) & 21 \\ 3 & 8 - (8+3\sqrt{7}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-3\sqrt{7}p + 21q = 0 \implies 21q = 3\sqrt{7}p \implies 7q = \sqrt{7}p \implies \frac{p}{q} = \frac{7}{\sqrt{7}} = \sqrt{7}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.0cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\scriptsize]
+
+    % Nodes - condensed layout
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^2$)};
+    \node[state] (S3) at (8, 0) {Step 2 ($\psi$)};
+    \node[state] (S4) at (8, -2) {Intermediates...};
+    \node[state] (S5) at (4, -2) {Step 8 ($\psi$)};
+    \node[state] (S6) at (0, -2) {Final ($\lambda^2$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) -- (S4);
+    \draw[arrow] (S4) -- (S5);
+    \draw[arrow] (S5) -- (S6);
+    \draw[arrow] (S6) -- node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -3.5) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (8p+21q, 3p+8q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{7}$ highlights the framework's capacity to handle high-complexity Pell solutions through deterministic integer operations. Despite the length of the operator sequence, the structural integrity of the state is preserved at every step, resulting in a precise convergence to $\sqrt{7}$ governed by the eigenvalue $8+3\sqrt{7}$.
+
+\section{Derivation of the Square Root of 11 ($\sqrt{11}$)}
+
+The convergence to $\sqrt{11}$ is achieved through a symmetric operator cycle derived from the fundamental Pell solution $(10, 3)$ for the equation $x^2 - 11y^2 = 1$. By structuring the cycle to match this solution, we ensure the system oscillates around the exact irrational axis.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 5-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply the Linear Transform three times.
+    \[ \lambda^3(p, q) = (p+3q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \[ \psi(p, q) = (q, p) \]
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply the Linear Transform three times.
+    \[ \lambda^3(p, q) = (p+3q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply the Linear Transform three times.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The elementary matrices are $L^3 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$ and $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. The cycle matrix $M_{\sqrt{11}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{11}} = L^3 \cdot S \cdot L^3 \cdot S \cdot L^3 = \begin{pmatrix} 10 & 33 \\ 3 & 10 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{11}} - \kappa I) = (10-\kappa)^2 - 99 = \kappa^2 - 20\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 10 \pm \sqrt{99} = 10 \pm 3\sqrt{11}$. The dominant eigenvalue is $\kappa_1 = 10 + 3\sqrt{11}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{11}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 10 - (10+3\sqrt{11}) & 33 \\ 3 & 10 - (10+3\sqrt{11}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-3\sqrt{11}p + 33q = 0 \implies 33q = 3\sqrt{11}p \implies 11q = \sqrt{11}p \implies \frac{p}{q} = \frac{11}{\sqrt{11}} = \sqrt{11}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.2cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\footnotesize]
+
+    % Nodes
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^3$)};
+    \node[state] (S3) at (8, 0) {Step 2 ($\psi$)};
+    \node[state] (S4) at (8, -2.5) {Step 3 ($\lambda^3$)};
+    \node[state] (S5) at (4, -2.5) {Step 4 ($\psi$)};
+    \node[state] (S6) at (0, -2.5) {Step 5 ($\lambda^3$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) -- (S4);
+    \draw[arrow] (S4) -- (S5);
+    \draw[arrow] (S5) -- (S6);
+    \draw[arrow] (S6) -- node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (10p+33q, 3p+10q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{11}$ utilizes the symmetric operator sequence $L^3 \cdot S \cdot L^3 \cdot S \cdot L^3$. This structure creates a transformation matrix with trace $20$ and determinant $1$, exactly matching the fundamental solution $(10, 3)$ of the Pell equation $x^2 - 11y^2 = 1$. The system's dynamics are thus locked to the invariant axis defined by $\sqrt{11}$.
+
+\section{Derivation of the Square Root of 13 ($\sqrt{13}$)}
+
+The convergence to $\sqrt{13}$ is derived from the Pell solution $(18, 5)$ for the equation $x^2 - 13y^2 = -1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[3; 1, 1, 1, 1, 6]$.
+
+\subsection{The Operator Sequence}
+The cycle is defined by an 11-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{13}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{13}} = L^3 \cdot (S \cdot L)^4 \cdot S \cdot L^3 = \begin{pmatrix} 18 & 65 \\ 5 & 18 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{13}} - \kappa I) = (18-\kappa)^2 - 325 = \kappa^2 - 36\kappa - 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 18 \pm \sqrt{325} = 18 \pm 5\sqrt{13}$. The dominant eigenvalue is $\kappa_1 = 18 + 5\sqrt{13}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{13}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 18 - (18+5\sqrt{13}) & 65 \\ 5 & 18 - (18+5\sqrt{13}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-5\sqrt{13}p + 65q = 0 \implies 65q = 5\sqrt{13}p \implies 13q = \sqrt{13}p \implies \frac{p}{q} = \frac{13}{\sqrt{13}} = \sqrt{13}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.2cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\footnotesize]
+
+    % Nodes - Abstracted for length
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^3$)};
+    \node[state] (S3) at (8, 0) {Steps 2-10\\($\psi, \lambda, \dots$)\\Intermediates};
+    \node[state] (S4) at (4, -2.5) {Step 11 ($\lambda^3$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) |- (S4);
+    \draw[arrow] (S4) -| node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (18p+65q, 5p+18q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{13}$ demonstrates the power of the framework to generate odd-period Pell solutions. The symmetric operator sequence produces a matrix with trace 36 and determinant -1, corresponding to the fundamental solution $(18, 5)$ of $x^2 - 13y^2 = -1$. This ensures exact convergence to the irrational axis $\sqrt{13}$.
+
+\section{Derivation of the Square Root of 17 ($\sqrt{17}$)}
+
+The convergence to $\sqrt{17}$ is derived from the Pell solution $(33, 8)$ for the equation $x^2 - 17y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 8, 8, \dots]$.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 5-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \[ \lambda^4(p, q) = (p+4q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Octupled ($\lambda^8$):} Apply $\lambda$ eight times.
+    \[ \lambda^8(p, q) = (p+8q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{17}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{17}} = L^4 \cdot S \cdot L^8 \cdot S \cdot L^4 = \begin{pmatrix} 33 & 136 \\ 8 & 33 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{17}} - \kappa I) = (33-\kappa)^2 - 1088 = \kappa^2 - 66\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 33 \pm \sqrt{1088} = 33 \pm 8\sqrt{17}$. The dominant eigenvalue is $\kappa_1 = 33 + 8\sqrt{17}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{17}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 33 - (33+8\sqrt{17}) & 136 \\ 8 & 33 - (33+8\sqrt{17}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-8\sqrt{17}p + 136q = 0 \implies 136q = 8\sqrt{17}p \implies 17q = \sqrt{17}p \implies \frac{p}{q} = \frac{17}{\sqrt{17}} = \sqrt{17}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.2cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\footnotesize]
+
+    % Nodes
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^4$)};
+    \node[state] (S3) at (8, 0) {Step 2 ($\psi$)};
+    \node[state] (S4) at (8, -2.5) {Step 3 ($\lambda^8$)};
+    \node[state] (S5) at (4, -2.5) {Step 4 ($\psi$)};
+    \node[state] (S6) at (0, -2.5) {Step 5 ($\lambda^4$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) -- (S4);
+    \draw[arrow] (S4) -- (S5);
+    \draw[arrow] (S5) -- (S6);
+    \draw[arrow] (S6) -- node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (33p+136q, 8p+33q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{17}$ utilizes the symmetric operator sequence $L^4 \cdot S \cdot L^8 \cdot S \cdot L^4$. This structure creates a transformation matrix with trace $66$ and determinant $1$, exactly matching the fundamental solution $(33, 8)$ of the Pell equation $x^2 - 17y^2 = 1$. The integer constraints are preserved, forcing the eigenvector ratio to align exactly with $\sqrt{17}$.
+
+\section{Derivation of the Square Root of 19 ($\sqrt{19}$)}
+
+The convergence to $\sqrt{19}$ is derived from the Pell solution $(170, 39)$ for the equation $x^2 - 19y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 2, 1, 3, 1, 2, 8]$.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 13-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{19}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{19}} = L^4 S L^2 S L S L^3 S L S L^2 S L^4 = \begin{pmatrix} 170 & 741 \\ 39 & 170 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{19}} - \kappa I) = (170-\kappa)^2 - 28899 = \kappa^2 - 340\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 170 \pm \sqrt{28899} = 170 \pm 39\sqrt{19}$. The dominant eigenvalue is $\kappa_1 = 170 + 39\sqrt{19}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{19}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 170 - (170+39\sqrt{19}) & 741 \\ 39 & 170 - (170+39\sqrt{19}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-39\sqrt{19}p + 741q = 0 \implies 741q = 39\sqrt{19}p \implies 19q = \sqrt{19}p \implies \frac{p}{q} = \frac{19}{\sqrt{19}} = \sqrt{19}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.0cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\scriptsize]
+
+    % Nodes - Abstracted for length
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^4$)};
+    \node[state] (S3) at (8, 0) {Steps 2-12\\Intermediates\\($\psi, \lambda^2, \dots$)};
+    \node[state] (S4) at (4, -2.5) {Step 13 ($\lambda^4$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) |- (S4);
+    \draw[arrow] (S4) -| node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (170p+741q, 39p+170q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{19}$ showcases the robustness of the framework. Even with a complex 13-step operator sequence, the system preserves the integer structure required to generate the fundamental Pell solution $(170, 39)$. The cycle matrix precisely matches the trace and determinant conditions for convergence to the invariant axis defined by $\sqrt{19}$.
+
+\section{Derivation of the Square Root of 22 ($\sqrt{22}$)}
+
+The convergence to $\sqrt{22}$ is derived from the Pell solution $(197, 42)$ for the equation $x^2 - 22y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 1, 2, 4, 2, 1, 8]$.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 13-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{22}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{22}} = L^4 S L S L^2 S L^4 S L^2 S L S L^4 = \begin{pmatrix} 197 & 924 \\ 42 & 197 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{22}} - \kappa I) = (197-\kappa)^2 - 38808 = \kappa^2 - 394\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 197 \pm \sqrt{38808} = 197 \pm 42\sqrt{22}$. The dominant eigenvalue is $\kappa_1 = 197 + 42\sqrt{22}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{22}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 197 - (197+42\sqrt{22}) & 924 \\ 42 & 197 - (197+42\sqrt{22}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-42\sqrt{22}p + 924q = 0 \implies 924q = 42\sqrt{22}p \implies 22q = \sqrt{22}p \implies \frac{p}{q} = \frac{22}{\sqrt{22}} = \sqrt{22}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.0cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\scriptsize]
+
+    % Nodes - Abstracted for length
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^4$)};
+    \node[state] (S3) at (8, 0) {Steps 2-12\\Intermediates\\($\psi, \lambda, \dots$)};
+    \node[state] (S4) at (4, -2.5) {Step 13 ($\lambda^4$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) |- (S4);
+    \draw[arrow] (S4) -| node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (197p+924q, 42p+197q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{22}$ confirms the scalability of the framework. The system accurately models the complexity of the Pell solution $(197, 42)$ through a deterministic 13-step cycle. The exact correspondence between the operator sequence, the matrix eigenvalues, and the target irrational demonstrates the robustness of the Algebra of Explicit Rationals for generating quadratic irrationals of arbitrary complexity.
+
+\section{Derivation of the Square Root of 23 ($\sqrt{23}$)}
+
+The convergence to $\sqrt{23}$ is derived from the Pell solution $(24, 5)$ for the equation $x^2 - 23y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 1, 3, 1, 8]$.
+
+\subsection{The Operator Sequence}
+The cycle is defined by a 9-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{23}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{23}} = L^4 S L S L^3 S L S L^4 = \begin{pmatrix} 24 & 115 \\ 5 & 24 \end{pmatrix}
+\end{equation}
+
+We analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{23}} - \kappa I) = (24-\kappa)^2 - 575 = \kappa^2 - 48\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 24 \pm \sqrt{575} = 24 \pm 5\sqrt{23}$. The dominant eigenvalue is $\kappa_1 = 24 + 5\sqrt{23}$.
+    \item \textbf{Eigenvector and Limit:} Solving $(M_{\sqrt{23}} - \kappa_1 I)\mathbf{v} = 0$:
+    \[ \begin{pmatrix} 24 - (24+5\sqrt{23}) & 115 \\ 5 & 24 - (24+5\sqrt{23}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \]
+    From the first row: $-5\sqrt{23}p + 115q = 0 \implies 115q = 5\sqrt{23}p \implies 23q = \sqrt{23}p \implies \frac{p}{q} = \frac{23}{\sqrt{23}} = \sqrt{23}$.
+\end{enumerate}
+
+\subsection{Visualization of the Cycle}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, every node/.style={transform shape}]
+    % Styles
+    \tikzstyle{state} = [rectangle, draw=black, thick, minimum width=2.0cm, minimum height=1cm, align=center, fill=gray!5]
+    \tikzstyle{arrow} = [->, >=stealth, thick]
+    \tikzstyle{label} = [midway, fill=white, font=\scriptsize]
+
+    % Nodes - Abstracted for length
+    \node[state] (S1) at (0, 0) {State $(p, q)$};
+    \node[state] (S2) at (4, 0) {Step 1 ($\lambda^4$)};
+    \node[state] (S3) at (8, 0) {Steps 2-8\\Intermediates};
+    \node[state] (S4) at (4, -2.5) {Step 9 ($\lambda^4$)};
+
+    % Arrows
+    \draw[arrow] (S1) -- (S2);
+    \draw[arrow] (S2) -- (S3);
+    \draw[arrow] (S3) |- (S4);
+    \draw[arrow] (S4) -| node[label] {Cycle} (S1);
+    
+    % Matrix annotation
+    \node[draw=none, align=center] at (4, -4) {\textbf{Net Transformation:}\\ $(p, q) \xrightarrow{M} (24p+115q, 5p+24q)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Commentary}
+The derivation for $\sqrt{23}$ illustrates the generality of the symmetric palindrome method. By constructing the operator sequence from the coefficients $[4, 1, 3, 1, 4]$, we generate the matrix corresponding to the fundamental Pell solution $(24, 5)$, ensuring exact convergence to $\sqrt{23}$.
+
+
+\section{The Formalism of Singular States and Their Resolution}
+The logical completeness of the framework requires a deterministic procedure for handling states that lack a valid metric basis, which would be singularities in a continuum theory. This procedure is identical to the `ZERO Logic` previously described.
+
+\begin{definition}[The Constraint Vacuum and Suspended States]
+A \textbf{Constraint Vacuum} is a state $(n,0)$ with $n \neq 0$. Any standard arithmetic operation involving a Constraint Vacuum results in a \textbf{Suspended State}, an ordered tuple containing both operands, e.g., $[(n_a, d_a), (n_b, 0)]$, which propagates without change until resolved. This is a "non-event" that does not alter structural history, and the information in the numerator $n_b$ is conserved.
+\end{definition}
+
+\begin{theorem}[Resolution via Transformative Reciprocal]
+A Suspended State is resolved by the application of the transformative reciprocal operator $\psi$. The operator acts on the tuple, exchanging components to restore a valid non-zero denominator to the previously suspended magnitude. For a suspended state $[(n_a, d_a), (n_b, 0)]$, the resolution is:
+\[ \psi((n_a, d_a), (n_b, 0)) \to ((0, n_a), (d_a, n_b)) \]
+This process is deterministic, information-preserving, and prevents any null collapse.
+\end{theorem}
+\end{document}

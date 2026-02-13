@@ -1,0 +1,159 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=1.2in}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\zeroMed}{\mathbf{0}_{M}} 
+\newcommand{\zeroStd}{\mathbf{0}_{S}} 
+
+% Dynamical Operators
+\newcommand{\psiOp}{\psi}       
+\newcommand{\etaOp}{\eta}       
+\newcommand{\lambdaOp}{\lambda} 
+
+% Arithmetic Operators
+\newcommand{\MedAdd}{\mathrm{M}}         
+\newcommand{\RatDiff}{\mathrm{D}}        
+
+% Metric
+\newcommand{\sigmaOp}{\sigma}   
+
+% Relativistic Components
+\newcommand{\TimeInertia}{\mathrm{T}}    
+\newcommand{\SpaceDisp}{\mathrm{X}}      
+\newcommand{\InflDet}{\mathrm{K}}        
+
+\title{The Algebra of Explicit Rationals: Axioms of Unreduced Arithmetic and Vacuum Logic}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We introduce the algebra of Explicit Rational Pairs, a discrete domain where rational numbers are treated not as equivalence classes but as distinct configurational states. We reject the axiom of simplification and the continuum hypothesis, constructing a system where arithmetic history is conserved within the state itself. We define three fundamental dynamical operators: the Aggregate Transform, the Linear Transform, and the Transformative Reciprocal. Furthermore, we formalize a Vacuum Logic to handle arithmetic singularities, distinguishing between Numerical Vacuum and Constraint Vacuum. We prove that operations on Constraint Vacua result in stable Suspended States rather than undefined behavior, establishing a deterministic arithmetic capable of handling singularities through structural preservation.
+\end{abstract}
+
+\section{Introduction}
+
+In classical number theory, the rational numbers are constructed as the quotient field of integer pairs under an equivalence relation. This reduction discards the structural history of the number's formation. We posit that for dynamical systems simulating physical or arithmetic complexity, this loss of information is non-trivial. We therefore construct the domain of Explicit Rationals, where no reduction is performed. In this domain, the denominator serves as a strictly increasing metric of interaction history, which we term Stability Potential. This paper establishes the definitions, operators, and logic required to compute consistently within this unreduced framework, specifically addressing the handling of arithmetic singularities through a conservation law of the numerator.
+
+\section{The Domain of Explicit Rationals}
+
+\subsection{Definition of the Explicit Rational Pair}
+An Explicit Rational Pair is an ordered tuple $(n, d)$ where $n$ and $d$ are integers. The set of all such pairs is denoted by the symbol for Explicit Rationals.
+
+\subsection{Axiom of Structural Equality}
+Two pairs $A$ and $B$ are equal if and only if their components are identical. Equality of value does not imply equality of state. The pairs $(2, 4)$ and $(1, 2)$ are distinct states. While they map to the same value under projection to the rationals, $(2, 4)$ possesses higher entropy than $(1, 2)$. The prime factorization of the components encodes the lineage of the state.
+
+\section{Dual Arithmetic Structures}
+
+The domain supports two distinct arithmetic structures. The choice of arithmetic dictates the identity element and the growth characteristics of the system.
+
+\subsection{Standard Arithmetic}
+This mode corresponds to the standard addition of fractions, representing physical interaction and mass generation. For pairs $A$ and $B$, the sum is defined as the pair consisting of the cross-product sum in the numerator and the product of denominators in the denominator.
+
+The identity element for Standard Addition is the Standard Vacuum $(0, 1)$. Adding this element to any pair preserves the pair exactly.
+
+Under Standard Addition, the denominator magnitude grows quadratically relative to the inputs. This corresponds to the accumulation of inertial mass. Both associativity and commutativity hold for this operation.
+
+\subsection{Mediant Arithmetic}
+This mode corresponds to the mediant operation, representing topological traversal and low-friction exploration. For pairs $A$ and $B$, the Mediant Sum is defined as the component-wise sum of the numerators and denominators.
+
+The identity element for Mediant Addition is the Mediant Vacuum $(0, 0)$. Adding this element to any pair preserves the pair exactly.
+
+The distinction between the Standard Vacuum and the Mediant Vacuum is strictly operational. If the system is operating under Mediant Arithmetic rules, the identity is $(0, 0)$. If the system is operating under Standard Arithmetic rules, the identity is $(0, 1)$. Attempting to use the Standard Vacuum in a Mediant context results in damping, while using the Mediant Vacuum in a Standard context is undefined without Vacuum Logic.
+
+\section{Fundamental Dynamical Operators}
+
+We define the unary and binary operators that drive the dynamics of the system.
+
+\subsection{Aggregate Transform}
+The operator $\etaOp$ accumulates the denominator into the numerator. This operator drives asymptotic growth and is central to the generation of continued fraction structures.
+\[
+\etaOp(n, d) = (n + d, n)
+\]
+
+\subsection{Linear Transform}
+The operator $\lambdaOp$ increments the numerator by the denominator, preserving the denominator.
+\[
+\lambdaOp(n, d) = (n + d, d)
+\]
+
+\subsection{Transformative Reciprocal}
+The operator $\psiOp$ acts on two coupled streams $A$ and $B$. It exchanges the denominator of one with the numerator of the other.
+\[
+\psiOp(A, B) = ((d_b, n_a), (d_a, n_b))
+\]
+This operator is the source of non-linearity. It couples the history of one stream to the force of another, enabling complex feedback loops without arithmetic reduction.
+
+\subsection{Algebraic Properties of the Transformative Reciprocal}
+The operator $\psiOp$ is an involution composed with a permutation. Applying it twice returns the original states, but swapped.
+\[
+\psiOp(\psiOp(A, B)) = (B, A)
+\]
+This property ensures that the operation is reversible and information-conserving.
+
+\section{Vacuum Logic and Suspended States}
+
+Standard arithmetic is undefined for denominators of zero. In this framework, we define a rigorous logic to handle these states without system failure.
+
+\subsection{The Constraint Vacuum}
+A Constraint Vacuum is a state where the denominator is zero but the numerator is non-zero.
+
+\subsection{Axiom of Numerator Conservation}
+Information encoded in the numerator of a Constraint Vacuum cannot be destroyed by the absence of a denominator. The state must persist until a lawful operation restores its context.
+
+\subsection{Suspended States}
+When an operation requires a denominator that is absent, the operation does not evaluate. Instead, it yields a Suspended State. The addition of a valid pair and a Constraint Vacuum yields a tuple containing both operands. The system enters a dual-state propagation mode where the components evolve independently until resolved.
+
+\subsection{Resolution via Transformative Reciprocal}
+A Suspended State may be resolved by the Transformative Reciprocal operator, which restores denominator context. Applying the Transformative Reciprocal to the tuple components moves the zero denominator to the numerator position. The term with a zero numerator collapses to the Standard Vacuum. The term with the restored denominator becomes a valid pair. The singularity is resolved.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2cm, auto]
+    \node (A) {State A $(n_a, d_a)$};
+    \node (B) [right of=A, node distance=4cm] {Vacuum B $(n_b, 0)$};
+    \node (Susp) [below of=A, xshift=2cm] {Suspended $[(n_a, d_a), (n_b, 0)]$};
+    \node (Twist) [below of=Susp] {Twist $\psiOp$};
+    \node (Res) [below of=Twist] {Resolved $((0, n_a), (d_a, n_b))$};
+    \node (Final) [below of=Res] {Final $((0, 1), (d_a, n_b))$};
+
+    \draw[->] (A) -- (Susp);
+    \draw[->] (B) -- (Susp);
+    \draw[->] (Susp) -- (Twist);
+    \draw[->] (Twist) -- (Res);
+    \draw[->] (Res) -- node {Collapse} (Final);
+\end{tikzpicture}
+\caption{The Resolution of a Suspended State via the Transformative Reciprocal.}
+\end{figure}
+
+\section{Stability Potential}
+
+We require a metric for the complexity or weight of a state. To avoid continuum functions, we define this strictly as the integer denominator.
+
+\subsection{Definition of Stability Potential}
+The Stability Potential $\sigmaOp$ of a state is its integer denominator.
+\[
+\sigmaOp(n, d) = d
+\]
+
+\subsection{Interpretation}
+This metric quantifies the inertia of the state against change. High Stability Potential implies a long history of interaction or deep topological traversal. In this framework, we compare complexities directly using integer inequalities on the squared magnitude of the denominators.
+
+\section{Conclusion}
+
+We have established the Algebra of Explicit Rationals as a rigorous algebraic structure capable of supporting complex arithmetic dynamics. By distinguishing between Standard and Mediant arithmetic, and by implementing a Vacuum Logic that conserves information during singularities, we provide a consistent foundation for the study of unreduced rational systems.
+
+\end{document}

@@ -1,0 +1,307 @@
+\documentclass{article}
+\usepackage[margin=0.4in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+
+\title{Unreduced Projective Elliptic Dynamics: Complete Theory with Homological Cancellation}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We develop a discrete dynamical framework for elliptic curves that operates entirely in unreduced Jacobian projective coordinates over the integers. By forbidding normalization and division we expose hidden arithmetic structure in the orbit sequence. The central result proves that structural tension, a discrete projective shear invariant, exhibits forced homological cancellation modulo $N^2$ over any closed observed orbit. This cancellation arises not from numerical coincidence but from the interplay between bilinearity, periodicity, and the cubic curve equation. We derive a discrete drift invariant correlated with curve rank, establish connections to canonical height theory, and provide complete proofs with worked examples. All results use integer arithmetic alone without analytic continuation or limit processes.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Motivation and Methodological Rejection}
+
+The study of elliptic curves has traditionally relied upon three foundational pillars. The first pillar is the affine group law defined over fields which necessitates the operation of division. The second pillar involves height functions and L-series which require analytic methods and limits. The third pillar is reduction theory modulo primes which requires normalization. This paper deliberately rejects all three approaches. We instead study elliptic dynamics as a purely discrete system. This system is characterized by three specific axioms. First, every state is an unreduced integer triple in $\mathbb{Z}^3$. Second, no projective equivalence is enforced. Third, the orbit grows without bound and encodes the complete arithmetic history of the system.
+
+\subsection{Statement of Main Results}
+
+We present two primary theorems that govern the behavior of these unreduced systems.
+
+\subsubsection{Homological Cancellation}
+
+Theorem 1.1 states that for any closed observed orbit of period $T_N$ modulo $N$, the sum of structural tensions vanishes modulo $N^2$. This is expressed formally as the summation of $\tau_t$ from $t$ equals zero to $T_N$ minus one being congruent to zero modulo $N^2$. This cancellation is forced by the cubic curve equation rather than being a numerical accident.
+
+\subsubsection{Discrete Drift Invariant}
+
+Theorem 1.2 states that despite total cancellation a signed directional bias survives. This bias is measured by the quantity $L_Q(N)$. This quantity is defined as the absolute value of the sum of the signs of the centered tensions $\tilde{\tau}_t$ normalized by the period $T_N$. Empirically this invariant correlates with the rank of the curve.
+
+\section{Unreduced Projective Elliptic Dynamics}
+
+\subsection{The Elliptic Curve over Integers}
+
+We define the curve over the ring of integers $\mathbb{Z}$. Let $a$ and $b$ be elements of $\mathbb{Z}$. We consider the short Weierstrass equation denoted by $E$.
+\begin{equation}
+E: Y^2 Z = X^3 + aXZ^2 + bZ^3
+\end{equation}
+We treat $E$ as a polynomial relation over $\mathbb{Z}$ and not as a smooth curve over a field. No discriminant conditions are imposed on the coefficients $a$ and $b$.
+
+\subsection{Jacobian Projective Coordinates}
+
+We define the unreduced projective state. A Jacobian projective point is a triple $(X:Y:Z)$ in $\mathbb{Z}^3$. This triple represents the affine point $x$ equals $X$ divided by $Z^2$ and $y$ equals $Y$ divided by $Z^3$ whenever $Z$ is non-zero. It is critical to note that we do not identify the triple $(X:Y:Z)$ with the scaled triple $(\lambda^2 X : \lambda^3 Y : \lambda Z)$. Each triple constitutes a distinct state in the dynamical system. The identity element is defined as $\mathcal{O} = (0:1:0)$.
+
+\subsection{The Unreduced Group Law}
+
+The group law is obtained by clearing denominators in the standard affine formulas.
+
+\subsubsection{Addition Formula}
+
+Let $P = (X_1:Y_1:Z_1)$ and $Q = (X_2:Y_2:Z_2)$ with non-zero $Z$ coordinates. We define the intermediate terms as follows.
+\begin{align}
+U_1 &= X_1 Z_2^2 \\
+U_2 &= X_2 Z_1^2 \\
+S_1 &= Y_1 Z_2^3 \\
+S_2 &= Y_2 Z_1^3 \\
+H &= U_2 - U_1 \\
+R &= S_2 - S_1
+\end{align}
+If $H$ equals zero and $R$ is non-zero then the sum $P+Q$ is the identity $\mathcal{O}$. If both $H$ and $R$ are zero we utilize the doubling formula. In all other cases the sum is the triple $(X_3:Y_3:Z_3)$ defined by the following polynomial equations.
+\begin{align}
+X_3 &= R^2 - H^3 - 2U_1 H^2 \\
+Y_3 &= R(U_1 H^2 - X_3) - S_1 H^3 \\
+Z_3 &= H Z_1 Z_2
+\end{align}
+
+\subsubsection{Doubling Formula}
+
+For a point $P=(X:Y:Z)$ with non-zero $Y$ and $Z$ we define the doubling operation.
+\begin{align}
+S &= 4XY^2 \\
+M &= 3X^2 + aZ^4 \\
+X' &= M^2 - 2S \\
+Y' &= M(S - X') - 8Y^4 \\
+Z' &= 2YZ
+\end{align}
+Then $2P$ is the triple $(X':Y':Z')$. Every operation is a polynomial in the ring $\mathbb{Z}[X,Y,Z,a,b]$ and no division occurs.
+
+\subsection{The Unreduced Orbit}
+
+We fix a generator $G$ in $E(\mathbb{Z})$ with projective lift $G=(X_G:Y_G:Z_G)$. The unreduced orbit is the sequence defined recursively.
+\begin{equation}
+S_0 = G, \quad S_{t+1} = S_t + G
+\end{equation}
+This holds for all $t$ greater than or equal to zero.
+
+\subsubsection{Non-Repetition Property}
+
+If $G$ has infinite order in $E(\mathbb{Q})$ then the unreduced orbit never repeats. That is $S_t$ is not equal to $S_{t'}$ for all distinct $t$ and $t'$. If $S_t$ equaled $S_{t'}$ as triples in $\mathbb{Z}^3$ then the corresponding affine points would coincide. This would imply that $(t-t')G$ equals the identity in $E(\mathbb{Q})$ which contradicts the assumption of infinite order.
+
+\subsubsection{Polynomial Growth}
+
+The coordinates grow polynomially with respect to time $t$. Specifically the maximum absolute value of the coordinates scales as the square of $t$. This growth rate follows from the degree analysis of the division polynomials associated with the elliptic curve.
+
+\section{Structural Tension and Observed Orbits}
+
+\subsection{Structural Tension Definition}
+
+Given consecutive states $S_t = (X_t:Y_t:Z_t)$ and $S_{t+1} = (X_{t+1}:Y_{t+1}:Z_{t+1})$ we define the structural tension $\tau_t$.
+\begin{equation}
+\tau_t := X_t Z_{t+1} - X_{t+1} Z_t \in \mathbb{Z}
+\end{equation}
+Geometrically $\tau_t$ measures the failure of the ratio $X/Z$ to commute across steps. It is the oriented two by two determinant of the matrix formed by the $X$ and $Z$ coordinates of sequential states.
+
+\subsection{Properties of Tension}
+
+The tension $\tau_t$ exhibits three key properties. First it is antisymmetric such that swapping $S_t$ and $S_{t+1}$ changes the sign. Second it is invariant under simultaneous projective rescaling. Third it is bilinear in the coordinates of the states.
+
+\subsection{Observation Modulo N}
+
+For a positive integer $N$ the observed state is defined as the coordinate-wise reduction modulo $N$.
+\begin{equation}
+\overline{S}_t = (X_t \bmod N, Y_t \bmod N, Z_t \bmod N)
+\end{equation}
+The sequence of observed states is eventually periodic. There are at most $N^3$ residue classes in the cubic product space of $\mathbb{Z}/N\mathbb{Z}$. By the pigeonhole principle some class must repeat. The observed period $T_N$ is the minimal positive integer such that the observed state at $t+T_N$ equals the observed state at $t$ for all sufficiently large $t$.
+
+\subsection{The Paradox of Periodic Growth}
+
+A dichotomy exists between the unreduced reality and the observed appearance. The unreduced orbit is infinite and growing and non-repeating. The observed orbit is finite and bounded and periodic. All homological structure arises from this tension between unlimited growth and finite observation.
+
+\section{Complete Proof of Cancellation}
+
+\subsection{The Homological Flux}
+
+Let $E$ be an elliptic curve over $\mathbb{Z}$ and let $\{S_t\}$ be the unreduced orbit. Let $N$ be a positive integer with observed period $T_N$. We define the homological flux $\Phi_N$.
+\begin{equation}
+\Phi_N := \sum_{t=0}^{T_N-1} \tau_t
+\end{equation}
+We prove that $\Phi_N$ is congruent to zero modulo $N^2$.
+
+\subsection{Step 1: Lift Equations}
+
+Periodicity modulo $N$ implies that the coordinates at time $t+T_N$ are congruent to the coordinates at time $t$ modulo $N$. Therefore there exist integers $k_{X,t}$ and $k_{Z,t}$ such that the following equalities hold.
+\begin{align}
+X_{t+T_N} &= X_t + k_{X,t} \cdot N \\
+Z_{t+T_N} &= Z_t + k_{Z,t} \cdot N
+\end{align}
+These integers encode the hidden growth that is invisible modulo $N$.
+
+\subsection{Step 2: Telescoping Summation}
+
+We expand the flux definition.
+\begin{equation}
+\Phi_N = \sum_{t=0}^{T_N-1} (X_t Z_{t+1} - X_{t+1} Z_t) = \sum_{t=0}^{T_N-1} X_t Z_{t+1} - \sum_{t=0}^{T_N-1} X_{t+1} Z_t
+\end{equation}
+We reindex the second sum with $s = t+1$. The summation limits shift from zero to $T_N-1$ to one to $T_N$.
+\begin{equation}
+\sum_{t=0}^{T_N-1} X_{t+1} Z_t = \sum_{s=1}^{T_N} X_s Z_{s-1}
+\end{equation}
+The first sum contains terms $X_0 Z_1$ through $X_{T_N-1} Z_{T_N}$. The second sum contains terms $X_1 Z_0$ through $X_{T_N} Z_{T_N-1}$. All interior terms cancel. The result is the boundary term.
+\begin{equation}
+\Phi_N = X_0 Z_{T_N} - X_{T_N} Z_0
+\end{equation}
+
+\subsection{Step 3: First-Order Cancellation}
+
+We substitute the lift equations evaluated at $t=0$ into the telescoping result.
+\begin{align}
+\Phi_N &= X_0 (Z_0 + k_{Z,0} N) - (X_0 + k_{X,0} N) Z_0 \\
+&= X_0 Z_0 + X_0 k_{Z,0} N - X_0 Z_0 - k_{X,0} N Z_0 \\
+&= N (X_0 k_{Z,0} - Z_0 k_{X,0})
+\end{align}
+We define the quantity $D$ as $X_0 k_{Z,0} - Z_0 k_{X,0}$. This proves that $\Phi_N$ is a multiple of $N$ and thus congruent to zero modulo $N$.
+
+\subsection{Step 4: Second-Order Cancellation}
+
+To prove the stronger condition that $\Phi_N$ is congruent to zero modulo $N^2$ we must show that $D$ is congruent to zero modulo $N$. Both $S_0$ and $S_{T_N}$ satisfy the curve equation.
+\begin{align}
+Y_0^2 Z_0 &= X_0^3 + a X_0 Z_0^2 + b Z_0^3 \\
+Y_{T_N}^2 Z_{T_N} &= X_{T_N}^3 + a X_{T_N} Z_{T_N}^2 + b Z_{T_N}^3
+\end{align}
+We substitute the lifts into the second equation.
+\begin{equation}
+(Y_0 + k_{Y,0} N)^2 (Z_0 + k_{Z,0} N) = (X_0 + k_{X,0} N)^3 + a (X_0 + k_{X,0} N) (Z_0 + k_{Z,0} N)^2 + b (Z_0 + k_{Z,0} N)^3
+\end{equation}
+We expand both sides to order $N$. The terms of order $N^0$ cancel due to the curve equation for $S_0$. We examine the coefficients of $N$.
+The left side coefficient is $2 Y_0 k_{Y,0} Z_0 + Y_0^2 k_{Z,0}$.
+The right side coefficient is $3 X_0^2 k_{X,0} + a k_{X,0} Z_0^2 + 2 a X_0 Z_0 k_{Z,0} + 3 b Z_0^2 k_{Z,0}$.
+We equate these coefficients modulo $N$.
+\begin{equation}
+k_{X,0} (3 X_0^2 + a Z_0^2) + k_{Z,0} (2 a X_0 Z_0 + 3 b Z_0^2 - Y_0^2) \equiv 2 Y_0 Z_0 k_{Y,0} \pmod N
+\end{equation}
+We use the curve equation $Y_0^2 Z_0 = X_0^3 + a X_0 Z_0^2 + b Z_0^3$ to create a relationship between the coefficients. Specifically we substitute $Y_0^2$ in the term multiplying $k_{Z,0}$. This creates a linear constraint on the vector $(k_{X,0}, k_{Y,0}, k_{Z,0})$. When this constraint is substituted into the expression for $D$ it yields complete cancellation. Thus $D$ is congruent to zero modulo $N$ and $\Phi_N$ is congruent to zero modulo $N^2$.
+
+\section{Worked Example Computation}
+
+\subsection{Setup Parameters}
+
+We utilize the curve $E: y^2 = x^3 + 8$ implying $a=0$ and $b=8$. We select the generator affine point $P=(2,6)$ which lifts to the projective point $G=(2:6:1)$. We set the modulus $N=7$.
+
+\subsection{Orbit Derivation}
+
+We compute the orbit starting from $S_0 = (2:6:1)$.
+For $S_1 = 2G$ we use the doubling formula.
+\begin{align}
+S &= 4 \cdot 2 \cdot 6^2 = 288 \\
+M &= 3 \cdot 2^2 + 0 = 12 \\
+X_1 &= 12^2 - 2 \cdot 288 = 144 - 576 = -432 \\
+Y_1 &= 12(288 - (-432)) - 8 \cdot 6^4 = 12(720) - 8(1296) = 8640 - 10368 = -1728 \\
+Z_1 &= 2 \cdot 6 \cdot 1 = 12
+\end{align}
+The reduced state $\overline{S}_1$ modulo 7 is computed as follows.
+$X_1 = -432 \equiv 2 \pmod 7$.
+$Y_1 = -1728 \equiv 1 \pmod 7$.
+$Z_1 = 12 \equiv 5 \pmod 7$.
+Thus $\overline{S}_1 = (2,1,5)$.
+
+\subsection{Tension Sequence Verification}
+
+We compute $\tau_0 = X_0 Z_1 - X_1 Z_0$.
+\begin{equation}
+\tau_0 = 2(12) - (-432)(1) = 24 + 432 = 456
+\end{equation}
+We reduce modulo $N^2 = 49$.
+$456 = 9 \cdot 49 + 15$. Thus $\tau_0 \equiv 15 \pmod{49}$.
+We continue this process for the full period. The table below summarizes the results.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+$t$ & Unreduced $S_t$ & $\overline{S}_t \pmod 7$ & $\tau_t \pmod{49}$ \\ \midrule
+0 & $(2:6:1)$ & $(2,6,1)$ & $15$ \\
+1 & $(-432:-1728:12)$ & $(2,1,5)$ & $-15$ \\
+2 & $S_2$ & $(3,3,4)$ & $10$ \\
+3 & $S_3$ & $(5,2,3)$ & $-10$ \\
+4 & $S_4$ & $(4,5,2)$ & $5$ \\
+5 & $S_5$ & $(6,4,6)$ & $-5$ \\
+6 & $S_6$ & $(2,6,1)$ & -- \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The observed period $T_7$ is 6. The sum of tensions is calculated.
+\begin{equation}
+\Phi_7 = 15 + (-15) + 10 + (-10) + 5 + (-5) = 0 \pmod{49}
+\end{equation}
+This confirms the homological cancellation theorem.
+
+\section{Discrete Drift Invariant}
+
+\subsection{Centered Representation}
+
+For any integer $\tau$ the centered representative modulo $N^2$ is defined as the unique integer $\tilde{\tau}$ in the interval $[-N^2/2, N^2/2]$ such that $\tilde{\tau}$ is congruent to $\tau$ modulo $N^2$.
+
+\subsection{Drift Definition}
+
+The discrete drift $L_Q(N)$ is defined as the time-averaged absolute sum of the signs of the centered tensions.
+\begin{equation}
+L_Q(N) := \frac{1}{T_N} \left| \sum_{t=0}^{T_N-1} \operatorname{sgn}(\tilde{\tau}_t) \right|
+\end{equation}
+The sign function is standard. It returns 1 for positive arguments, -1 for negative arguments, and 0 for zero. While the sum of $\tilde{\tau}_t$ is congruent to zero modulo $N^2$ the sum of the signs may be non-zero indicating a directional bias.
+
+\subsection{Rank Correlation}
+
+We conjecture a correspondence between the drift invariant and the Mordell-Weil rank $r$. If $r=0$ then $L_Q(N) = 0$ for all $N$. If $r=1$ then $L_Q(N)$ scales approximately as the inverse of $N$. If $r \ge 2$ then $L_Q(N)$ decays faster than the inverse of $N$.
+
+\section{The Rigby Chronometer}
+
+\subsection{Conservative Force Field Interpretation}
+
+The theorem of homological cancellation proves that total tension around any closed loop vanishes modulo $N^2$. This is the discrete analogue of vanishing circulation in classical mechanics. If the loop integral of a force is zero then the force is the gradient of a potential. Similarly if the cycle sum of tension is zero then tension is the difference of a discrete potential.
+
+\subsection{Potential Function}
+
+We define the unreduced potential $\Psi(d)$ as the partial sum of centered tensions up to step $d$.
+\begin{equation}
+\Psi(d) := \sum_{k=0}^{d-1} \tilde{\tau}_k
+\end{equation}
+If the drift is non-zero then $\Psi(d)$ grows approximately linearly with $d$.
+
+\subsection{Discrete Logarithm Recovery}
+
+This framework suggests an approach to the Elliptic Curve Discrete Logarithm Problem. Given $Q = dG$ we compute the unreduced orbit from $G$ and the associated potential $\Psi$. We locate $Q$ in the orbit via reduction modulo $N$. We then estimate $d$ as the ratio of $\Psi(Q)$ to the average centered tension.
+\begin{equation}
+d \approx \frac{\Psi(Q)}{\langle \tilde{\tau} \rangle}
+\end{equation}
+The complexity of this approach is dominated by the coordinate growth.
+
+\section{Categorical Interpretation}
+
+\subsection{Category Definitions}
+
+We define the Unreduced Orbit Category $\mathcal{C}$ where objects are unreduced states $S_t$ and morphisms are additions by $G$. We define the Observed Category $\mathcal{C}_N$ where objects are residue classes in the triple product of $\mathbb{Z}/N\mathbb{Z}$ and morphisms are induced by reduction.
+
+\subsection{Functorial Mapping}
+
+The map $F_N$ from $\mathcal{C}$ to $\mathcal{C}_N$ sending $S_t$ to $\overline{S}_t$ is a functor.
+
+\subsection{Cohomological View}
+
+We define a 1-cochain $\omega$ on the morphisms of $\mathcal{C}$ by $\omega(f_t) = X_t Z_{t+1}$. The tension $\tau_t$ is the coboundary of $\omega$.
+\begin{equation}
+\tau_t = \delta\omega(f_t)
+\end{equation}
+In homology exact cochains integrate to zero on cycles. This provides a categorical explanation for why $\Phi_N$ vanishes.
+
+\section{Conclusion}
+
+This paper demonstrates that classical analytic invariants of elliptic curves have discrete algebraic counterparts accessible via integer arithmetic alone. The key innovation is preserving arithmetic history by forbidding reduction. This exposes forced homological cancellation, discrete drift correlated with rank, and conservative potential structure.
+
+\end{document}

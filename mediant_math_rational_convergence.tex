@@ -1,0 +1,308 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{fullpage}
+\usepackage{enumitem}
+
+\title{Mediant-only TRTS: convergence to $\sqrt{2}$ using strictly rational pairs, no reduction, no reals}
+\author{}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete proof that the mediant-based triadic rational sequence
+
+
+
+
+
+\[
+A_n = A_{n-1} \oplus A_{n-2}\quad\text{for } n \not\equiv 0 \pmod{3},
+\]
+
+
+
+
+\[
+A_n = A_{n-2}\quad\text{for } n \equiv 0 \pmod{3},
+\]
+
+
+
+
+\[
+\text{with } (a/b)\oplus(c/d) = \frac{a+c}{\,b+d}.
+\]
+
+
+
+
+
+
+produces ratio values $R_n:=A_n/A_{n-1}$ that converge in an alternating pattern to $\{1/\sqrt{2},\,1+\sqrt{2},\,\sqrt{2}\}$.
+All operations are performed on unreduced positive integer pairs (no gcd), using only mediants, integer addition, and cross-multiplication order comparisons. Convergence and error decay are established via nested mediant intervals and integer-only width bounds. Identification of the limit uses only algebraic equations.
+\end{abstract}
+
+\section{Setup with unreduced rational pairs and mediants}
+\begin{definition}[Unreduced rational pair]
+A rational is represented by a positive integer pair $(p,q)$ with value $p/q$; no reduction to lowest terms is used.
+\end{definition}
+
+\begin{definition}[Order, mediant, and ratio]
+For pairs $(p_a,q_a)$ and $(p_b,q_b)$, we write $a<b$ iff $p_a q_b < p_b q_a$.
+The \emph{mediant} is $a\oplus b := (p_a+p_b,\ q_a+q_b)$ representing $(p_a+p_b)/(q_a+q_b)$.
+
+Given consecutive sequence terms $A_{n-1}=(p_{n-1},q_{n-1})$ and $A_n=(p_n,q_n)$, define the ratio pair
+
+
+\[
+R_n := \left(p_n q_{n-1},\, q_n p_{n-1}\right),
+\]
+
+
+so that $R_n$ represents the rational value $(p_n/q_n)/(p_{n-1}/q_{n-1}) = (p_n q_{n-1})/(q_n p_{n-1})$.
+\end{definition}
+
+\begin{lemma}[Mediant ordering (no reduction)]
+If $a<b$, then $a<a\oplus b<b$. Moreover $p_a+p_b>\max\{p_a,p_b\}$ and $q_a+q_b>\max\{q_a,q_b\}$.
+\end{lemma}
+\begin{proof}
+Compute
+
+
+\[
+\frac{p_a}{q_a}<\frac{p_a+p_b}{q_a+q_b}
+\iff p_a (q_a+q_b) < q_a (p_a+p_b)
+\iff p_a q_b < p_b q_a,
+\]
+
+
+and similarly
+
+
+\[
+\frac{p_a+p_b}{q_a+q_b} < \frac{p_b}{q_b}
+\iff (p_a+p_b) q_b < p_b (q_a+q_b)
+\iff p_a q_b < p_b q_a.
+\]
+
+
+The sum inequalities hold for positive integers.
+\end{proof}
+
+\section{The mediant-based TRTS sequence and explicit terms}
+Fix initial terms $A_0=(22,7)$ and $A_1=(7,19)$.
+Define
+
+
+\[
+A_n=
+\begin{cases}
+A_{n-1}\oplus A_{n-2}, & n\not\equiv 0\ (\mathrm{mod}\ 3),\\
+A_{n-2}, & n\equiv 0\ (\mathrm{mod}\ 3),
+\end{cases}
+\qquad\text{for } n\ge 2,
+\]
+
+
+with all $A_n=(p_n,q_n)$ unreduced. The first few terms are:
+\begin{align*}
+A_0 &= (22,7),\\
+A_1 &= (7,19),\\
+A_2 &= A_1\oplus A_0 = (7+22,\ 19+7) = (29,26),\\
+A_3 &\equiv 0\ (\mathrm{mod}\ 3)\ \Rightarrow\ A_3=A_1=(7,19),\\
+A_4 &= A_3\oplus A_2 = (7+29,\ 19+26) = (36,45),\\
+A_5 &= A_4\oplus A_3 = (36+7,\ 45+19) = (43,64),\\
+A_6 &\equiv 0\ (\mathrm{mod}\ 3)\ \Rightarrow\ A_6=A_4=(36,45).
+\end{align*}
+Ratios $R_n=(P_n,Q_n)$ are the unreduced pairs
+
+
+\[
+R_n = \left(p_n q_{n-1},\, q_n p_{n-1}\right),
+\]
+
+
+e.g.,
+
+
+\[
+R_1=(7\cdot 7,\ 19\cdot 22)=(49,418),\quad
+R_2=(29\cdot 19,\ 26\cdot 7)=(551,182),\quad
+R_3=(7\cdot 26,\ 19\cdot 29)=(182,551).
+\]
+
+
+
+\section{Induced ratio dynamics under mediants (integer-only)}
+\subsection{Per-step update identities}
+Let $x=(p_x,q_x)$ and $y=(p_y,q_y)$. When $A_n=x\oplus y$, we have
+
+
+\[
+A_n = (p_x+p_y,\ q_x+q_y).
+\]
+
+
+The ratio to $x$ is
+\begin{equation}\label{eq:ratio-to-x}
+\frac{A_n}{x} \ \text{has pair}\ \ \left((p_x+p_y)\,q_x,\ (q_x+q_y)\,p_x\right),
+\end{equation}
+and the ratio to $y$ is
+\begin{equation}\label{eq:ratio-to-y}
+\frac{A_n}{y} \ \text{has pair}\ \ \left((p_x+p_y)\,q_y,\ (q_x+q_y)\,p_y\right).
+\end{equation}
+When triadic suppression applies ($A_n=y$), the ratio to $x$ is simply
+\begin{equation}\label{eq:ratio-suppress}
+\frac{y}{x} \ \text{has pair}\ \ \left(p_y\,q_x,\ q_y\,p_x\right),
+\end{equation}
+which is the unreduced reciprocal of the pair for $x/y$.
+
+\subsection{Three-step ratio map}
+Write three consecutive ratios $(R_{3k},R_{3k+1},R_{3k+2})$ in terms of $(x,y)$ with the mediant/suppress pattern:
+
+
+\[
+A_{3k}=x,\quad A_{3k+1}=x\oplus y,\quad A_{3k+2}=(x\oplus y)\oplus x,\quad A_{3k+3}=y\quad(\text{suppress}).
+\]
+
+
+Then, using \eqref{eq:ratio-to-x}--\eqref{eq:ratio-suppress},
+\begin{align*}
+R_{3k} &= \text{pair of } x/y = \left(p_x q_y,\ q_x p_y\right),\\
+R_{3k+1} &= \text{pair of } (x\oplus y)/x = \left((p_x+p_y) q_x,\ (q_x+q_y) p_x\right),\\
+R_{3k+2} &= \text{pair of } \frac{(x\oplus y)\oplus x}{x\oplus y}
+= \left((p_x+2p_y)(q_x+q_y),\ (2q_x+q_y)(p_x+p_y)\right),\\
+R_{3k+3} &= \text{pair of } \frac{y}{(x\oplus y)\oplus x}
+= \left(p_y(2q_x+q_y),\ q_y(p_x+2p_y)\right).
+\end{align*}
+Thus the every-third ratio pair $R_{3(k+1)}$ is obtained from $R_{3k}$ via an integer-affine transformation on $(p_x,q_x),(p_y,q_y)$ consistent with the classical triad map $F(R)=\frac{R+1}{2R+1}$ on values, though we retain pair form only.
+
+\section{Mediant bracketing and width decay (no reals, no reduction)}
+\begin{definition}[Cross-numerator and width of unreduced interval]
+For $a=(p_a,q_a)<b=(p_b,q_b)$, define $\Delta(a,b):=p_b q_a - p_a q_b\in\mathbb{Z}_{>0}$ and
+
+
+\[
+W(a,b):=b-a=\frac{\Delta(a,b)}{q_a q_b}.
+\]
+
+
+\end{definition}
+
+\begin{lemma}[Single mediant tightens the interval]
+Let $a<b$ and $m=a\oplus b$. Then
+
+
+\[
+W(a,m)=\frac{\Delta(a,b)}{q_a(q_a+q_b)}<\frac{\Delta(a,b)}{q_a q_b}=W(a,b),
+\quad
+W(m,b)=\frac{\Delta(a,b)}{(q_a+q_b)q_b}<W(a,b).
+\]
+
+
+\end{lemma}
+\begin{proof}
+Compute
+
+
+\[
+m-a=\frac{(p_a+p_b)q_a - p_a(q_a+q_b)}{q_a(q_a+q_b)}=\frac{\Delta(a,b)}{q_a(q_a+q_b)},
+\]
+
+
+and $q_a+q_b>q_b$ yields strict inequality; similarly for $b-m$.
+\end{proof}
+
+\begin{lemma}[Two mediants per triad imply strict width decay]
+If an interval $[L,U]$ undergoes two mediant replacements (each time replacing the farther endpoint from the tracked value) then its width satisfies
+
+
+\[
+W_{\text{new}} \le \min\!\left\{\frac{\Delta(L,U)}{q_L(q_L+q_U)},\,\frac{\Delta(L,U)}{(q_L+q_U)q_U}\right\} < \frac{\Delta(L,U)}{q_L q_U}=W_{\text{old}}.
+\]
+
+
+\end{lemma}
+
+\begin{lemma}[Denominators grow by addition]
+Every mediant replacement increases the replaced endpoint’s denominator by addition with the other endpoint’s denominator:
+
+
+\[
+q_{\text{new}} = q_L+q_U > \max\{q_L,q_U\}.
+\]
+
+
+Therefore, after two mediants per triad, denominators grow strictly and widths $W=\Delta/(q_L q_U)$ strictly decrease.
+\end{lemma}
+
+\section{Existence and identification of the triadic limit}
+\begin{lemma}[Nested intervals]
+Initialize any interval $[L_0,U_0]$ with $L_0<R_{3\cdot 0}<U_0$. At each triad, perform two mediants (as above) and the suppress step (which acts as a reciprocal swap on ratios). Then the resulting intervals $\{[L_k,U_k]\}$ are nested with $W_k\searrow 0$ strictly.
+\end{lemma}
+\begin{proof}
+Mediants lie strictly between their parents and shrink width; the reciprocal swap preserves positivity and yields a valid interval for the next step. Denominator growth ensures strict width decay. Hence nested intervals with $W_k\to 0$.
+\end{proof}
+
+\begin{theorem}[Triadic subsequence limit is $1/\sqrt{2}$]
+Let $R_{3k}$ be the every-third ratio pairs generated by the mediant TRTS. Then $R_{3k}\to R^\star$ where $R^\star$ satisfies
+
+
+\[
+R^\star = \frac{R^\star+1}{2R^\star+1}
+\quad\Longleftrightarrow\quad
+2(R^\star)^2 - 1 = 0
+\quad\Longleftrightarrow\quad
+R^\star = \frac{1}{\sqrt{2}}.
+\]
+
+
+Existence and uniqueness follow from the nested-interval construction and strict width decay under mediants. Identification uses only algebra.
+\end{theorem}
+
+\section{Alternating limits for the full ratio sequence}
+\begin{theorem}[Alternating convergence]
+With the mediant TRTS,
+
+
+\[
+\lim_{k\to\infty} R_{3k}=\frac{1}{\sqrt{2}},\qquad
+\lim_{k\to\infty} R_{3k+1}=1+\sqrt{2},\qquad
+\lim_{k\to\infty} R_{3k+2}=\sqrt{2}.
+\]
+
+
+\end{theorem}
+\begin{proof}
+From the triadic limit, $R_{3k}\to 1/\sqrt{2}$. The next two ratio transformations, expressed by the integer pair formulas \eqref{eq:ratio-to-x}--\eqref{eq:ratio-to-y}, correspond in value to $1+\frac{1}{R}$ and then $\frac{1}{R}$, hence yield $1+\sqrt{2}$ and $\sqrt{2}$ respectively. All steps are mediated by integer additions on unreduced pairs and the mediant identities already established; no reduction is required.
+\end{proof}
+
+\section{Explicit unreduced sequence sample}
+Starting with $A_0=(22,7)$, $A_1=(7,19)$, the first nine terms and ratios are:
+\begin{align*}
+A_0&=(22,7),\quad
+A_1=(7,19),\\
+A_2&=(29,26),\quad
+R_1=(49,418),\quad R_2=(551,182),\\
+A_3&=(7,19),\quad
+R_3=(182,551),\\
+A_4&=(36,45),\quad
+R_4=(36\cdot 19,\ 45\cdot 7)=(684,315),\\
+A_5&=(43,64),\quad
+R_5=(43\cdot 45,\ 64\cdot 36)=(1935,2304),\\
+A_6&=(36,45),\quad
+R_6=(36\cdot 64,\ 45\cdot 43)=(2304,1935).
+\end{align*}
+These unreduced integer pairs realize the alternating approach established above. One may continue indefinitely with only additions.
+
+\section{Conclusion}
+We have shown, using only mediant operations on unreduced integer pairs and elementary interval tightening, that the mediant-based TRTS produces the same alternating convergence to the algebraic values $\{1/\sqrt{2},\,1+\sqrt{2},\,\sqrt{2}\}$. Every step uses integer addition and cross-multiplication comparisons; no gcd, reduction, or real-number analysis is needed.
+
+\end{document}

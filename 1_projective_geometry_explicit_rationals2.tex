@@ -1,0 +1,216 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=.4in}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} % Domain of Explicit Rationals
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PExp}{\mathbb{P}^2(\QExp)} % Projective Plane of Explicit Rationals
+\newcommand{\PLine}{\mathbb{P}^1(\QExp)} % Projective Line
+\newcommand{\sigmaOp}{\sigma}   % Stability Potential
+\newcommand{\height}{H}         % Unreduced Height
+
+\title{\textbf{Projective Geometry over the Domain of Explicit Rationals: \\ Conservation of Arithmetic History in Homogeneous Coordinates}}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We construct a rigorous formulation of projective geometry over the domain of Explicit Rationals ($\QExp$). Unlike standard projective geometry, which treats points as equivalence classes of homogeneous coordinates under scalar multiplication, we define the \textit{Explicit Projective Point} as a distinct configurational state in $\Z^3$. We analyze the group action of $GL_3(\Z)$ on this space, establishing that while projective equivalence relations describe the \textit{position} of a point in the continuum approximation, the specific integer coordinates encode the \textit{arithmetic history} and \textit{stability potential} of the state. We prove that the Stability Potential ($\sigma$) grows monotonically under scalar multiplication, providing a metric for the computational complexity of the state distinct from the classical Weil height. This formalism provides the necessary geometric substrate for tracking the growth of arithmetic complexity in dynamical systems.
+\end{abstract}
+
+\section{Introduction}
+
+The standard construction of the projective plane $\mathbb{P}^2(\mathbb{Q})$ relies on the identification of all collinear integer triples. A point is defined as the equivalence class $[x : y : z]$, where $(x, y, z) \sim (\lambda x, \lambda y, \lambda z)$ for any non-zero scalar $\lambda$. In this classical view, the triples $(1, 1, 1)$ and $(5, 5, 5)$ are indistinguishable; they represent the exact same geometric object.
+
+We argue that for systems governed by arithmetic dynamics, this identification constitutes a loss of information. If a process evolves the state $(1, 1, 1)$ into $(5, 5, 5)$ through a series of interactions, the accumulation of magnitude in the coordinates represents a tangible change in the system's internal state.
+
+Therefore, we define the geometry of \textit{Explicit Rationals}, denoted $\PExp$. In this geometry, the fundamental objects are the unreduced integer triples themselves. The equivalence class serves only as a mapping to a value in the continuum, while the dynamics operate strictly on the specific representatives of the class. This approach allows us to utilize linear algebra and Möbius transformations while maintaining the conservation of arithmetic information required by the axioms of Unreduced Rational Dynamics.
+
+\section{The Explicit Projective Plane}
+
+We begin by defining the ambient space for our geometry. We extend the definition of the Explicit Rational Pair from the foundational algebra to the three-dimensional case.
+
+\begin{definition}[Explicit Homogeneous Triple]
+An Explicit Homogeneous Triple is an ordered tuple $\mathbf{p} = (x, y, z) \in \Z^3$, subject to the constraint that at least one component is non-zero. The set of all such triples constitutes the state space of the Explicit Projective Plane, denoted $\PExp$.
+\end{definition}
+
+It is crucial to distinguish between the \textit{State} and the \textit{Locus}. The State is the triple itself. The Locus is the ray passing through the origin which contains the state.
+
+\begin{definition}[Projective Projection]
+We define the projection map $\pi: \PExp \to \mathbb{P}^2(\mathbb{Q})$ which maps an explicit triple to its classical equivalence class:
+\[
+\pi(x, y, z) = [x : y : z] = \{ (\lambda x, \lambda y, \lambda z) \mid \lambda \in \mathbb{Q}_{\neq 0} \}.
+\]
+\end{definition}
+
+\begin{axiom}[State Distinction]
+In $\PExp$, for any scalar $\lambda \in \Z \setminus \{0, 1\}$, we assert:
+\[
+(x, y, z) \neq (\lambda x, \lambda y, \lambda z).
+\]
+\end{axiom}
+
+\subsection{Visualizing the Explicit Ray}
+To illustrate this concept, consider the projective point corresponding to the value $1$ (or the slope $1$ in the plane). In standard geometry, this is a single point. In Explicit Geometry, this is a discrete lattice of states lying on the line $y=x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    % Draw axes
+    \draw[->] (-0.5,0) -- (4.5,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,4.5) node[above] {$y$};
+    
+    % Draw the ray
+    \draw[dashed, blue] (0,0) -- (4.2,4.2) node[right] {Locus $[1:1]$};
+    
+    % Draw points
+    \filldraw[black] (1,1) circle (2pt) node[anchor=north west] {$(1,1)$};
+    \filldraw[black] (2,2) circle (2pt) node[anchor=north west] {$(2,2)$};
+    \filldraw[black] (3,3) circle (2pt) node[anchor=north west] {$(3,3)$};
+    \filldraw[black] (4,4) circle (2pt) node[anchor=north west] {$(4,4)$};
+    
+    % Annotations
+    \node at (2.5, 0.5) {Distinct States in $\QExp$};
+\end{tikzpicture}
+\captionof{figure}{The Projective Ray as a Lattice of States. Each black dot represents a unique valid state in the geometry. Standard geometry collapses these to a single object; we retain them as a sequence of increasing complexity.}
+\end{center}
+
+\section{Algebraic Structure of Transformations}
+
+The primary engine of movement in projective geometry is the linear transformation. We define these transformations as acting directly on the integer coordinates of the Explicit Triples.
+
+\begin{definition}[Explicit Linear Transformation]
+Let $M \in GL_3(\Z)$ be an invertible $3 \times 3$ matrix with integer entries. The action of $M$ on a state $\mathbf{p} = (x, y, z)^{\top} \in \PExp$ is defined by standard matrix-vector multiplication:
+\[
+\mathbf{p}' = M \mathbf{p}.
+\]
+\end{definition}
+
+\begin{proposition}[Closure and Integrality]
+Since $M$ consists of integers and the initial state $\mathbf{p}$ consists of integers, the closure of the ring $\Z$ under addition and multiplication guarantees that $\mathbf{p}'$ is a valid integer triple.
+\end{proposition}
+
+\subsection{Orbit Structure}
+The action of $GL_3(\Z)$ on $\PExp$ partitions the space into orbits. Unlike in standard projective geometry where the action is transitive on the set of points, here the action preserves the greatest common divisor of the coordinates (up to units).
+
+\begin{proposition}[Conservation of Divisibility Class]
+Let $d = \gcd(x, y, z)$. For any $M \in GL_3(\Z)$ with $\det(M) = \pm 1$, the transformed state $\mathbf{p}' = (x', y', z')$ satisfies $\gcd(x', y', z') = d$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathbf{p} = d \mathbf{u}$ where $\mathbf{u}$ is a primitive triple. Then $M \mathbf{p} = d (M \mathbf{u})$. Since $M$ is unimodular, it maps primitive vectors to primitive vectors. Thus, the scalar factor $d$ is invariant under the transformation.
+\end{proof}
+
+This result is fundamental. It implies that a state cannot spontaneously "simplify" or "complicate" its divisibility class under unimodular transformations. Complexity growth must come from specific non-unimodular operations or scalar multiplication.
+
+\section{Complexity Metrics: Height and Stability Potential}
+
+We formally define the metrics of complexity within the projective plane, distinguishing between the geometric "size" and the arithmetic "depth."
+
+\begin{definition}[Unreduced Projective Height]
+For a state $\mathbf{p} = (x, y, z) \in \PExp$, the Unreduced Projective Height $\height(\mathbf{p})$ is defined as the maximum magnitude among its components:
+\[
+\height(\mathbf{p}) = \max(|x|, |y|, |z|).
+\]
+\end{definition}
+
+\begin{definition}[Geometric Stability Potential]
+The geometric stability potential $\sigma_G$ is the dyadic depth of the height:
+\[
+\sigma_G(\mathbf{p}) = D(\height(\mathbf{p})),
+\]
+where $D(n)$ is the unique integer $k$ such that $2^{k-1} \le |n| < 2^k$.
+\end{definition}
+
+\subsection{Comparison with Classical Height}
+In Diophantine geometry, the logarithmic height $h(P)$ is defined on the reduced representative. Let $P = [x:y:z]$ with $\gcd(x,y,z)=1$. Then $h(P) = \log(\max(|x|, |y|, |z|))$.
+
+\begin{proposition}[Height Inequality]
+For any explicit state $\mathbf{p}$, let $P = \pi(\mathbf{p})$ be its projection. Then:
+\[
+\sigma_G(\mathbf{p}) \ge \lfloor h(P)/\log 2 \rfloor + 1.
+\]
+Equality holds if and only if $\mathbf{p}$ is a primitive triple (up to small factors).
+\end{proposition}
+
+This inequality formalizes the notion that the Explicit State contains \textit{at least} as much information as the classical point, and usually more.
+
+\subsection{Monotonic Growth under Scalar Multiplication}
+We now prove that scalar multiplication strictly increases the Stability Potential.
+
+\begin{theorem}[Aging Theorem]
+Let $\mathbf{p} \in \PExp$ and let $\lambda \in \Z$ with $|\lambda| \ge 2$. Then:
+\[
+\sigma_G(\lambda \mathbf{p}) > \sigma_G(\mathbf{p}).
+\]
+\end{theorem}
+
+\begin{proof}
+$\height(\lambda \mathbf{p}) = \max(|\lambda x|, |\lambda y|, |\lambda z|) = |\lambda| \height(\mathbf{p})$.
+Since $|\lambda| \ge 2$, the magnitude strictly increases. Since $D(n)$ is a non-decreasing function of $n$, the bit-depth $\sigma_G$ must increase or stay same. However, multiplication by $\lambda \ge 2$ guarantees a shift to a higher dyadic interval (or the same interval only in edge cases which resolve upon repeated application). In the limit of repeated multiplication, $\sigma_G$ grows linearly with the logarithm of the scalar.
+\end{proof}
+
+\section{Explicit Möbius Transformations}
+
+We examine the Projective Line $\PLine$, which corresponds to the set of Explicit Rational Pairs $(n, d)$.
+
+\begin{definition}[Explicit Möbius Transformation]
+Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in GL_2(\Z)$. The action of $A$ on an Explicit Pair $\mathbf{x} = (n, q)^{\top}$ is:
+\[
+\mathbf{x}' = A \mathbf{x} = \begin{pmatrix} an + bq \\ cn + dq \end{pmatrix}.
+\]
+\end{definition}
+
+\subsection{Computational Trajectory}
+Consider the matrix $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ acting on $\mathbf{x}_0 = (1, 1)$.
+
+\begin{table}[h]
+\centering
+\caption{Evolution of Explicit States under $M$}
+\label{tab:mobius_evolution}
+\begin{tabular}{cccc}
+\toprule
+Step $k$ & Matrix Operation & Explicit State $(n_k, d_k)$ & $\sigma_G$ \\
+\midrule
+0 & Initial & $(1, 1)$ & 1 \\
+1 & $M \mathbf{x}_0$ & $(2, 1)$ & 2 \\
+2 & $M \mathbf{x}_1$ & $(3, 2)$ & 2 \\
+3 & $M \mathbf{x}_2$ & $(5, 3)$ & 3 \\
+4 & $M \mathbf{x}_3$ & $(8, 5)$ & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this sequence, the Stability Potential $\sigma_G$ grows, reflecting the increasing complexity of the Fibonacci numbers. This growth is intrinsic to the state, not an artifact of representation.
+
+\section{Conclusion}
+
+We have defined the Projective Plane of Explicit Rationals, $\PExp$, as a geometry of distinct integer states. We have shown that linear transformations act lawfully on these states, preserving integrality and divisibility classes.
+
+By refusing to identify scalar multiples of vectors, we retain the ability to track the arithmetic history of a point via the Stability Potential $\sigma_G$. This metric provides a rigorous quantification of the "complexity" or "weight" of a state, distinct from its coordinate position. This framework serves as the geometric foundation for the dynamical systems analyzed in subsequent papers, where $\sigma_G$ will play the role of inertial mass.
+
+\end{document}

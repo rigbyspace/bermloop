@@ -1,0 +1,211 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=.4in}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Event}{\mathbf{E}} 
+
+% Relativistic Components
+\newcommand{\TimeInertia}{T}    
+\newcommand{\SpaceDisp}{X}      
+\newcommand{\InflDet}{K}        
+
+\title{Rational Special Relativity: Exact Invariance of the Spacetime Interval in Explicit Rationals}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Standard formulations of Special Relativity rely on the real continuum to define the Lorentz transformation. We present an alternative formulation strictly within the algebra of Explicit Rational Pairs. We derive the Lorentz boost via the rational parametrization of the unit hyperbola, yielding an integer-only transition matrix that preserves the spacetime interval exactly. We demonstrate that the speed of light corresponds to a singularity in the Inflationary Determinant, where the system enters a Constraint Vacuum. Furthermore, we demonstrate that relativistic inertia is isomorphic to the multiplicative scaling of the integer state, interpreting mass as the accumulation of arithmetic history.
+\end{abstract}
+
+\section{Introduction}
+
+Einstein's Special Relativity postulates the invariance of the spacetime interval. Standard derivations typically employ the Lorentz factor, which introduces square roots and irrational numbers, rendering the theory incompatible with finite-state arithmetic.
+
+We propose that the physical universe operates on a Rational Lattice where states are elements of Explicit Rationals. In this framework, we construct the boost operator using purely algebraic methods. We utilize the rational parametrization of the hyperbola to express spacetime transformations using only integer addition and multiplication.
+
+This formulation yields two significant results. First, the spacetime interval is preserved in the rational value of the state with no truncation error. Second, the speed of light emerges not as an arbitrary limit, but as the boundary where the arithmetic transformation becomes non-invertible.
+
+\section{Rational Minkowski Space}
+
+We define the spacetime arena as a product of Explicit Rational domains.
+
+\subsection{Rational Event}
+A spacetime event is a vector containing a temporal component and a spatial component, both of which are Explicit Rational Pairs.
+
+\subsection{The Rational Interval}
+The squared spacetime interval is the rational value derived from the components. It is defined as the square of the temporal value minus the square of the spatial value. This quantity represents the causal structure of the spacetime lattice.
+
+\section{The Rational Lorentz Transformation}
+
+We seek a linear transformation that maps the spacetime domain to itself such that the interval is invariant.
+
+\subsection{Algebraic Parametrization}
+Instead of defining velocity, we define the boost via a rational generator $u = (n, d)$. We utilize the algebraic identity for generating rational points on the unit hyperbola. This parametrization covers all rational points on the hyperbola using integer arithmetic.
+
+We define three integer components based on this parametrization.
+The Temporal Inertia $T$ is defined as the sum of the squares of the generator components.
+\[
+T = d \cdot d + n \cdot n
+\]
+The Spatial Displacement $X$ is defined as twice the product of the generator components.
+\[
+X = 2 \cdot n \cdot d
+\]
+The Inflationary Determinant $K$ is defined as the difference of the squares of the generator components.
+\[
+K = d \cdot d - n \cdot n
+\]
+
+\subsection{Rational Boost Operator}
+The boost operator acting on the value space is a matrix constructed from these components.
+\[
+\Lambda = \frac{1}{K} \begin{pmatrix} T & X \\ X & T \end{pmatrix}
+\]
+In the domain of Explicit Rationals, this is implemented as a linear transformation on the numerators, combined with a scalar multiplication of the denominators by $K$.
+
+\subsection{Group Closure}
+The set of matrices of this form, where the square of the Temporal Inertia minus the square of the Spatial Displacement equals the square of the Inflationary Determinant, forms a commutative group under matrix multiplication.
+
+\section{Proof of Interval Conservation}
+
+We must prove that the transformation preserves the physical interval.
+
+\subsection{Exact Invariance}
+Let the initial event be $(t, x)$ and the transformed event be $(t', x')$. We apply the linear transformation defined by the boost matrix.
+\[
+t' = \frac{T \cdot t + X \cdot x}{K}, \quad x' = \frac{X \cdot t + T \cdot x}{K}
+\]
+We compute the squared interval of the transformed coordinates.
+\[
+s'^2 = t' \cdot t' - x' \cdot x'
+\]
+Substituting the expressions for $t'$ and $x'$ and factoring out the common denominator $K \cdot K$:
+\[
+s'^2 = \frac{1}{K \cdot K} \left[ (T \cdot t + X \cdot x)^2 - (X \cdot t + T \cdot x)^2 \right]
+\]
+Expanding the squares and grouping terms by $t^2$ and $x^2$:
+\[
+s'^2 = \frac{1}{K \cdot K} \left[ (T^2 - X^2)t^2 - (T^2 - X^2)x^2 \right]
+\]
+We check the identity $T^2 - X^2$ using the definitions of $T$ and $X$:
+\[
+T^2 - X^2 = (d^2 + n^2)^2 - (2nd)^2
+\]
+\[
+= (d^4 + 2n^2d^2 + n^4) - 4n^2d^2
+\]
+\[
+= d^4 - 2n^2d^2 + n^4 = (d^2 - n^2)^2 = K^2
+\]
+Substituting this back into the interval equation:
+\[
+s'^2 = \frac{K^2}{K^2} (t^2 - x^2) = s^2
+\]
+The interval is exactly conserved.
+
+\section{Numerical Verification}
+
+We demonstrate the exactness of the transformation with a concrete example.
+
+\subsection{Example Boost}
+Let the boost generator be $u = (1, 2)$.
+Calculate the components:
+Temporal Inertia $T = 2 \cdot 2 + 1 \cdot 1 = 5$.
+Spatial Displacement $X = 2 \cdot 1 \cdot 2 = 4$.
+Inflationary Determinant $K = 2 \cdot 2 - 1 \cdot 1 = 3$.
+
+The boost matrix is:
+\[
+\Lambda = \frac{1}{3} \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}
+\]
+Consider a rest event at time 3, position 0. The interval is 9.
+Apply the boost:
+\[
+t' = \frac{1}{3}(5 \cdot 3 + 4 \cdot 0) = 5
+\]
+\[
+x' = \frac{1}{3}(4 \cdot 3 + 5 \cdot 0) = 4
+\]
+Check the new interval:
+\[
+5 \cdot 5 - 4 \cdot 4 = 25 - 16 = 9
+\]
+The interval is conserved exactly.
+
+\section{The Light Cone as Arithmetic Singularity}
+
+In standard physics, the speed of light is a physical constant. In Rational Relativity, it is an arithmetic boundary.
+
+\subsection{The Singularity Condition}
+The boost is well-defined if and only if the Inflationary Determinant $K$ is non-zero.
+Recall $K = d \cdot d - n \cdot n$. We distinguish three regimes based on integer comparison.
+
+Subluminal Regime: The square of the denominator is greater than the square of the numerator. $K$ is positive. The transformation is valid.
+
+Luminal Regime: The square of the denominator equals the square of the numerator. $K$ is zero. The transformation involves division by zero in the value projection. In the Explicit Rational domain, this creates a Constraint Vacuum.
+
+Superluminal Regime: The square of the numerator is greater than the square of the denominator. $K$ is negative. The metric signature flips.
+
+At the speed of light, the system encounters a Constraint Vacuum. The denominator of the transformation vanishes. By the axioms of the foundational algebra, the system enters a Suspended State. This implies that a massive object cannot accelerate to the speed of light because the arithmetic machinery required to represent its state collapses.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    % Light Cone
+    \draw[dashed] (-3,-3) -- (3,3) node[right] {$x=t$};
+    \draw[dashed] (-3,3) -- (3,-3);
+    
+    % Hyperbola (Algebraic Plot)
+    % Plotting x = sqrt(t^2 - 1)
+    \draw[blue, thick] plot[domain=-2.1:2.1, samples=100] ({2*cosh(\x)}, {2*sinh(\x)}); 
+    % Note: TikZ uses math functions for plotting, but the concept is algebraic.
+    \node at (2.5, 3.5) {$s \cdot s = \text{const}$};
+    
+    % Points
+    \filldraw[black] (2,0) circle (2pt) node[below right] {Rest $(3,0)$};
+    \filldraw[red] (3.33, 2.66) circle (2pt) node[right] {Boosted $(5,4)$};
+    
+    % Axes
+    \draw[->] (-3.5,0) -- (3.5,0) node[right] {$x$};
+    \draw[->] (0,-3.5) -- (0,3.5) node[above] {$t$};
+\end{tikzpicture}
+\caption{The Rational Light Cone. Valid states lie on the invariant hyperbola. The light cone represents the singularity $K=0$.}
+\end{figure}
+
+\section{Arithmetic Friction and Mass}
+
+While the value of the interval is conserved, the representation changes.
+
+\subsection{Metric Scaling}
+The transformation scales the integer components of the event by a factor of $K$.
+
+\subsection{Growth of Integer State}
+For a boost with generator $u=(n, d)$, the integer components of the event coordinates are multiplied by $K$.
+\[
+\text{New State} = \text{Old State} \cdot K
+\]
+
+\subsection{Inertia as History}
+This provides a rigorous definition of Relativistic Mass. As a particle undergoes boosts, its integer coordinates are scaled by $K$. It becomes heavier in the sense that its integer representation grows, requiring more computational resources to transform further. Mass is simply the accumulated history of acceleration.
+
+\section{Conclusion}
+
+We have formulated Special Relativity strictly within the domain of Explicit Rationals. By parametrizing boosts via the rational generator, we eliminate the need for irrational Lorentz factors. We have proven that the spacetime interval is exactly conserved under these integer operations.
+
+Crucially, we have identified the speed of light as an arithmetic singularity where the metric determinant vanishes, and we have linked relativistic inertia to the growth of the integer state. This suggests that the laws of physics are consequences of the algebraic structure of Explicit Rationals.
+
+\end{document}

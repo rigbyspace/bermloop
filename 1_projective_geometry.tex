@@ -1,0 +1,154 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=1.2in}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PExp}{\mathbb{P}^2(\QExp)} 
+\newcommand{\PLine}{\mathbb{P}^1(\QExp)} 
+\newcommand{\sigmaOp}{\sigma}   
+
+\title{Projective Geometry over the Domain of Explicit Rationals: Conservation of Arithmetic History in Homogeneous Coordinates}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We construct a rigorous formulation of projective geometry over the domain of Explicit Rationals. Unlike standard projective geometry, which treats points as equivalence classes of homogeneous coordinates under scalar multiplication, we define the Explicit Projective Point as a distinct configurational state in the integer lattice. We establish that while projective equivalence relations describe the position of a point in the continuum approximation, the specific integer coordinates encode the arithmetic history and stability potential of the state. We derive the laws of linear transformations and Möbius maps within this unreduced framework, demonstrating that matrix actions on explicit triples preserve the structural lineage of the system. This formalism provides the necessary geometric substrate for tracking the growth of arithmetic complexity in dynamical systems.
+\end{abstract}
+
+\section{Introduction}
+
+The standard construction of the projective plane relies on the identification of all collinear integer triples. A point is defined as the equivalence class where a vector is considered identical to any scalar multiple of itself. In this classical view, the triples $(1, 1, 1)$ and $(5, 5, 5)$ are indistinguishable; they represent the exact same geometric object.
+
+We argue that for systems governed by arithmetic dynamics, this identification constitutes a loss of information. If a process evolves the state $(1, 1, 1)$ into $(5, 5, 5)$ through a series of interactions, the accumulation of magnitude in the coordinates represents a tangible change in the system's internal state.
+
+Therefore, we define the geometry of Explicit Rationals. In this geometry, the fundamental objects are the unreduced integer triples themselves. The equivalence class serves only as a mapping to a value in the continuum, while the dynamics operate strictly on the specific representatives of the class. This approach allows us to utilize linear algebra and Möbius transformations while maintaining the conservation of arithmetic information required by the axioms of Unreduced Rational Dynamics.
+
+\section{The Explicit Projective Plane}
+
+We begin by defining the ambient space for our geometry. We extend the definition of the Explicit Rational Pair from the foundational algebra to the three-dimensional case.
+
+\subsection{Explicit Homogeneous Triple}
+An Explicit Homogeneous Triple is an ordered tuple $p = (x, y, z)$ of integers, subject to the constraint that at least one component is non-zero. The set of all such triples constitutes the state space of the Explicit Projective Plane.
+
+It is crucial to distinguish between the State and the Locus. The State is the triple itself. The Locus is the ray passing through the origin which contains the state.
+
+\subsection{Projective Projection}
+We define the projection map which maps an explicit triple to its classical equivalence class. This map is used solely for external interpretation of position, not for internal dynamics.
+
+\subsection{Axiom of State Distinction}
+In this geometry, for any integer scalar not equal to 0 or 1, we assert that the scaled vector is algebraically distinct from the original vector. The state $(2, 4, 2)$ is distinct from $(1, 2, 1)$. The former implies a history of doubling or accumulation that the latter lacks. This distinction carries the physical implication of mass or inertia in the corresponding dynamical systems.
+
+\subsection{Visualizing the Explicit Ray}
+To illustrate this concept, consider the projective point corresponding to the value 1 (or the slope 1 in the plane). In standard geometry, this is a single point. In Explicit Geometry, this is a discrete lattice of states lying on the line $y=x$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.5]
+    % Draw axes
+    \draw[->] (-0.5,0) -- (4.5,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,4.5) node[above] {$y$};
+    
+    % Draw the ray
+    \draw[dashed, blue] (0,0) -- (4.2,4.2) node[right] {Locus $[1:1]$};
+    
+    % Draw points
+    \filldraw[black] (1,1) circle (2pt) node[anchor=north west] {$(1,1)$};
+    \filldraw[black] (2,2) circle (2pt) node[anchor=north west] {$(2,2)$};
+    \filldraw[black] (3,3) circle (2pt) node[anchor=north west] {$(3,3)$};
+    \filldraw[black] (4,4) circle (2pt) node[anchor=north west] {$(4,4)$};
+    
+    % Annotations
+    \node at (2.5, 0.5) {Distinct States in $\QExp$};
+\end{tikzpicture}
+\caption{The Projective Ray as a Lattice of States. Each black dot represents a unique valid state in the geometry.}
+\end{figure}
+
+\section{Algebraic Structure of Transformations}
+
+The primary engine of movement in projective geometry is the linear transformation. We define these transformations as acting directly on the integer coordinates of the Explicit Triples.
+
+\subsection{Explicit Linear Transformation}
+Let $M$ be an invertible 3 by 3 matrix with integer entries. The action of $M$ on a state $p$ is defined by standard matrix-vector multiplication.
+
+Since $M$ consists of integers and the initial state $p$ consists of integers, the closure of the ring of integers under addition and multiplication guarantees that the transformed state is a valid integer triple.
+
+\subsection{Orbit Structure}
+The action of the general linear group over integers on the projective plane partitions the space into orbits. Unlike in standard projective geometry where the action is transitive on the set of points, here the action preserves the greatest common divisor of the coordinates up to units.
+
+\subsection{Proposition: Conservation of Divisibility Class}
+Let $d$ be the greatest common divisor of the coordinates $x, y, z$. For any unimodular matrix (determinant 1 or -1), the transformed state preserves this divisor $d$. This result is fundamental. It implies that a state cannot spontaneously simplify or complicate its divisibility class under unimodular transformations. Complexity growth must come from specific non-unimodular operations or scalar multiplication.
+
+\section{Complexity Metrics and Stability Potential}
+
+We formally define the metrics of complexity within the projective plane, distinguishing between the geometric size and the arithmetic depth.
+
+\subsection{Unreduced Projective Height}
+For a state $p = (x, y, z)$, the Unreduced Projective Height $H(p)$ is defined as the maximum squared magnitude among its components. We use squared magnitude to avoid absolute values and square roots, adhering to the integer arithmetic constraint.
+\[
+H(p) = \max(x \cdot x, y \cdot y, z \cdot z)
+\]
+
+\subsection{Geometric Stability Potential}
+The geometric stability potential $\sigmaOp$ is defined as the integer height itself.
+\[
+\sigmaOp(p) = H(p)
+\]
+This metric provides a coordinate-independent measure of the computational resources required to represent the state. Unlike the standard logarithmic height used in Diophantine geometry, which operates on reduced fractions, $\sigmaOp$ measures the complexity of the representation.
+
+\subsection{Theorem: Monotonic Growth under Scalar Multiplication}
+We now state that scalar multiplication strictly increases the Stability Potential. Let $p$ be an explicit state and let $k$ be an integer with squared magnitude greater than 1. Then the Stability Potential of the scaled state $kp$ is strictly greater than the Stability Potential of $p$.
+\[
+\sigmaOp(kp) = (k \cdot k) \cdot \sigmaOp(p) > \sigmaOp(p)
+\]
+This inequality formalizes the notion that the Explicit State contains at least as much information as the classical point, and usually more.
+
+\section{Explicit Möbius Transformations}
+
+We examine the Projective Line, which corresponds to the set of Explicit Rational Pairs $(n, d)$.
+
+\subsection{Explicit Möbius Transformation}
+Let $A$ be a 2 by 2 matrix with integer entries. The action of $A$ on an Explicit Pair $x = (n, q)$ is the standard matrix-vector product. This definition aligns with the standard fractional linear transformation but calculates the numerator and denominator separately and explicitly.
+
+\subsection{Computational Trajectory}
+Consider the matrix $M$ with rows $(1, 1)$ and $(1, 0)$. This matrix generates the Fibonacci sequence. Acting on the initial state $(1, 1)$, the sequence of states evolves as shown in Table 1.
+
+\begin{table}[h]
+\centering
+\caption{Evolution of Explicit States under M}
+\label{tab:mobius_evolution}
+\begin{tabular}{ccc}
+\toprule
+Step & Explicit State & Stability Potential \\
+\midrule
+0 & $(1, 1)$ & 1 \\
+1 & $(2, 1)$ & 4 \\
+2 & $(3, 2)$ & 9 \\
+3 & $(5, 3)$ & 25 \\
+4 & $(8, 5)$ & 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this sequence, the Stability Potential grows, reflecting the increasing complexity of the Fibonacci numbers. This growth is intrinsic to the state, not an artifact of representation.
+
+\section{Conclusion}
+
+We have defined the Projective Plane of Explicit Rationals as a geometry of distinct integer states. We have shown that linear transformations act lawfully on these states, preserving integrality and divisibility classes.
+
+By refusing to identify scalar multiples of vectors, we retain the ability to track the arithmetic history of a point via the Stability Potential. This metric provides a rigorous quantification of the complexity or weight of a state, distinct from its coordinate position. This framework serves as the geometric foundation for the dynamical systems analyzed in subsequent papers, where Stability Potential will play the role of inertial mass.
+
+\end{document}

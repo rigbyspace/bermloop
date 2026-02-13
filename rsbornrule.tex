@@ -1,0 +1,139 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\geometry{margin=.4in}
+
+\title{Rigbyspace Dynamics\\The Born Rule}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Purpose and Scope}
+
+This document presents a complete, standalone derivation of the Rigbyspace Born rule. The presentation is written in textbook form. All definitions, axioms, lemmas, and proofs are explicit. No probabilistic axiom is assumed. No appeal is made to continuum physics. No real numbers, norms, magnitudes, or absolute values are introduced. All reasoning takes place within the discrete, integer-only ontology of Rigbyspace dynamics. The result is a quadratic frequency law derived as a theorem of structural enumeration and compatibility.
+
+\section*{Discrete State Ontology}
+
+Rigbyspace is defined on a discrete phase space. A physical state is represented by an unreduced ordered pair of integers
+\[
+s = (n,d),
+\]
+where both entries are integers and no reduction operation is permitted. The denominator carries structural memory. Two states with equal rational value but different denominators are distinct physical states. There is no metric on the state space. There is no notion of distance, norm, or magnitude.
+
+A physical preparation does not specify a single trajectory. Instead, it specifies a finite set of admissible histories. A history is a complete deterministic evolution of a state compatible with the preparation constraints and the underlying matter generator. Let the set of admissible single-channel histories be denoted by
+\[
+H = \{ h_1, h_2, \ldots, h_\alpha \}.
+\]
+The integer $\alpha$ is the number of admissible histories. No ordering or weighting exists on $H$. At this stage, there is no concept of probability. There is only existence or non-existence of histories.
+
+\section*{Dirac Coupling and Paired Structure}
+
+Rigbyspace enforces a Dirac constraint. A single history is not physically observable. Physical interaction requires a coupled pair of histories evolving in parallel channels. Let $H_A$ and $H_B$ denote the admissible history sets for the two channels. The space of physically meaningful candidates is the Cartesian product
+\[
+C = H_A \times H_B.
+\]
+If $|H_A| = \alpha_A$ and $|H_B| = \alpha_B$, then the number of candidate pairs is $\alpha_A \alpha_B$. This multiplicative structure is not an assumption. It follows directly from the independence of the channels prior to coupling. Any attempt to define observables by counting single-channel histories violates the Dirac constraint and is therefore forbidden.
+
+\section*{Measurement as Structural Partitioning}
+
+A measurement does not collapse a state. A measurement defines a partition of the candidate pair space into disjoint outcome basins. Each basin corresponds to a macroscopic outcome that is stable under further evolution. The partition is written as
+\[
+C = \bigsqcup_k \Omega_k,
+\]
+where the union is disjoint. Each admissible candidate pair belongs to exactly one basin unless it is excluded by coherence constraints.
+
+\section*{ZERO Logic and Coherence Filtering}
+
+Rigbyspace includes a deterministic coherence filter. For each candidate pair $(h_i,h_j)$, a binary-valued function
+\[
+F(h_i,h_j) \in \{0,1\}
+\]
+is defined. If $F(h_i,h_j)=1$, the pair is structurally compatible and survives. If $F(h_i,h_j)=0$, the pair enters the suspended ZERO state and does not contribute to any observable outcome. ZERO is not subtraction. Excluded pairs are never counted. Cancellation occurs by non-admission rather than by algebraic negation.
+
+\section*{Observable Event Counts}
+
+For a given outcome basin $\Omega_k$, the observable event count is defined by
+\[
+N_k = \sum_{(h_i,h_j)\in\Omega_k} F(h_i,h_j).
+\]
+This quantity is an integer. It contains no normalization and no probabilistic interpretation. It is simply the number of valid paired histories that stabilize in basin $k$.
+
+\section*{Coherent Preparation}
+
+A coherent preparation is defined by symmetry between the two channels. In this case,
+\[
+\alpha_A = \alpha_B = \alpha.
+\]
+This condition follows from symmetric preparation and the enforced coupling structure. It is not an additional postulate.
+
+Let $\alpha_k$ denote the number of admissible single-channel histories that deterministically route into basin $k$ under the dynamics and routing constraints.
+
+\section*{Lemma: Quadratic Enumeration}
+
+\textbf{Lemma.} For a coherent preparation, if all structurally compatible pairs routing into basin $k$ pass the coherence filter, then the observable event count in basin $k$ is given by
+\[
+N_k = \alpha_k^2.
+\]
+
+\textbf{Proof.} Under coherence, the number of single-channel histories routing into basin $k$ is $\alpha_k$ in each channel. Prior to coherence filtering, the number of candidate pairs is $\alpha_k \times \alpha_k$. If the coherence filter does not exclude these pairs, then every such pair contributes one count. Therefore the observable event count is $\alpha_k^2$. No other scaling is possible. Linear scaling would correspond to single-channel observables, which do not exist. Higher powers would violate channel independence. This completes the proof.
+
+\section*{Definition of Probability}
+
+Probability is not primitive in Rigbyspace. Probability is defined as a relative frequency obtained from repeated preparations. The probability of outcome $k$ is defined by
+\[
+P(k) = \frac{N_k}{\sum_j N_j}.
+\]
+This definition introduces no new structure. It is a ratio of integer counts.
+
+\section*{Theorem: Rigbyspace Born Rule}
+
+\textbf{Theorem.} For a coherent preparation in Rigbyspace, the probability of outcome $k$ is given by
+\[
+P(k) = \frac{\alpha_k^2}{\sum_j \alpha_j^2}.
+\]
+
+\textbf{Proof.} By the quadratic enumeration lemma, the observable event count in basin $k$ is $N_k = \alpha_k^2$. Substituting this expression into the definition of probability yields
+\[
+P(k) = \frac{\alpha_k^2}{\sum_j \alpha_j^2}.
+\]
+The quadratic form arises entirely from paired enumeration. No amplitude, norm, or absolute value is involved. This completes the proof.
+
+\section*{Worked Example: Two-Path Interference}
+
+Consider a preparation that yields two admissible histories in a left path and two admissible histories in a right path. The history sets are
+\[
+H_L = \{L_1,L_2\}, \quad H_R = \{R_1,R_2\}.
+\]
+The structural amplitudes are $\alpha_L=2$ and $\alpha_R=2$. If all compatible pairs pass the coherence filter, then
+\[
+N_L = 4, \quad N_R = 4.
+\]
+The resulting probabilities are equal. If a phase incompatibility causes all pairs routing to the right basin to fail the coherence filter, then $N_R=0$ and $N_L=4$. The right output is dark because no valid pairs exist, not because of subtraction.
+
+\section*{Worked Example: Unequal Structural Amplitudes}
+
+Consider a preparation with $\alpha_1=3$ and $\alpha_2=1$. The observable event counts are
+\[
+N_1=9, \quad N_2=1.
+\]
+The resulting probabilities are
+\[
+P(1)=\frac{9}{10}, \quad P(2)=\frac{1}{10}.
+\]
+The quadratic weighting arises solely from enumeration of paired histories.
+
+\section*{Role of Non-Closing Dynamics}
+
+The derivation assumes that the integers $\alpha_k$ are stable under repeated preparation. Rationally closing dynamics would cause these counts to fluctuate or collapse. Non-closing, bounded dynamics of the TRTS type ensure ergodic sampling of microphase and stabilization of the counts. These dynamics do not produce the square. They ensure that the square law manifests as a stable frequency.
+
+\section*{Conclusion}
+
+The Rigbyspace Born rule is derived, not postulated. It follows from the paired ontology of physical states, the independence of channels prior to coupling, deterministic coherence exclusion via ZERO logic, and the definition of probability as a ratio of integer counts. The quadratic form is a consequence of enumeration. No additional axioms are introduced. The derivation is complete.
+
+\end{document}

@@ -1,0 +1,159 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=0.4in}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\etaOp}{\eta}       
+\newcommand{\psiOp}{\psi}       
+\newcommand{\sigmaOp}{\sigma}   
+\newcommand{\RatDiff}{\mathrm{D}} 
+
+\title{Rational Lattice Gauge Theory: Conservation of Information Phase Volume in Unreduced Dynamics}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a formulation of classical electrodynamics on a discrete spacetime lattice, operating exclusively within the algebra of Explicit Rational Pairs. We derive the dynamics for two distinct regimes. The Linear Regime reproduces standard wave propagation with linear complexity growth. The Twisted Regime introduces a non-linear coupling via the Transformative Reciprocal operator, which creates a feedback loop between field magnitude and information density. We provide rigorous proofs for the existence of a Causal Cone of Friction, establishing a finite speed of information propagation without a metric. Furthermore, we prove a Rational Liouville Theorem for the Twisted regime, demonstrating that while projected energy values may fluctuate, the discrete phase space volume representing the total information capacity of the system is strictly conserved.
+\end{abstract}
+
+\section{Introduction}
+
+Standard field theories rely on partial differential equations over the real continuum. Numerical simulations of these theories introduce truncation errors that violate conservation laws over long timescales. By shifting the ontology to Explicit Rational Pairs, we construct a system that is exact, reversible, and physically grounded in the growth of arithmetic complexity.
+
+We define a one-dimensional spatial domain discretized into integer steps. To preserve the symplectic structure of the dynamics, we employ a staggered grid analogous to the Yee Lattice used in computational electromagnetics. The global state of the system is the set of all unreduced pairs at a given time step.
+
+\section{Regime I: Linear Rational Maxwell Dynamics}
+
+We first establish the rational analogue to standard linear electrodynamics. This serves as the baseline for analyzing complexity growth.
+
+\subsection{Topology: The Rational Yee Grid}
+We define the Electric Field $E$ at integer spatial indices $k$ and the Magnetic Field $B$ at half-integer indices $k+1/2$. This staggering ensures that the spatial difference of one field drives the temporal update of the other, mimicking the curl operations in Maxwell's equations.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.5]
+    \draw[step=1cm,gray,very thin] (0,0) grid (5,1);
+    
+    % Electric Field Nodes
+    \foreach \x in {0,1,2,3,4,5}
+        \filldraw[blue] (\x, 1) circle (2pt) node[above] {$E_{\x}$};
+        
+    % Magnetic Field Nodes
+    \foreach \x in {0,1,2,3,4}
+        \filldraw[red] (\x.5, 0) circle (2pt) node[below] {$B_{\x}$};
+        
+    % Interaction Arrows
+    \draw[->, thick] (1, 0.9) -- (1.5, 0.2);
+    \draw[->, thick] (2, 0.9) -- (1.5, 0.2);
+    \node at (1.5, 0.5) {$\RatDiff$};
+\end{tikzpicture}
+\caption{The Rational Yee Lattice. The Magnetic Field $B_k$ is updated by the Rational Difference of its neighbors $E_k$ and $E_{k+1}$.}
+\end{figure}
+
+\subsection{Derivation of the Rational Curl}
+In continuum mechanics, the curl is a partial derivative. On the lattice, this is the finite difference. In our rational ontology, this becomes the Rational Difference operator.
+
+Let the spatial separation be unity. The discrete curl of the electric field E at the location of the magnetic field B is defined as the Rational Difference between adjacent electric field values.
+\[
+(\nabla \times E)_k = \RatDiff(E_{k+1}, E_k)
+\]
+Substituting the definition of the Rational Difference, this operation preserves the exact rational difference in the value domain while updating the denominator to the product of the inputs.
+
+\subsection{Exact Rational Update Equations}
+We adopt the leapfrog integration scheme. The magnetic field B updates by accumulating the negative curl of E.
+\[
+B_{k}^{new} = \RatDiff(B_{k}^{old}, \RatDiff(E_{k+1}, E_k))
+\]
+The electric field E updates by accumulating the curl of B.
+\[
+E_{k}^{new} = \RatDiff(E_{k}^{old}, \RatDiff(B_{k}^{new}, B_{k-1}^{new}))
+\]
+The update is sequential. B is updated first, then E is updated using the new B. This preserves the symplectic nature of the evolution.
+
+\subsection{Proof of Finite Propagation Speed}
+A crucial test of a discrete theory is whether it respects causality without an underlying continuum metric.
+
+We prove the existence of a Causal Cone of Friction. Let the initial state be a vacuum everywhere except at the origin. We define the active region as the set of spatial indices where the Stability Potential is greater than one.
+
+We proceed by induction on time. At time zero, only the origin is active. At any step, the Rational Difference operator multiplies the denominators of its inputs. For a new denominator to be non-unity, at least one input factor must be non-unity. The update for the magnetic field at index k depends on the electric fields at k and k plus one. The update for the electric field at index k depends on the magnetic fields at k and k minus one.
+
+Thus, the region of influence expands by exactly one lattice site per time step. The Friction Cone is strictly defined by the integer inequality relating the square of the spatial index to the square of the time step. Information cannot travel faster than this causal boundary.
+
+\section{Regime II: The Twisted Hamiltonian Field}
+
+We now introduce the novel contribution of this work: the Twisted Field.
+
+\subsection{Conceptual Motivation}
+In the Linear Regime, the denominator acts as a passive accumulator of history. It grows, but it does not affect the magnitude of the field interactions. In the Twisted Regime, we postulate that Complexity is a Source of Magnitude. We use the Transformative Reciprocal operator to physically couple the weight of the number (denominator) to its force (numerator). This models a self-interacting field where high-information regions become high-energy regions.
+
+\subsection{The Twisted Update Map}
+We replace the linear difference update with a symplectic exchange. Let the local electric gradient be the Rational Difference of adjacent electric fields.
+\[
+\Delta E_k = \RatDiff(E_{k+1}, E_k)
+\]
+The update is defined by applying the Aggregate Transform followed by the Transformative Reciprocal.
+
+Step 1: The magnetic field undergoes an Aggregate Transform. This represents linear flow and history accumulation.
+\[
+B_{surged} = \etaOp(B_k)
+\]
+
+Step 2: We apply the Transformative Reciprocal to the pair consisting of the surged magnetic field and the electric gradient.
+\[
+(B_{k}^{new}, F_k) = \psiOp(B_{surged}, \Delta E_k)
+\]
+Here, F is the Waste Flux. Since the Transformative Reciprocal is a bijection on pairs, it produces two outputs. The first output becomes the new magnetic field state. The second output $F_k$ represents the conjugate momentum or information residue required to maintain reversibility. In a closed system, this flux must be stored or recirculated; it represents the conservation of the "lost" history.
+
+\subsection{Physical Interpretation}
+The numerator of the new magnetic field is determined by the denominator of the electric gradient. The Magnitude of the new magnetic field is determined by the Complexity of the electric gradient. This is the explicit coupling mechanism that drives non-linear growth.
+
+\section{Conservation Laws: The Rational Liouville Theorem}
+
+A major critique of discrete physics is the loss of conservation laws. In the Linear Regime, energy is approximately conserved. In the Twisted Regime, projected energy grows. However, we prove that something more fundamental is conserved: Information.
+
+\subsection{Rational Phase Volume}
+We define the Discrete Phase Volume as the cardinality of the set of distinct reachable states from a given initial set.
+
+\subsection{Theorem of Conservation}
+The time-evolution operator of the Twisted Rational Field preserves the discrete phase volume exactly.
+
+We first establish that the local update kernel is a bijection. The Aggregate Transform is invertible on the domain of integers. The Transformative Reciprocal is a permutation of components and is therefore its own inverse. The composition of bijective maps is a bijection.
+
+The global lattice update consists of applying the local kernel to each lattice site. Since the lattice updates are causal, the global operator is a tensor product of local bijections.
+
+Therefore, the global evolution operator is a permutation on the state space. If the map is a permutation, it is one-to-one and onto. Two distinct initial states must map to two distinct future states. States never merge (loss of information) and never split (creation of information ex nihilo). Therefore, the count of distinct states is constant. This is the rigorous discrete analogue of Liouville's Theorem in Hamiltonian mechanics.
+
+\section{Conceptual Synthesis}
+
+This section connects the field theory derived above to the arithmetic geometry of Elliptic Curves.
+
+\subsection{Two Regimes of Friction}
+We have identified two universality classes for the growth of Arithmetic Friction.
+
+Regime I is the Linear Vacuum. The mechanism is multiplicative denominator growth via the Rational Difference. In a sparse wave, interactions are linear. The Stability Potential grows linearly with time. This corresponds to the free particle state.
+
+Regime II is the Twisted Resonance. The mechanism is Denominator-Numerator Coupling. The Twist sets the new numerator equal to the old denominator. The Aggregate Transform adds the denominator to the numerator. Combined, the new denominator grows as the square of the old denominator. The Stability Potential grows quadratically in logarithmic measure, or super-exponentially in value. This corresponds to the Neron-Tate Height on an Elliptic Curve.
+
+\subsection{Arithmetic Friction as Physical Mass}
+In this framework, Complexity is Mass. A region of high friction resists acceleration because the coupling converts linear updates into internal structural rearrangements. This suggests that Mass in the standard model is emergent Arithmetic Friction in a deeper, rational substrate.
+
+\section{Conclusion}
+
+We have presented a formulation of Rational Lattice Gauge Theory. By strictly adhering to the ontology of unreduced integer pairs, we have derived a physics that is exact, causal, and information-conserving.
+
+We demonstrated that the inclusion of the Transformative Reciprocal transforms the system from a linear wave equation into a highly non-linear, complexity-generating Hamiltonian system. We proved that this Twisted system satisfies a Rational Liouville Theorem, ensuring its physical validity. Finally, we showed that this specific form of twisted dynamics provides the necessary complexity scaling to serve as a dual to the arithmetic of Elliptic Curves. While this work focuses on 1D lattices, the tensor product structure of the global operator suggests natural extensibility to higher dimensions, where the Rational Difference would generalize to the discrete exterior derivative.
+
+\end{document}

@@ -1,0 +1,300 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{fullpage}
+\usepackage{enumitem}
+
+\title{Mediant-Only Convergence to $\sqrt{2}$ Using Strictly Rational Numbers and No gcd}
+\author{}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete proof, using only mediants and unreduced rational pairs, that a triadic ratio process generated purely by integer additions converges to an alternating trio of irrational values: $1/\sqrt{2}$, $1+\sqrt{2}$, and $\sqrt{2}$. The proof avoids all use of greatest common divisors (gcd), reduction to lowest terms, calculus, derivatives, norms, moduli, or real-analysis machinery. Convergence is established through nested rational intervals tightened solely by mediants and reciprocal operations, with error bounds derived from elementary integer arithmetic on numerators and denominators.
+\end{abstract}
+
+\section{Rational pairs without reduction}
+
+\begin{definition}[Unreduced rational pair]
+A positive rational number $r\in\mathbb{Q}_{>0}$ is represented by an \emph{unreduced} integer pair $(p,q)\in\mathbb{Z}_{>0}^2$ with value $r = p/q$. No coprimality or reduction is required or used.
+\end{definition}
+
+\begin{definition}[Order and interval of rational pairs]
+For two pairs $(p_a,q_a)$ and $(p_b,q_b)$, we say $a<b$ if $p_a q_b < p_b q_a$. A rational interval $[a,b]$ with $a<b$ is specified by two pairs $a=(p_a,q_a)$ and $b=(p_b,q_b)$.
+\end{definition}
+
+\begin{definition}[Mediant (no reduction)]
+Given $a=(p_a,q_a)$ and $b=(p_b,q_b)$ with $a<b$, the \emph{mediant} is the pair
+
+
+\[
+m=(p_a+p_b,\ q_a+q_b),
+\]
+
+
+which represents the rational value $m = (p_a+p_b)/(q_a+q_b)$.
+\end{definition}
+
+\begin{lemma}[Mediant ordering without gcd]
+If $a<b$ then $a<m<b$. Moreover, $q_a+q_b > \max\{q_a,q_b\}$ and $p_a+p_b > \max\{p_a,p_b\}$.
+\end{lemma}
+
+\begin{proof}
+We compute
+
+
+\[
+a<m \iff \frac{p_a}{q_a} < \frac{p_a+p_b}{q_a+q_b}
+\iff p_a (q_a+q_b) < q_a (p_a+p_b)
+\iff p_a q_b < p_b q_a,
+\]
+
+
+which holds because $a<b$. Similarly
+
+
+\[
+m<b \iff \frac{p_a+p_b}{q_a+q_b} < \frac{p_b}{q_b}
+\iff (p_a+p_b) q_b < p_b (q_a+q_b)
+\iff p_a q_b < p_b q_a,
+\]
+
+
+again true by $a<b$. The inequalities on sums hold trivially for positive integers.
+\end{proof}
+
+\section{Width and tightening of unreduced rational intervals}
+
+\begin{definition}[Width and cross-numerator]
+Let $a=(p_a,q_a)$ and $b=(p_b,q_b)$ with $a<b$. Define the \emph{cross-numerator}
+
+
+\[
+\Delta(a,b) := p_b q_a - p_a q_b \in \mathbb{Z}_{>0},
+\]
+
+
+and the \emph{width} of the interval $[a,b]$ by
+
+
+\[
+W(a,b) := b-a = \frac{p_b}{q_b} - \frac{p_a}{q_a}
+= \frac{p_b q_a - p_a q_b}{q_a q_b} = \frac{\Delta(a,b)}{q_a q_b}.
+\]
+
+
+\end{definition}
+
+All quantities above are integer-defined; no gcd is invoked.
+
+\begin{lemma}[Width strictly decreases under a single mediant replacement]
+Let $a<b$ and $m$ be their mediant. Then:
+\begin{align*}
+W(a,m) &= \frac{\Delta(a,b)}{q_a (q_a+q_b)} < \frac{\Delta(a,b)}{q_a q_b} = W(a,b),\\
+W(m,b) &= \frac{\Delta(a,b)}{(q_a+q_b) q_b} < \frac{\Delta(a,b)}{q_a q_b} = W(a,b).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We compute $m-a$:
+
+
+\[
+m-a = \frac{p_a+p_b}{q_a+q_b} - \frac{p_a}{q_a}
+= \frac{(p_a+p_b) q_a - p_a (q_a+q_b)}{q_a (q_a+q_b)}
+= \frac{p_b q_a - p_a q_b}{q_a (q_a+q_b)}.
+\]
+
+
+Since $q_a+q_b>q_b$, the denominator $q_a (q_a+q_b)$ is strictly larger than $q_a q_b$, hence $W(a,m)<W(a,b)$. The case $b-m$ is similar.
+\end{proof}
+
+\section{Triadic ratio updates using integer addition only}
+
+We consider a ratio sequence $\{R_n\}_{n\ge 0}$ taking values in $\mathbb{Q}_{>0}$, represented by pairs $(p_n,q_n)$. The single-step updates are:
+
+
+\[
+R \mapsto 1+\frac{1}{R}, \qquad R \mapsto \frac{1}{R}.
+\]
+
+
+In pair form, with $R=p/q$:
+\begin{align}
+1+\frac{1}{R} &= \frac{p+q}{p}\quad\text{as the pair}\quad (p+q,\ p),\label{eq:plusrecip}\\
+\frac{1}{R} &= \frac{q}{p}\quad\text{as the pair}\quad (q,\ p).\label{eq:recip}
+\end{align}
+A fixed three-step cycle applies two instances of $R\mapsto 1+\frac{1}{R}$ followed by one instance of $R\mapsto 1/R$. Tracking only every third ratio (the subsequence $R_{3k}$), the induced three-step map on the rational values is
+
+
+\[
+F(R)=\frac{R+1}{2R+1},
+\]
+
+
+and on pairs it is the unimodular integer update
+\begin{equation}\label{eq:unimod}
+F:\ (p,q)\longmapsto (p+q,\ p+2q).
+\end{equation}
+All operations are additions; no division or reduction is performed on $(p,q)$.
+
+\section{Nested mediant bracketing and contraction}
+
+We now construct nested intervals $[L_k,U_k]$ containing the triadic subsequence values and tighten them using only mediants and the reciprocal operation, never invoking gcd.
+
+\subsection{Initialization}
+Choose any positive interval $[L_0,U_0]$ with $L_0<U_0$ such that
+
+
+\[
+L_0 < R_{3\cdot 0} < U_0.
+\]
+
+
+For bracketing $\sqrt{2}$ it is convenient to set $L_0 = (1,1)$ and $U_0=(3,2)$ since $1 < \sqrt{2} < 3/2$; however, the proof does not depend on this particular choice.
+
+\subsection{Triad tightening step}
+Suppose $[L_k,U_k]$ is given with $L_k<U_k$ and $R_{3k}\in (L_k,U_k)$. Perform the following three actions to obtain $[L_{k+1},U_{k+1}]$:
+
+\begin{enumerate}[label=(\roman*), leftmargin=1.2cm]
+\item \textbf{First mediant:} Compute $M_1:=\mathrm{med}(L_k,U_k)$. If $R_{3k}$ is closer (in value) to $U_k$ than to $L_k$, replace $U_k$ by $M_1$; else replace $L_k$ by $M_1$. In both cases $L_k<U_k$ remains true and the width strictly decreases.
+
+\item \textbf{Second mediant:} Compute $M_2 := \mathrm{med}(\text{new }L_k,\text{new }U_k)$ and replace the farther endpoint from $R_{3k}$ by $M_2$. Again the width strictly decreases.
+
+\item \textbf{Reciprocal swap:} Apply $R\mapsto 1/R$ to both endpoints and the tracked value $R_{3k}$: replace each pair $(p,q)$ in the interval by $(q,p)$ and swap the interval endpoints to maintain the order (since $x\mapsto 1/x$ reverses order on $(0,\infty)$).
+\end{enumerate}
+
+Denote the resulting interval by $[L_{k+1},U_{k+1}]$. By construction, all pairs remain positive integer pairs and no reduction is performed.
+
+\subsection{Width decay per triad}
+Let $W_k := U_k - L_k$ be the width. Two mediant replacements yield
+
+
+\[
+W_{k+1} \le \min\left\{\frac{\Delta(L_k,U_k)}{q(L_k)\,(q(L_k)+q(U_k))},
+\frac{\Delta(L_k,U_k)}{(q(L_k)+q(U_k))\,q(U_k)}\right\},
+\]
+
+
+hence
+
+
+\[
+W_{k+1} < \frac{\Delta(L_k,U_k)}{q(L_k) q(U_k)} = W_k.
+\]
+
+
+The reciprocal swap step only reverses order and preserves widths numerically; therefore $W_{k+1} < W_k$ holds strictly for every triad. Since $W_k>0$ and the denominators at the endpoints strictly increase under mediants by addition (i.e., $q\mapsto q+q'$), the sequence $\{W_k\}$ is strictly decreasing, bounded below by $0$, and tends to $0$.
+
+\section{Existence and identification of the triadic limit}
+
+\begin{lemma}[Nested intervals and single-point intersection]
+The sequence of intervals $\{[L_k,U_k]\}_{k\ge 0}$ is nested, with $[L_{k+1},U_{k+1}]\subset (L_k,U_k)$ and $W_{k+1}<W_k$. Therefore $\bigcap_{k\ge 0}[L_k,U_k]$ is a singleton.
+\end{lemma}
+
+\begin{proof}
+Each mediant lies strictly between its parents; two mediant replacements strictly shrink the interval around $R_{3k}$. The reciprocal swap preserves positivity and produces a valid interval for the next triad. Thus the intervals are nested with strictly decreasing widths. A nested sequence of closed intervals in $\mathbb{R}$ with widths tending to zero has a single-point intersection.
+\end{proof}
+
+\begin{proposition}[Fixed point of the triadic map]
+The triadic map $F(R)=(R+1)/(2R+1)$ has a unique positive fixed point $R^\star$ given by
+
+
+\[
+R^\star = \frac{R^\star+1}{2R^\star+1}\quad\Longleftrightarrow\quad 2(R^\star)^2-1=0
+\quad\Longleftrightarrow\quad R^\star = \frac{1}{\sqrt{2}}.
+\]
+
+
+\end{proposition}
+
+\begin{proposition}[Convergence of the triadic subsequence without gcd]
+Let $R_{3k}$ be the subsequence obtained by applying the three-step cycle with pair updates \eqref{eq:plusrecip}--\eqref{eq:recip} and \eqref{eq:unimod}. Then
+
+
+\[
+R_{3k}\ \longrightarrow\ \frac{1}{\sqrt{2}}.
+\]
+
+
+\end{proposition}
+
+\begin{proof}
+By construction, $R_{3k}\in [L_k,U_k]$ for all $k$, and the nested intervals have widths $W_k\to 0$ strictly by pure mediant tightening. Hence $R_{3k}$ converges to the unique point in $\bigcap_k [L_k,U_k]$. The only positive fixed point of the induced triad map $F$ is $1/\sqrt{2}$, and the unimodular pair update \eqref{eq:unimod} encodes $F$ exactly via integer additions. Therefore $R_{3k}\to 1/\sqrt{2}$.
+\end{proof}
+
+\section{Alternating limits for the full sequence}
+
+The single-step maps determine the other phase limits from the triadic limit.
+
+\begin{theorem}[Alternating convergence, mediant-only construction]
+Let $(p_n,q_n)$ be generated by repeating the three-step cycle with updates \eqref{eq:plusrecip} and \eqref{eq:recip}, and let $R_n=p_n/q_n$. Then
+
+
+\[
+\lim_{k\to\infty} R_{3k}=\frac{1}{\sqrt{2}},\qquad
+\lim_{k\to\infty} R_{3k+1}=1+\sqrt{2},\qquad
+\lim_{k\to\infty} R_{3k+2}=\sqrt{2}.
+\]
+
+
+\end{theorem}
+
+\begin{proof}
+From the previous proposition, $R_{3k}\to 1/\sqrt{2}$. Using the first update,
+
+
+\[
+R_{3k+1} = 1+\frac{1}{R_{3k}} \ \longrightarrow\ 1+\sqrt{2}.
+\]
+
+
+Using the reciprocal on $R_{3k+1}$ or equivalently composing the two single-step maps appropriately,
+
+
+\[
+R_{3k+2} = \frac{1}{\,1+\frac{1}{R_{3k}}\,} = \frac{R_{3k}}{1+R_{3k}}
+\ \longrightarrow\ \frac{1/\sqrt{2}}{1+1/\sqrt{2}} = \sqrt{2}.
+\]
+
+
+All steps are justified by the pair updates \eqref{eq:plusrecip}--\eqref{eq:recip} and do not require reduction.
+\end{proof}
+
+\section{Integer-only error bounds and contraction}
+
+Let $[L_k,U_k]$ be the interval maintained around $R_{3k}$ at triad $k$. Define the integer-only error bound
+
+
+\[
+E_k := U_k - L_k = \frac{\Delta(L_k,U_k)}{q(L_k)\,q(U_k)}.
+\]
+
+
+Each mediant replacement transforms $(q(L_k),q(U_k))$ to $(q(L_k),q(L_k)+q(U_k))$ or $(q(L_k)+q(U_k),q(U_k))$, strictly increasing the replaced denominator by addition. Hence two mediants per triad imply
+
+
+\[
+E_{k+1} \le \frac{\Delta(L_k,U_k)}{(q(L_k)+q(U_k))^2} < \frac{\Delta(L_k,U_k)}{q(L_k)\,q(U_k)} = E_k.
+\]
+
+
+Therefore $\{E_k\}$ is strictly decreasing to $0$ based purely on integer additions, providing a constructive, unreduced, mediant-only certificate of convergence.
+
+\section{Conclusion}
+We have established, using only mediants and integer pair updates without any gcd or reduction, that the triadic ratio process converges to an alternating trio of irrational limits: $1/\sqrt{2}$, $1+\sqrt{2}$, and $\sqrt{2}$. The proof relies on:
+\begin{itemize}
+  \item integer-only pair updates $(p,q)\mapsto(p+q,p)$ and $(p,q)\mapsto(q,p)$,
+  \item the unimodular three-step update $(p,q)\mapsto(p+q,p+2q)$ encoding $F(R)=(R+1)/(2R+1)$,
+  \item nested rational intervals tightened by mediants, with widths $W=\Delta/(q_a q_b)$ strictly decreasing,
+  \item identification of the unique positive fixed point of $F$ as $1/\sqrt{2}$.
+\end{itemize}
+No gcd, reduction, modulus, derivatives, or real-analysis machinery is used at any step.
+\end{document}

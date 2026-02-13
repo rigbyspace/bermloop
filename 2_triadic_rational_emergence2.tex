@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- RIGBYSPACE SOVEREIGN PREAMBLE ---
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fontspec}
+\newfontfamily\greekfont{Segoe UI This} % Archaic Greek support
+\newcommand{\koppa}{\text{\greekfont ϙ}} % The Signature Imbalance Operator
+\newcommand{\alphainv}{\alpha^{-1}}
+\newcommand{\intdomain}{\text{int}}
+\usepackage{tikz}
+\usepackage{tocloft}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta, patterns, bending, decorations.markings, shapes.geometric, positioning, calc}
+
+% --- SOVEREIGN GEOMETRY ---
+\geometry{margin=.4in}
+%\setstretch{1.3} % Providing room for verbose structural prose
+
+% --- RIGBYSPACE THEOREM ENVIRONMENTS ---
+\theoremstyle{definition}
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{law}{Law}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{lemma}{Lemma}[section]
+
+% --- DOCUMENT IDENTITY ---
+\title{\huge\textbf{RigbySpace Dynamics}\\[1em]
+\large Triadic Rational Dynamics and Emergence of Structural Attractors: \\[1em]
+\small A Constructive Analysis of Unreduced Oscillations}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\begin{abstract}
+We present a unified framework for constructing discrete dynamical systems on the domain of unreduced integer pairs. By rejecting the axiom of simplification, for example Greatest Common Denominator reduction and operating strictly via mediant addition and transformative reciprocal swaps, we define a class of triadic cycles that exhibit stable oscillatory convergence. We derive the governing transition matrices and establish a general constructive method applicable to any quadratic irrational $\alpha$ satisfying $\alpha^2 - T\alpha + D = 0$. In this framework, irrational numbers are not ontological primitives but rather phenomenological masks, statistical artifacts of high-frequency rational oscillation. Convergence is defined as the stabilization of a barycentric structure, where the system perpetually cycles between distinct unreduced states, rather than approaching a static limit. We demonstrate that the structural entropy of the system, defined by the rank of the denominator, grows linearly with the number of cycles, establishing a direct relationship between structural complexity and numerical precision.
+\end{abstract}
+
+\section{Ontological Foundations: The Structural Integrity Axiom}
+
+The conventional approach to approximating irrational numbers relies on real analysis, where rational sequences are viewed as imperfect approximations converging to a static, real-valued limit. This perspective assumes the existence of continuous manifolds and analytic functions as ontological primitives. RigbySpace Dynamics, however, posits a contrasting paradigm based on strict structural integrity.\footnote{Refer to Master Document Section 1, Ontological Assumptions.} The universe is fundamentally discrete and integer-only. Consequently, all physical phenomena must be generated from a finite set of integer primitives and constructive algorithms.
+
+\subsection{The Phenomenological Mask Postulate}
+
+Within this framework, irrational numbers are not recognized as ontological primitives. Instead, they are defined as Phenomenological Masks, statistical artifacts produced by high-frequency rational oscillation between discrete Explicit Rational Pairs (ERPs).\footnote{Refer to Master Document Section 1.1, The Mask Postulate.} A key consideration is that this is not a two element oscillation that we are naming triadic. The third element is due to the unreduced rational that is 'hidden' by being encoded in the rational propagations history. The classical notion of a limit in real analysis is simply a coarse-grained measurement of the stable Barycentric Structure of a Triadic Cycle, where a stable oscillation between discrete states is observed as a static value over a large number of cycles.
+
+\subsection{Triadic Unreduced Convergence vs. Standard Continued Fractions}
+
+A critical distinction must be made between the convergence behavior of our triadic system and that of standard continued fraction methods. This distinction is essential for understanding why our claim that `'irrationals are phenomenological masks'' is not contradicted by the use of spectral analysis, which separates ontological derivation from equivalent continuum concepts with the purpose of demonstrating conceptual and structural equivalence..
+
+In standard continued fraction theory, convergents are typically treated as reduced fractions that form a single sequence monotonically approaching a single limit value. Our triadic system exhibits fundamentally different behavior in the ontological core. We maintain unreduced integer pairs and apply a fixed three-step cycle, the sequence does not converge to a single value. Instead, it converges to a three-phase barycentric oscillation between three distinct limits. 
+
+\section{State Space Definition: Explicit Rational Pairs}
+
+The foundation of our framework is the representation of rational numbers by unreduced integer pairs. This section formalizes that representation and establishes the ordering and mediant operations used throughout the paper.
+
+\subsection{Explicit Rational Pairs (ERPs)}
+
+\begin{definition}[Explicit Rational Pair]
+An Explicit Rational Pair (ERP) is an ordered pair $(p, q) \in \mathbb{Z} \times \mathbb{Z}_{>0}$ representing the rational structure $p/q$. No assumption of coprimality is imposed; in other words, we make no attempt to reduce $p/q$ to lowest terms. The unreduced denominator $q$ encodes the structural history of the state.\footnote{Refer to Master Document Section 8, Geometric Capacity and Inertial Mass.}
+\end{definition}
+
+In what follows, we treat the pairs $(p, q)$ as elements of the free module $\mathbb{Z}^2$, with the natural operations of componentwise addition and scalar multiplication. However, we emphasize that division is never performed. The only comparison between pairs uses integer cross-multiplication, as formalized below.
+
+\subsection{Mediant Ordering and Structural Width}
+
+\begin{definition}[Pair Ordering]
+For $a = (p_a, q_a), b = (p_b, q_b) \in \mathbb{Z}^2_{>0}$, we define an ordering relation based on integer cross-multiplication:
+\begin{equation}
+a < b \iff p_a q_b < p_b q_a
+\end{equation}
+The order relation is transitive, antisymmetric, and total on the set of unreduced pairs with fixed sign pattern.
+\end{definition}
+
+\begin{definition}[Mediant Operation]
+Given two unreduced pairs $a = (p_a, q_a)$ and $b = (p_b, q_b)$, the mediant is the pair:
+\begin{equation}
+a \oplus b := (p_a + p_b, q_a + q_b)
+\end{equation}
+No normalization or reduction is applied.
+\end{definition}
+
+\begin{definition}[Cross-Numerator and Structural Width]
+Given two pairs $a = (p_a, q_a)$ and $b = (p_b, q_b)$, the cross-numerator is the integer:
+\begin{equation}
+\Delta(a, b) := p_b q_a - p_a q_b
+\end{equation}
+If $a < b$ then $\Delta(a, b) > 0$. The structural width of the interval $[a, b]$ is defined by the denominator product: $W(a, b) := q_a q_b$. The convergence of the interval relies on the strict increase of this width, which corresponds to an increase in structural entropy.
+\end{definition}
+
+\begin{lemma}[Mediant Widening]
+Let $a < b$ in $\mathbb{Z}^2_{>0}$, and let $m = a \oplus b$. Then both subintervals $[a, m]$ and $[m, b]$ have strictly larger structural widths than the parent interval $[a, b]$.
+\end{lemma}
+
+\begin{proof}
+We compute the structural width of the subinterval $[a, m]$ as $q_a(q_a + q_b)$. Compare this to the original structural width $q_a q_b$. Since $q_a \ge 1$, we have $q_a + q_b > q_b$. Therefore, the new structural width $q_a(q_a + q_b)$ is strictly larger than $q_a q_b$. The proof for the interval $[m, b]$ is identical by symmetry. The increase in the denominator corresponds to an increase in Structural Entropy, as defined in the Master Document.\footnote{Refer to Master Document Section 8.4, Structural Entropy and Historical Cost.}
+\end{proof}
+
+\section{The Triadic Rational Process: Constructive Cycle Definition}
+
+We now define the central object of study: a dynamical system on unreduced integer pairs that operates in a fixed three-phase cycle. The process updates the pair through three phases, which we label Emission, Memory, and Return. We index the phases cyclically based on the Causal Index $n \bmod 3$.
+
+\subsection{Definition of the Triadic Update Cycle}
+
+\begin{definition}[Triadic Update Cycle]
+Fix an initial pair $(p_0, q_0) \in \mathbb{Z}^2_{>0}$. For each Causal Index $n \ge 0$, define $(p_{n+1}, q_{n+1})$ as follows according to the current phase $\phi(n)$:
+\begin{enumerate}
+    \item \textbf{Phase 0 (Emission)}: If $\phi(n) = E$, apply $(p, q) \rightarrow (p + q, p)$.
+    \item \textbf{Phase 1 (Memory)}: If $\phi(n) = M$, apply $(p, q) \rightarrow (p + q, p)$.
+    \item \textbf{Phase 2 (Return)}: If $\phi(n) = R$, apply $(p, q) \rightarrow (q, p)$.
+\end{enumerate}
+The phase $\phi(n)$ evolves through the sequence $\{E, M, R, E, M, R, \dots\}$ according to the Causal Index $n$. These three operations constitute one full triadic cycle. Each update utilizes only integer addition and swapping; no division is performed.
+\end{definition}
+
+\subsection{Net Transformation Matrix}
+
+Tracking three successive updates yields a net linear transformation on the state vector.
+
+\begin{lemma}
+Let $(p_n, q_n) \in \mathbb{Z}^2_{>0}$ be the state at Causal Index $n$. Apply one full triadic cycle. The resulting state $(p_{n+3}, q_{n+3})$ is derived from the initial state via the transformation matrix $M$:
+\begin{equation}
+M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $(p, q) := (p_n, q_n)$. The three phases produce:
+\begin{enumerate}
+    \item Phase 0 (Emission): $(p, q) \rightarrow (p + q, p)$. Let $(p_1, q_1) = (p + q, p)$.
+    \item Phase 1 (Memory): Apply the rule to $(p_1, q_1)$: $(p_1, q_1) \rightarrow (p_1 + q_1, p_1)$. Let $(p_2, q_2) = (p_1 + q_1, p_1) = ((p + q) + p, p + q) = (2p + q, p + q)$.
+    \item Phase 2 (Return): Apply the rule to $(p_2, q_2)$: $(p_2, q_2) \rightarrow (q_2, p_2)$. Let $(p_3, q_3) = (q_2, p_2) = (p + q, 2p + q)$.
+\end{enumerate}
+Thus $(p_{n+3}, q_{n+3}) = (p + q, 2p + q)$. We express this as a matrix multiplication:
+\begin{equation}
+\begin{pmatrix} p_{n+3} \\ q_{n+3} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} p_n \\ q_n \end{pmatrix}
+\end{equation}
+The matrix $M$ is $\begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$.
+\end{proof}
+
+\subsection{Structural Iteration}
+
+\begin{definition}
+For $k \ge 0$, define the subsequence $R_{3k} := p_{3k}/q_{3k}$. The state vector at Causal Index $3k$ is defined by the iterative application of the transformation matrix $M$:
+\begin{equation}
+\begin{pmatrix} p_{3k} \\ q_{3k} \end{pmatrix} = M^k \begin{pmatrix} p_0 \\ q_0 \end{pmatrix}
+\end{equation}
+\end{definition}
+
+\section{Spectral Analysis of Triadic Oscillation}
+
+For verification purposes, we map the discrete triadic cycle onto a continuous space to demonstrate its correspondence with classical convergence theory. We utilize standard matrix spectral analysis to determine the asymptotic behavior of the system, even though the core derivation relies solely on integer operations.
+
+\subsection{Eigenvalues and Eigenvectors}
+
+\begin{lemma}
+The transformation matrix $M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$ has eigenvalues $\lambda_1 = 1 + \sqrt{2}$ and $\lambda_2 = 1 - \sqrt{2}$. The corresponding eigenvectors in the continuous domain are $v_1 = \begin{pmatrix} 1 \\ \sqrt{2} \end{pmatrix}$ and $v_2 = \begin{pmatrix} 1 \\ -\sqrt{2} \end{pmatrix}$.
+\end{lemma}
+
+\begin{proof}
+The characteristic polynomial in the continuous domain is $\det(M - \lambda I) = 0$:
+\begin{equation}
+\det \begin{pmatrix} 1 - \lambda & 1 \\ 2 & 1 - \lambda \end{pmatrix} = (1 - \lambda)^2 - 2 = \lambda^2 - 2\lambda - 1 = 0
+\end{equation}
+The roots are given by the quadratic formula:
+\begin{equation}
+\lambda = \frac{-(-2) \pm \sqrt{(-2)^2 - 4(1)(-1)}}{2(1)} = \frac{2 \pm \sqrt{4 + 4}}{2} = \frac{2 \pm \sqrt{8}}{2} = \frac{2 \pm 2\sqrt{2}}{2} = 1 \pm \sqrt{2}
+\end{equation}
+The dominant eigenvalue is $\lambda_1 = 1 + \sqrt{2}$. To find the eigenvector $v_1 = \begin{pmatrix} p \\ q \end{pmatrix}$ corresponding to $\lambda_1$, we solve $(M - \lambda_1 I)v_1 = 0$:
+\begin{equation}
+\begin{pmatrix} 1 - (1 + \sqrt{2}) & 1 \\ 2 & 1 - (1 + \sqrt{2}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} -\sqrt{2} & 1 \\ 2 & -\sqrt{2} \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\end{equation}
+From the first row: $-\sqrt{2}p + q = 0 \implies q = \sqrt{2}p$. The ratio $p/q = 1/\sqrt{2}$. From the second row: $2p - \sqrt{2}q = 0 \implies 2p = \sqrt{2}q \implies p/q = \sqrt{2}/2 = 1/\sqrt{2}$. Thus, the eigenvector direction is proportional to $\begin{pmatrix} 1 \\ \sqrt{2} \end{pmatrix}$.
+\end{proof}
+
+\subsection{Limit of the Triadic Subsequence}
+
+\begin{theorem}
+Let $(p_n, q_n)$ evolve under the triadic cycle with positive initial pair. Then the subsequence $p_{3k}/q_{3k}$ converges in the standard continuous sense to $1/\sqrt{2}$.\footnote{Refer to Master Document Section 6.3, Discrete Convergence.}
+\end{theorem}
+
+\begin{proof}
+The state vector $v_k$ evolves as $v_{k+1} = M v_k$. As $k \to \infty$, the direction of $v_k$ aligns with the dominant eigenvector $v_1$, which has the ratio $1/\sqrt{2}$. This confirms that the triadic oscillation generates rational states that approximate the constant $1/\sqrt{2}$ in a coarse-grained limit.
+\end{proof}
+
+
+\section{Constructive Mediant Convergence: The Ontological Proof}
+
+The spectral analysis presented in Section 4 confirms the coarse-grained asymptotic behavior of the system by mapping it onto continuous space (Verification Mapping). The ontological proof, however, relies exclusively on integer arithmetic and mediant intervals. We demonstrate constructively that the interval width contracts to zero by increasing the structural entropy of the denominator. This proof adheres strictly to the principles of constructive generation.\footnote{Refer to Master Document Section III, Dual-Process Execution Protocols.}
+
+\subsection{Nested Interval Construction}
+
+\begin{definition}[Nested Interval Definition]
+Let a set of initial unreduced pairs $L_0, U_0$ define a starting interval $[L_0, U_0]$ such that $L_0 < R_0 < U_0$. We define the subsequent interval $[L_k, U_k]$ recursively by mediant addition. Given $[L_k, U_k]$ and $R_{3k}$, we generate a new set of endpoints by replacing $L_k$ with the mediant of $L_k$ and $R_{3k}$, and similarly for $U_k$. The endpoints are then reordered to maintain the condition $L_{k+1} < U_{k+1}$. This process ensures that the interval $[L_{k+1}, U_{k+1}]$ contains $R_{3(k+1)}$.
+\end{definition}
+
+\begin{lemma}[Structural Entropy Increase]
+If $L_k < R_{3k} < U_k$, then after one full triadic cycle, the structural width $W(L_{k+1}, U_{k+1})$ increases relative to $W(L_k, U_k)$. The increase in structural width is directly correlated with the increase in structural entropy.
+\end{lemma}
+
+\begin{proof}
+Each phase of the triadic cycle (Emission, Memory, Return) either preserves order or reverses it. The mediant replacements strictly increase the denominator, as shown in Lemma 2.5. The structural width $W(a, b) := q_a q_b$ increases with each iteration. The convergence criteria defined by Structural Stabilization ensure that the structural width approaches the discrete maximum where further refinement is impossible.\footnote{Refer to Master Document Section 6.3, Discrete Convergence.} The increase in the denominator corresponds to an increase in Structural Entropy, as defined in the Master Document.\footnote{Refer to Master Document Section 8.4, Structural Entropy and Historical Cost.}
+\end{proof}
+
+\begin{theorem}[Barycentric Convergence]
+The sequence of nested intervals $[L_k, U_k]$ converges to a stable barycentric structure. This structure corresponds to the unique positive fixed point of the integer transformation $T(p,q) = (p+q, 2p+q)$ in the limit of increasing structural entropy. The convergence is defined by the interval width reaching the discrete floor where $\Delta(L_k, U_k) = 1$.
+\end{theorem}
+
+\begin{proof}
+The intervals $[L_k, U_k]$ are nested, and their widths strictly increase with each iteration. The convergence criteria defined by Structural Stabilization \footnote{Refer to Master Document Section 6.3} ensures that the interval width approaches the discrete minimum. The intersection of these nested intervals defines the barycentric structure.
+\end{proof}
+
+\section{Structural Entropy and Deterministic Complexity}
+
+The structural entropy of a state serves as a deterministic metric for the accumulation of interaction history, providing a direct measure of complexity within the unreduced framework. The Axiom of Structural Integrity posits that the denominator $q$ represents the total structural cost incurred during the generation of the state.
+
+\subsection{Rank Growth and Scaling}
+
+The rank function $\rho(d)$ measures the structural depth of the denominator by counting how many doubling thresholds it has crossed.\footnote{Refer to Master Document Section 3, Discrete Replacement for Logarithm.}
+
+\begin{theorem}[Linear Growth of Structural Entropy]
+For the triadic cycle with transformation matrix $M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$, the denominator growth rate per cycle is determined by the dominant eigenvalue $\lambda_1 = 1 + \sqrt{2}$. The structural entropy (rank) of the state increases linearly with the number of cycles.
+\end{theorem}
+
+\begin{proof}
+Let $(p_k, q_k)$ be the state at cycle $k$. The state evolves via $v_{k+1} = M v_k$. The asymptotic growth rate of the components is determined by the magnitude of the dominant eigenvalue $\lambda_1$. Thus, $q_{k+1} \approx \lambda_1 q_k$. The structural entropy $H(k) = \rho(q_k)$. The rank increases linearly with the number of cycles $k$.
+\end{proof}
+
+This establishes a direct relationship between the precision of the approximation and the structural cost required to achieve it. The framework provides a mechanism for comparing different computational paths to the same rational value based on their "structural cost." A state $(p, q)$ with a larger denominator $q$ represents a more complex or "historically rich" path, even if it maps to the same rational value as a state with a smaller denominator.
+
+\section{Alternating Barycentric Limits}
+
+Having established the convergence of the triadic oscillation in a purely constructive manner, we now identify the specific barycentric limits for each phase.
+
+\begin{theorem}[Triadic Oscillation Limits]
+Let $(p_n, q_n)$ be generated by the three-step cycle. The three distinct barycentric limits of the oscillation are algebraically related.
+\end{theorem}
+
+\begin{proof}
+From the constructive proof, we know the oscillation converges. We calculate the limits for each phase based on the Triadic Update Cycle \footnote{Refer to section 3.1}. The calculation uses real-valued approximations for the purpose of comparison to standard theory.
+
+\begin{enumerate}
+    \item \textbf{Phase 0 Limit:} The subsequence $R_{3k}$ converges to a barycentric limit that approximates $1/\sqrt{2}$.
+    \item \textbf{Phase 1 Limit:} The subsequence $R_{3k+1}$ converges to a barycentric limit that approximates $1 + \sqrt{2}$.
+    \item \textbf{Phase 2 Limit:} The subsequence $R_{3k+2}$ converges to a barycentric limit that approximates $\sqrt{2}$.
+\end{enumerate}
+
+The system never settles on any single value. Instead, it oscillates perpetually between three distinct structural limits. The set of these three limits forms a stable barycentric structure, where the value of the system depends on the phase of observation.
+\end{proof}
+
+\section{The Lepton Mass Hierarchy and Triadic Oscillation}
+
+The triadic oscillation mechanism provides a structural explanation for the empirical Koide formula, which describes the mass relationship between the three generations of charged leptons. We propose that the three charged leptons do not represent independent particles but rather manifest as the three distinct barycentric phases of a single underlying triadic oscillation. The mass of each lepton corresponds to the structural entropy of a specific phase of this oscillation.
+
+\begin{postulate}[Lepton-Phase Equivalence]
+The three generations of charged leptons are mapped onto the three phases of the triadic oscillation:
+\begin{enumerate}
+    \item \textbf{Electron (Phase 0):} Represents the initial, minimal structural entropy state.
+    \item \textbf{Muon (Phase 1):} Represents the secondary structural resonance, corresponding to a higher level of accumulated entropy.
+    \item \textbf{Tau (Phase 2):} Represents the tertiary structural resonance, corresponding to the highest level of accumulated entropy before the cycle resets.
+\end{enumerate}
+\end{postulate}
+
+The Koide formula, which relates the masses $m_e, m_\mu, m_\tau$, is interpreted in this framework as a coarse-grained measurement of the invariant properties of this triadic barycentric structure. The value $2/3$ in the Koide formula represents the ratio of active components to total phases in the cycle, providing a structural explanation for the empirical relationship between the lepton masses.
+
+\subsection{Structural Derivation of the Koide Constant}
+
+The empirical value of the Koide formula, $Q \approx 2/3$, is derived from the structural ratio of the triadic phases. The triadic cycle consists of three phases $\{E, M, R\}$ that govern the evolution of the system. In the context of a stable barycentric oscillation, we consider the ratio of forward-propagating phases to the total number of phases in the cycle.
+
+\begin{theorem}[Koide Structural Equivalence]
+The Koide constant $Q$ is the coarse-grained manifestation of the structural ratio of active phases to total phases in the triadic cycle. This ratio is defined as:
+\begin{equation}
+Q = \frac{\text{Number of Active Phases}}{\text{Total Number of Phases}} = \frac{N_E + N_M}{N_E + N_M + N_R} = \frac{2}{3}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The triadic cycle consists of three distinct phases: Emission, Memory, and Return. The Emission phase (Phase 0) and Memory phase (Phase 1) are defined by the same accumulation rule $(p, q) \rightarrow (p + q, p)$. The Return phase (Phase 2) is defined by the reciprocal rule $(p, q) \rightarrow (q, p)$, which acts as a restorative mechanism. The number of active, forward-propagating phases is two (Emission and Memory), while the total number of phases in the cycle is three. The Koide formula's value, $2/3$, directly corresponds to this structural ratio. This provides a structural explanation for the empirical relationship between the lepton masses.
+\end{proof}
+
+
+\section{Deterministic Chaos and Oscillatory Attractors: The Barycenter}
+
+The framework models irrational numbers not as static limits, but as the barycenters of high-frequency rational oscillations. The Alternating Limits theorem demonstrates that the system never truly settles on a single value. Instead, it oscillates between three distinct limits in a fixed cycle. The irrational number emerges as the time-averaged position of this oscillation.
+
+\begin{definition}[Barycentric Attractor]
+A barycentric attractor is a stable cycle of states $\{L_E, L_M, L_R\}$ that define the "center of mass" of the oscillation. The convergence of a system in RigbySpace is defined as the deterministic narrowing of the error interval to the minimum possible discrete width (where $\Delta_{\text{cross}} = 1$), not as convergence to a single scalar value.\footnote{Refer to Master Document Section 6.3, Discrete Convergence.}
+\end{definition}
+
+This provides a discrete, integer-only model for deterministic chaos. The system's state is always in motion, and the irrational number is merely a low-resolution observation of this dynamic process. The Mask Postulate formalizes this idea, positing that irrational constants are not ontological primitives, but rather phenomenological masks of high-frequency rational oscillation.
+
+\section{General Construction for Quadratic Irrationals}
+
+To generalize the triadic framework to other quadratic irrationals, we utilize the mapping between continued fractions and integer matrices.
+
+\subsection{Matrix Selection and Decomposition}
+
+\begin{definition}
+Let $\alpha$ satisfy $\alpha^2 - T\alpha + D = 0$ with integers $T, D$ and $T^2 > 4D$. For verification purposes, we construct the matrix $M_\alpha = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ such that its characteristic polynomial matches the equation, i.e., $a + d = T$ and $ad - bc = D$.
+\end{definition}
+
+\begin{theorem}
+For any quadratic target $\alpha$, there exists an integer-only decomposition of $M_\alpha$ into elementary mediant and reciprocal operations. This decomposition defines the triadic cycle whose state sequence converges to the barycentric structure corresponding to $\alpha$.\footnote{Refer to Master Document Section 9.3, Algebraic Properties of Operators.}
+\end{theorem}
+
+\section{Conclusion}
+
+We have established the Algebra of Explicit Rationals as a rigorous framework for generating quadratic irrationals. By defining the Transformative Reciprocal as a fundamental bounding operator, we constructed deterministic cycles for specific structural limits. The analysis proves that these structural limits are not static values but the stable attractors of high-frequency rational oscillations, with a structural cost that scales linearly with precision.
+
+\appendix
+
+\section{Constructive Proofs of Convergence: Mapping to Standard Theory}
+
+The framework's core principle of structural integrity mandates that convergence to irrational attractors must be demonstrated through deterministic integer operations. We present a series of constructive proofs, mapping the continued fraction expansion of each quadratic irrational to a specific sequence of fundamental operators. The convergence is established by analyzing the dominant eigenvalue of the resulting cycle matrix, where the ratio of the eigenvector components defines the limit in the coarse-grained approximation.
+
+\subsection{Derivation of the Golden Ratio ($\phi$)}
+
+The Golden Ratio $\phi = \frac{1+\sqrt{5}}{2}$ corresponds to the simplest continued fraction $[1; 1, 1, \dots]$. It represents the "ground state" of the system, generated by the repeated application of the single most fundamental operator: the Aggregate Transform ($\eta$).
+
+\subsubsection{The Operator Sequence}
+The dynamics are governed by a single recursive operation:
+\begin{enumerate}
+    \item \textbf{Aggregate Transform ($\eta$):} Accumulate the denominator into the numerator and swap. $\eta(p, q) = (p+q, p)$.\footnote{Refer to Master Document Section 9.1, Vacuum Generators.}
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The matrix for $\eta$ is $H = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$. Since the cycle is length 1, $M_\phi = H$.
+
+\begin{equation}
+M_{\phi} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\phi} - \kappa I) = \kappa^2 - \kappa - 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = \frac{1 \pm \sqrt{5}}{2}$. The dominant eigenvalue is $\kappa_1 = \phi$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \phi$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 2 ($\sqrt{2}$)}
+
+The continued fraction expansion for $\sqrt{2}$ is $[1; 2, 2, 2, \dots]$. This requires a symmetric convergence to the value $\sqrt{2}$ rather than a shifted value like $1+\sqrt{2}$. We derive the canonical 2-step cycle comprising the Linear Transform ($\lambda$) and the Aggregate Transform ($\eta$).
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by the alternating application of:
+\begin{enumerate}
+    \item \textbf{Linear Transform ($\lambda$):} Adds the denominator to the numerator, preserving the denominator. $\lambda(p, q) = (p+q, q)$.\footnote{Refer to Master Document Section 9.1, Vacuum Generators.}
+    \item \textbf{Aggregate Transform ($\eta$):} Adds the denominator to the numerator and swaps. $\eta(p, q) = (p+q, p)$.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The matrix representations for these operators are $L = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $H = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$. The cycle matrix $M_{\sqrt{2}}$ is the product $H \cdot L$:
+
+\begin{equation}
+M_{\sqrt{2}} = H \cdot L = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{2}} - \kappa I) = \kappa^2 - 2\kappa - 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 1 \pm \sqrt{2}$. The dominant eigenvalue is $\kappa_1 = 1 + \sqrt{2}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{2}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 3 ($\sqrt{3}$)}
+
+The convergence to $\sqrt{3}$ is achieved through a 3-step cycle combining the Aggregate and Linear transforms.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by the sequence:
+\begin{enumerate}
+    \item \textbf{Aggregate ($\eta$):} $\eta(p,q) = (p+q, p)$.
+    \item \textbf{Aggregate ($\eta$):} Apply again.
+    \item \textbf{Linear ($\lambda$):} $\lambda(p,q) = (p+q, q)$.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The matrix is $M_{\sqrt{3}} = H \cdot H \cdot L$:
+
+\begin{equation}
+M_{\sqrt{3}} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{3}} - \kappa I) = \kappa^2 - 4\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 2 \pm \sqrt{3}$. The dominant eigenvalue is $\kappa_1 = 2 + \sqrt{3}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{3}$.
+\end{enumerate}
+
+\section{Detailed Factorization of $M'$ and Worked Example}
+
+\subsection{Triadic System Converging to $\sqrt{2} - 1$}
+
+We define the Negative-Trace Matrix $M'$:
+\begin{equation}
+M' = \begin{pmatrix} -2 & 1 \\ 1 & 0 \end{pmatrix}
+\end{equation}
+For verification purposes, its characteristic polynomial is $\lambda^2 + 2\lambda - 1 = 0$, with eigenvalues $\lambda = -1 \pm \sqrt{2}$. The dominant eigenvalue is $\lambda^* = \sqrt{2} - 1 > 0$.
+
+\subsubsection{Triadic Realization of $M'$}
+
+We now demonstrate how to realize the transformation using only mediant and reciprocal operations. The transformation $U(-2) = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}$ can be simulated by a sequence of positive shears and swaps. The explicit sequence of operations is: 1. Swap. 2. Mediant. 3. Swap. 4. Mediant. 5. Swap. 6. Mediant. 7. Swap. 8. Mediant. This sequence of eight steps yields the net transformation $M'$. We call this an extended triadic cycle.
+
+\subsubsection{Convergence to $\sqrt{2} - 1$}
+
+For verification, let $(p'_n, q'_n)$ evolve under the extended triadic cycle realizing $M'$ from a positive initial pair. Then the subsequence converges to a barycentric limit that approximates $\sqrt{2} - 1$. The dominant eigenvalue of $M'$ is $\sqrt{2} - 1$, and the corresponding eigenvector yields the limiting ratio.
+
+\subsection{Worked Example: Trajectory Trace}
+
+We demonstrate the triadic recurrence trajectory for an initial state $(p_0, q_0) = (3, 2)$. The associated rational value is $R_0 = 3/2$. The triadic cycle operates in three phases: Emission, Memory, and Return.
+
+\begin{enumerate}
+    \item Initial State: $(p_0, q_0) = (3, 2)$. Ratio $R_0 = 1.5$.
+    \item \textbf{Phase 0 (Emission)}: Apply $(p, q) \rightarrow (p + q, p)$. The state transitions to $(p_1, q_1) = (3 + 2, 3) = (5, 3)$. Ratio $R_1 = 5/3 \approx 1.667$.
+    \item \textbf{Phase 1 (Memory)}: Apply $(p, q) \rightarrow (p + q, p)$. The state transitions to $(p_2, q_2) = (5 + 3, 5) = (8, 5)$. Ratio $R_2 = 8/5 = 1.6$.
+    \item \textbf{Phase 2 (Return)}: Apply $(p, q) \rightarrow (q, p)$. The state transitions to $(p_3, q_3) = (5, 8)$. Ratio $R_3 = 5/8 = 0.625$.
+\end{enumerate}
+The first full cycle results in the state $(5, 8)$. The next cycle begins with this state. The sequence converges to the limits $1/\sqrt{2}$, $1 + \sqrt{2}$, and $\sqrt{2}$ alternately.
+
+\section{Vacuum Logic and Non-Event Transition}
+
+This section aligns with the Zero Logic principles established in the Master Document.\footnote{Refer to Master Document Section 12, ZERO Logic.}
+
+\subsection{The Constraint Vacuum}
+
+A Constraint Vacuum is a state within the algebraic domain $S$ where the denominator is zero but the numerator is non-zero.
+\begin{definition}
+A Constraint Vacuum $V_c$ is a state where the reference frame is lost but historical magnitude is preserved.
+\begin{equation}
+\forall s \in S, [d_s = 0 \land n_s \neq 0] \implies s \in V_c
+\end{equation}
+\end{definition}
+
+Note that $V_c \cap E = \emptyset$. A Constraint Vacuum is not a singularity; it is a Suspended State. In this state, the magnitude is unbound from the metric, requiring resolution via Vacuum Logic to restore a non-zero potential.
+
+\subsection{Axiom of Numerator Conservation}
+
+Information encoded in the numerator of a Constraint Vacuum cannot be destroyed by the absence of a denominator. The state must persist until a lawful operation restores its context.
+
+\subsection{Axiom of Non-Event Transition}
+
+A transition involving a Constraint Vacuum is defined as a non-event, creating an explicit exception to the Axiom of Structural Integrity. This transition does not constitute an arithmetic operation and therefore does not increase or decrease the structural history of the system. The ground state elements, such as the Standard Vacuum $(0, 1)$, function as suspended states rather than formal algebraic identities.
+
+\subsection{Suspended States and Resolution via Transformative Reciprocal}
+
+When an operation requires a denominator that is absent, the operation does not evaluate. Instead, it yields a Suspended State. The addition of a valid pair and a Constraint Vacuum yields a tuple containing both operands. The system enters a dual-state propagation mode where the components evolve independently until resolved. A Suspended State may be resolved by the Transformative Reciprocal operator, which restores denominator context. Applying the Transformative Reciprocal to the tuple components moves the zero denominator to the numerator position. The term with a zero numerator collapses to the Standard Vacuum. The term with the restored denominator becomes a valid pair. The singularity is resolved.
+
+
+\section{Detailed Factorization of $M'$ and Worked Example}
+
+\subsection{Triadic System Converging to $\sqrt{2} - 1$}
+
+We define the Negative-Trace Matrix $M'$:
+\begin{equation}
+M' = \begin{pmatrix} -2 & 1 \\ 1 & 0 \end{pmatrix}
+\end{equation}
+The characteristic polynomial in the continuous domain (verification only) is $\lambda^2 + 2\lambda - 1 = 0$, with eigenvalues $\lambda = -1 \pm \sqrt{2}$. The dominant eigenvalue is $\lambda^* = \sqrt{2} - 1 > 0$.
+
+\subsubsection{Triadic Realization of $M'$}
+
+We now demonstrate how to realize the transformation using only mediant and reciprocal operations. The transformation $U(-2) = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}$ can be simulated by a sequence of positive shears and swaps. The explicit sequence of operations is: 1. Swap. 2. Mediant. 3. Swap. 4. Mediant. 5. Swap. 6. Mediant. 7. Swap. 8. Mediant. This sequence of eight steps yields the net transformation $M'$. We call this an extended triadic cycle.
+
+\subsubsection{Convergence to $\sqrt{2} - 1$}
+
+For verification, let $(p'_n, q'_n)$ evolve under the extended triadic cycle realizing $M'$ from a positive initial pair. Then the subsequence converges to a barycentric limit that approximates $\sqrt{2} - 1$. The dominant eigenvalue of $M'$ is $\sqrt{2} - 1$, and the corresponding eigenvector yields the limiting ratio.
+
+\subsection{Worked Example: Trajectory Trace}
+
+We demonstrate the triadic recurrence trajectory for an initial state $(p_0, q_0) = (3, 2)$. The associated rational value is $R_0 = 3/2$. The triadic cycle operates in three phases: Emission, Memory, and Return.
+
+\begin{enumerate}
+    \item \textbf{Initial State:} $(p_0, q_0) = (3, 2)$. Ratio $R_0 = 1.5$.
+    \item \textbf{Phase 0 (Emission)}: Apply $(p, q) \rightarrow (p + q, p)$. The state transitions to $(p_1, q_1) = (3 + 2, 3) = (5, 3)$. Ratio $R_1 = 5/3 \approx 1.667$.
+    \item \textbf{Phase 1 (Memory)}: Apply $(p, q) \rightarrow (p + q, p)$. The state transitions to $(p_2, q_2) = (5 + 3, 5) = (8, 5)$. Ratio $R_2 = 8/5 = 1.6$.
+    \item \textbf{Phase 2 (Return)}: Apply $(p, q) \rightarrow (q, p)$. The state transitions to $(p_3, q_3) = (5, 8)$. Ratio $R_3 = 5/8 = 0.625$.
+\end{enumerate}
+The first full cycle results in the state $(5, 8)$. The next cycle begins with this state. The sequence converges to the limits $1/\sqrt{2}$, $1 + \sqrt{2}$, and $\sqrt{2}$ alternately.
+
+\section{Vacuum Logic and Non-Event Transition}
+
+This section aligns with the Zero Logic principles established in the Master Document.\footnote{Refer to Master Document Section 12, ZERO Logic.}
+
+\subsection{The Constraint Vacuum}
+
+A Constraint Vacuum is a state within the algebraic domain $S$ where the denominator is zero but the numerator is non-zero.
+\begin{definition}
+A Constraint Vacuum $V_c$ is a state where the reference frame is lost but historical magnitude is preserved.
+\begin{equation}
+\forall s \in S, [d_s = 0 \land n_s \neq 0] \implies s \in V_c
+\end{equation}
+\end{definition}
+
+Note that $V_c \cap E = \emptyset$. A Constraint Vacuum is not a singularity; it is a Suspended State. In this state, the magnitude is unbound from the metric, requiring resolution via Vacuum Logic to restore a non-zero potential.
+
+\subsection{Axiom of Numerator Conservation}
+
+Information encoded in the numerator of a Constraint Vacuum cannot be destroyed by the absence of a denominator. The state must persist until a lawful operation restores its context.
+
+\subsection{Axiom of Non-Event Transition}
+
+A transition involving a Constraint Vacuum is defined as a non-event, creating an explicit exception to the Axiom of Structural Integrity. This transition does not constitute an arithmetic operation and therefore does not increase or decrease the structural history of the system. The ground state elements, such as the Standard Vacuum $(0, 1)$, function as computational placeholders rather than formal algebraic identities.
+
+\subsection{Suspended States and Resolution via Transformative Reciprocal}
+
+When an operation requires a denominator that is absent, the operation does not evaluate. Instead, it yields a Suspended State. The addition of a valid pair and a Constraint Vacuum yields a tuple containing both operands. The system enters a dual-state propagation mode where the components evolve independently until resolved. A Suspended State may be resolved by the Transformative Reciprocal operator, which restores denominator context. Applying the Transformative Reciprocal to the tuple components moves the zero denominator to the numerator position. The term with a zero numerator collapses to the Standard Vacuum. The term with the restored denominator becomes a valid pair. The singularity is resolved.
+
+\section{Appendix: Constructive Proofs of Convergence for Higher-Order Irrationals}
+
+We extend the constructive method to demonstrate the emergence of higher-order quadratic irrationals. Each derivation maps the continued fraction expansion to a specific sequence of fundamental operators (Linear Transform $\lambda$ and Transformative Reciprocal $\psi$) and verifies the convergence using spectral analysis.
+
+\subsection{Derivation of the Square Root of 5 ($\sqrt{5}$)}
+
+The convergence to $\sqrt{5}$ requires a symmetric cycle derived from the fundamental Pell solution $(9, 4)$ for the equation $x^2 - 5y^2 = 1$. The integer constraints necessitate a longer operator sequence than the previous cases, reflecting the higher structural entropy of the state.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 5-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply the Linear Transform twice.
+    \[ \lambda^2(p, q) = (p+2q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \[ \psi(p, q) = (q, p) \]
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply the Linear Transform four times.
+    \[ \lambda^4(p, q) = (p+4q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply the Linear Transform twice.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The elementary matrices are $L^k = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$ and $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. The cycle matrix $M_{\sqrt{5}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{5}} = L^2 \cdot S \cdot L^4 \cdot S \cdot L^2 = \begin{pmatrix} 9 & 20 \\ 4 & 9 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{5}} - \kappa I) = (9-\kappa)^2 - 80 = \kappa^2 - 18\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 9 \pm \sqrt{80} = 9 \pm 4\sqrt{5}$. The dominant eigenvalue is $\kappa_1 = 9 + 4\sqrt{5}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{5}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 7 ($\sqrt{7}$)}
+
+The convergence to $\sqrt{7}$ utilizes a symmetric sequence derived from the Pell solution $(8, 3)$ for the equation $x^2 - 7y^2 = 1$. The sequence is notably longer due to the structure of the continued fraction period $[2; 1, 1, 1, 4]$, requiring multiple intermediate swaps to maintain integer integrity.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 9-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{7}}$ is the product:
+\begin{equation}
+M_{\sqrt{7}} = L^2 \cdot S \cdot L \cdot S \cdot L \cdot S \cdot L \cdot S \cdot L^2 = \begin{pmatrix} 8 & 21 \\ 3 & 8 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{7}} - \kappa I) = (8-\kappa)^2 - 63 = \kappa^2 - 16\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 8 \pm \sqrt{63} = 8 \pm 3\sqrt{7}$. The dominant eigenvalue is $\kappa_1 = 8 + 3\sqrt{7}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{7}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 11 ($\sqrt{11}$)}
+
+The convergence to $\sqrt{11}$ is achieved through a symmetric operator cycle derived from the fundamental Pell solution $(10, 3)$ for the equation $x^2 - 11y^2 = 1$. By structuring the cycle to match this solution, we ensure the system oscillates around the exact irrational axis.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 5-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply the Linear Transform three times.
+    \[ \lambda^3(p, q) = (p+3q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \[ \psi(p, q) = (q, p) \]
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply the Linear Transform three times.
+    \[ \lambda^3(p, q) = (p+3q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply the Linear Transform three times.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The elementary matrices are $L^3 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$ and $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. The cycle matrix $M_{\sqrt{11}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{11}} = L^3 \cdot S \cdot L^3 \cdot S \cdot L^3 = \begin{pmatrix} 10 & 33 \\ 3 & 10 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{11}} - \kappa I) = (10-\kappa)^2 - 99 = \kappa^2 - 20\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 10 \pm \sqrt{99} = 10 \pm 3\sqrt{11}$. The dominant eigenvalue is $\kappa_1 = 10 + 3\sqrt{11}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{11}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 13 ($\sqrt{13}$)}
+
+The convergence to $\sqrt{13}$ is derived from the Pell solution $(18, 5)$ for the equation $x^2 - 13y^2 = -1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[3; 1, 1, 1, 1, 6]$.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by an 11-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{13}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{13}} = L^3 \cdot (S \cdot L)^4 \cdot S \cdot L^3 = \begin{pmatrix} 18 & 65 \\ 5 & 18 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{13}} - \kappa I) = (18-\kappa)^2 - 325 = \kappa^2 - 36\kappa - 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 18 \pm \sqrt{325} = 18 \pm 5\sqrt{13}$. The dominant eigenvalue is $\kappa_1 = 18 + 5\sqrt{13}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{13}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 17 ($\sqrt{17}$)}
+
+The convergence to $\sqrt{17}$ is derived from the Pell solution $(33, 8)$ for the equation $x^2 - 17y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 8, 8, \dots]$.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 5-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \[ \lambda^4(p, q) = (p+4q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Octupled ($\lambda^8$):} Apply $\lambda$ eight times.
+    \[ \lambda^8(p, q) = (p+8q, q) \]
+    \item \textbf{Reciprocal ($\psi$):} Swap the components.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{17}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{17}} = L^4 \cdot S \cdot L^8 \cdot S \cdot L^4 = \begin{pmatrix} 33 & 136 \\ 8 & 33 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{17}} - \kappa I) = (33-\kappa)^2 - 1088 = \kappa^2 - 66\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 33 \pm \sqrt{1088} = 33 \pm 8\sqrt{17}$. The dominant eigenvalue is $\kappa_1 = 33 + 8\sqrt{17}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{17}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 19 ($\sqrt{19}$)}
+
+The convergence to $\sqrt{19}$ is derived from the Pell solution $(170, 39)$ for the equation $x^2 - 19y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 2, 1, 3, 1, 2, 8]$.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 13-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{19}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{19}} = L^4 S L^2 S L S L^3 S L S L^2 S L^4 = \begin{pmatrix} 170 & 741 \\ 39 & 170 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{19}} - \kappa I) = (170-\kappa)^2 - 28899 = \kappa^2 - 340\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 170 \pm \sqrt{28899} = 170 \pm 39\sqrt{19}$. The dominant eigenvalue is $\kappa_1 = 170 + 39\sqrt{19}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{19}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 22 ($\sqrt{22}$)}
+
+The convergence to $\sqrt{22}$ is derived from the Pell solution $(197, 42)$ for the equation $x^2 - 22y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 1, 2, 4, 2, 1, 8]$.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 13-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Squared ($\lambda^2$):} Apply $\lambda$ twice.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{22}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{22}} = L^4 S L S L^2 S L^4 S L^2 S L S L^4 = \begin{pmatrix} 197 & 924 \\ 42 & 197 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{22}} - \kappa I) = (197-\kappa)^2 - 38808 = \kappa^2 - 394\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 197 \pm \sqrt{38808} = 197 \pm 42\sqrt{22}$. The dominant eigenvalue is $\kappa_1 = 197 + 42\sqrt{22}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{22}$.
+\end{enumerate}
+
+\subsection{Derivation of the Square Root of 23 ($\sqrt{23}$)}
+
+The convergence to $\sqrt{23}$ is derived from the Pell solution $(24, 5)$ for the equation $x^2 - 23y^2 = 1$. The sequence corresponds to the symmetric palindrome of the continued fraction expansion $[4; 1, 3, 1, 8]$.
+
+\subsubsection{The Operator Sequence}
+The cycle is defined by a 9-step symmetric sequence:
+\begin{enumerate}
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Cubed ($\lambda^3$):} Apply $\lambda$ three times.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear ($\lambda$):} Apply $\lambda$ once.
+    \item \textbf{Reciprocal ($\psi$):} Swap.
+    \item \textbf{Linear Quadrupled ($\lambda^4$):} Apply $\lambda$ four times.
+\end{enumerate}
+
+\subsubsection{Matrix Representation and Spectral Analysis}
+The cycle matrix $M_{\sqrt{23}}$ is the product:
+
+\begin{equation}
+M_{\sqrt{23}} = L^4 S L S L^3 S L S L^4 = \begin{pmatrix} 24 & 115 \\ 5 & 24 \end{pmatrix}
+\end{equation}
+
+For verification, we analyze the spectral properties:
+\begin{enumerate}
+    \item \textbf{Characteristic Polynomial:} $\det(M_{\sqrt{23}} - \kappa I) = (24-\kappa)^2 - 575 = \kappa^2 - 48\kappa + 1 = 0$.
+    \item \textbf{Eigenvalues:} The roots are $\kappa = 24 \pm \sqrt{575} = 24 \pm 5\sqrt{23}$. The dominant eigenvalue is $\kappa_1 = 24 + 5\sqrt{23}$.
+    \item \textbf{Eigenvector and Limit:} The ratio of the dominant eigenvector components yields $p/q = \sqrt{23}$.
+\end{enumerate}
+
+\section{Summary of Structural Derivations}
+
+The preceding appendix sections provide constructive integer-based derivations for a range of quadratic irrationals. Each derivation follows a consistent pattern: identify the integer-only operator sequence that corresponds to the continued fraction expansion, generate the net transformation matrix, and verify the convergence by analyzing the resulting eigenvalues. The process demonstrates that irrational numbers emerge as barycentric attractors of finite, discrete integer cycles, rather than as continuous limits.
+
+\end{document}

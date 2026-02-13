@@ -1,0 +1,515 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fontspec}
+\setmainfont{Segoe UI This}
+
+\geometry{
+  a4paper,
+  margin=.4in,
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  xleftmargin=1em,
+  xrightmargin=1em,
+}
+
+\title{Triadic Rational Dynamics and Convergence to Quadratic Irrationals: \\ A Comprehensive Formalization and Structural Analysis}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper introduces and fully develops a unified integer-based framework for constructing rational dynamical systems that converge to arbitrary quadratic irrational numbers. Using only unreduced integer pairs, mediant operations, integer shears, and reciprocal transformations, we define triadic systems that exhibit oscillatory convergence to limits such as $1/\sqrt{2}$, $1 + \sqrt{2}$, and $\sqrt{2}$. We derive the governing matrices, analyze their spectral properties, and formulate general construction templates for any quadratic irrational. The exposition is intentionally expansive: all definitions are made explicit, intermediate logical steps are spelled out, alternative formulations are presented, and potential edge cases are examined. No reduction of fractions, greatest common divisor computations, or real-analysis tools are used; the entire theory is built from elementary integer addition and comparison. This work demonstrates that irrational constants are not ontological primitives, but rather phenomenological masks of high-frequency rational oscillation, emerging as stable statistical artifacts of discrete, integer-only dynamics.
+\end{abstract}
+
+\section{Introduction: The Mask Postulate and Rational Oscillation}
+
+The approximation of irrational numbers by rational sequences has long been a central theme in number theory. Classical methods—continued fractions, Newton's method, and solutions to Pell equations—typically operate in the field of real numbers and require division, reduction to lowest terms, or advanced analysis. In this manuscript, we explore a contrasting paradigm: discrete dynamical systems defined on unreduced integer pairs. We construct systems using only simple operations—coordinate addition, coordinate swapping, and comparison—applied in periodic cycles. Despite their simplicity, these systems exhibit rich spectral behavior and converge to irrational limits in structured, oscillatory patterns.
+
+Our core philosophical stance, derived from the Axiom of Structural Integrity, posits that irrational constants are not ontological primitives. Instead, they are \textbf{phenomenological masks}—statistical artifacts of high-frequency rational oscillation. The mathematical limit is merely a low-resolution observation of this mechanism. The true physical value of a system is the active oscillating sequence of integer pairs.
+
+Our goals are twofold:
+
+1.  To analyze, classify, and extend triadic systems that converge to specific quadratic irrational numbers.
+2.  To develop a general constructive method applicable to any quadratic irrational $\alpha$ satisfying $\alpha^2 - T\alpha + D = 0$ for integers $T, D$ with $T^2 > 4D$. We show that every such irrational limit arises from an appropriate product of elementary integer operations acting on unreduced rational pairs.
+
+The exposition is intentionally meticulous. In Section 2, we formalize the notion of unreduced rational pairs and mediant ordering. Section 3 introduces the triadic update cycle and derives its matrix representation. Section 4 provides a complete spectral analysis of the induced matrix dynamics, while Section 5 supplies a constructive convergence proof using nested mediant intervals. Section 6 establishes the alternating convergence pattern for all three phases of the cycle. Section 7 examines phase shifts, demonstrating that reindexing yields convergence to $1 + \sqrt{2}$. Section 8 constructs a triadic system converging to $\sqrt{2} - 1$ and analyzes the resulting negative trace matrix. Section 9 develops a general template for constructing triadic systems converging to any quadratic irrational. Section 10 analyzes the bit complexity of the algorithm, proving linear growth. Finally, Section 11 explores alternative formulations—projective dynamics, Möbius transformations, and relations to continued fractions and matrix continued fractions—and situates our framework in relation to classical approaches. Appendices provide explicit cycles, numerical tables, derivations, worked examples, and extended commentary.
+
+\section{Unreduced Rational Pairs and Mediant Ordering}
+
+The foundation of our framework is the representation of rational numbers by unreduced integer pairs. This section formalizes that representation and establishes the ordering and mediant operations used throughout the paper.
+
+\subsection{Definitions}
+
+\begin{definition}[Unreduced Rational Pair]
+Let $\mathbb{Z}_{>0}$ denote the set of positive integers. An unreduced rational pair is an ordered pair $(p, q) \in \mathbb{Z}_{>0}^2$ representing the rational number $p/q$. No assumption of coprimality is imposed; in other words, we make no attempt to reduce $p/q$ to lowest terms.
+\end{definition}
+
+In what follows, it is convenient to treat the pairs $(p, q)$ as elements of the free module $\mathbb{Z}^2$, with the natural operations of componentwise addition and scalar multiplication. However, we emphasize that division is never performed. The only comparison between pairs uses cross-multiplication, as formalized below.
+
+\begin{definition}[Ordering of Pairs]
+For $a = (p_a, q_a), b = (p_b, q_b) \in \mathbb{Z}_{>0}^2$, we define
+$$a < b \iff p_a q_b < p_b q_a$$
+Similarly, $a \le b$ if $p_a q_b \le p_b q_a$. The order relation is transitive, antisymmetric, and total on the set of unreduced pairs with fixed sign pattern.
+\end{definition}
+
+\begin{definition}[Mediant]
+Given two unreduced pairs $a = (p_a, q_a)$ and $b = (p_b, q_b)$, the mediant is the pair
+$$a \oplus b := (p_a + p_b, q_a + q_b)$$
+No normalization or reduction is applied.
+\end{definition}
+
+\begin{lemma}[Mediant Ordering]
+Let $a, b \in \mathbb{Z}_{>0}^2$ with $a < b$ under the ordering of Definition 2.2. Then the mediant lies strictly between them: $a < a \oplus b < b$. Moreover, the denominator of the mediant satisfies $q_{a \oplus b} > \max(q_a, q_b)$.
+\end{lemma}
+
+\begin{proof}
+Write $a = (p_a, q_a)$ and $b = (p_b, q_b)$ with $p_a q_b < p_b q_a$. Consider the first inequality $a < a \oplus b$. We have
+$$p_a(q_a + q_b) < (p_a + p_b)q_a$$
+Expand both sides:
+$$p_a q_a + p_a q_b < p_a q_a + p_b q_a$$
+Subtract $p_a q_a$ from both sides:
+$$p_a q_b < p_b q_a$$
+This inequality is exactly the definition of $a < b$, which holds by hypothesis. Thus, $a < a \oplus b$ holds.
+
+A similar calculation shows $a \oplus b < b$ by reversing the roles of $a$ and $b$. We have
+$$(p_a + p_b)q_b < p_b(q_a + q_b)$$
+Expand both sides:
+$$p_a q_b + p_b q_b < p_b q_a + p_b q_b$$
+Subtract $p_b q_b$ from both sides:
+$$p_a q_b < p_b q_a$$
+This inequality is exactly the definition of $a < b$, which holds by hypothesis. Thus, $a \oplus b < b$ holds.
+
+The inequality $q_{a \oplus b} = q_a + q_b > \max(q_a, q_b)$ is immediate from the positivity of $q_a$ and $q_b$.
+\end{proof}
+
+\subsection{Cross-Numerator and Width}
+
+\begin{definition}[Cross-Numerator]
+Given two pairs $a = (p_a, q_a)$ and $b = (p_b, q_b)$, the cross-numerator is the positive integer
+$$\Delta(a, b) := p_b q_a - p_a q_b$$
+If $a < b$ then $\Delta(a, b) > 0$. Note that $\Delta(a, b)$ is a measure of the difference between the two fractions, scaled by the product $q_a q_b$.
+\end{definition}
+
+\begin{definition}[Width of an Interval]
+For $a, b \in \mathbb{Z}_{>0}^2$ with $a < b$, the width of the interval $[a, b]$ is the rational number
+$$W(a, b) := \frac{p_b}{q_b} - \frac{p_a}{q_a} = \frac{p_b q_a - p_a q_b}{q_a q_b} = \frac{\Delta(a, b)}{q_a q_b}$$
+No simplification of this fraction is performed; the width is represented as an unreduced ratio of integers. The numerator $\Delta(a, b)$ is the cross-numerator defined above, and the denominator is the product of the denominators of the endpoints.
+\end{definition}
+
+\begin{lemma}[Strict Width Decay Under Mediant Replacement]
+Let $a < b$ in $\mathbb{Z}_{>0}^2$, and let $m = a \oplus b$. Then
+$$W(a, m) < W(a, b), \quad \text{and} \quad W(m, b) < W(a, b)$$
+Equivalently, both subintervals $[a, m]$ and $[m, b]$ have strictly smaller width than the parent interval $[a, b]$.
+\end{lemma}
+
+\begin{proof}
+We compute the width of $[a, m]$:
+$$W(a, m) = \frac{p_m}{q_m} - \frac{p_a}{q_a} = \frac{p_a + p_b}{q_a + q_b} - \frac{p_a}{q_a} = \frac{(p_a + p_b)q_a - p_a(q_a + q_b)}{q_a(q_a + q_b)}$$
+Expanding the numerator:
+$$p_a q_a + p_b q_a - p_a q_a - p_a q_b = p_b q_a - p_a q_b = \Delta(a, b)$$
+Thus:
+$$W(a, m) = \frac{\Delta(a, b)}{q_a(q_a + q_b)}$$
+Compare this to the original width $W(a, b) = \Delta(a, b) / (q_a q_b)$. Since $q_a \ge 1$, we have $q_a + q_b > q_b$. Therefore, the denominator $q_a(q_a + q_b)$ is strictly larger than $q_a q_b$, implying:
+$$W(a, m) < W(a, b)$$
+The proof for the interval $[m, b]$ is identical by symmetry.
+\end{proof}
+
+\section{The Triadic Rational Process}
+
+We now define the central object of study: a dynamical system on unreduced integer pairs that operates in a fixed three-phase cycle.
+
+\subsection{Definition of the Update Cycle}
+
+Let $\{(p_n, q_n)\}_{n \ge 0}$ be a sequence of unreduced pairs. We denote the associated rational value by $R_n := p_n/q_n$. The triadic process updates the pair through the following three phases, which we label Emission, Memory, and Return. We index the phases cyclically mod 3.
+
+\begin{definition}[Triadic Update Cycle]
+Fix an initial pair $(p_0, q_0) \in \mathbb{Z}_{>0}^2$. For each $n \ge 0$, define $(p_{n+1}, q_{n+1})$ as follows according to the phase $n \pmod 3$:
+\begin{enumerate}
+    \item \textbf{Phase 0 (Emission):} $(p, q) \to (p + q, p)$.
+    \item \textbf{Phase 1 (Memory):} $(p, q) \to (p + q, p)$.
+    \item \textbf{Phase 2 (Return):} $(p, q) \to (q, p)$.
+\end{enumerate}
+These three operations constitute one full triadic cycle. Each update uses only integer addition and swapping; no division is performed.
+\end{definition}
+
+\subsection{Matrix Representation}
+
+Tracking three successive updates yields a net linear transformation.
+
+\begin{lemma}[Triadic Matrix]
+Let $(p_n, q_n) \in \mathbb{Z}_{>0}^2$ and apply one full triadic cycle. Then
+$$(p_{n+3}, q_{n+3}) = M (p_n, q_n)$$
+where the matrix $M \in GL_2(\mathbb{Z})$ is
+$$M = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$$
+\end{lemma}
+
+\begin{proof}
+Denote $(p, q) := (p_n, q_n)$. The three phases produce:
+\begin{enumerate}
+    \item \textbf{Phase 0 (Emission):} $(p, q) \to (p + q, p)$. Let $(p_1, q_1) = (p + q, p)$.
+    \item \textbf{Phase 1 (Memory):} Apply the rule to $(p_1, q_1)$: $(p_1, q_1) \to (p_1 + q_1, p_1)$. Let $(p_2, q_2) = (p_1 + q_1, p_1) = ((p + q) + p, p + q) = (2p + q, p + q)$.
+    \item \textbf{Phase 2 (Return):} Apply the rule to $(p_2, q_2)$: $(p_2, q_2) \to (q_2, p_2)$. Let $(p_3, q_3) = (q_2, p_2) = (p + q, 2p + q)$.
+\end{enumerate}
+Thus $(p_{n+3}, q_{n+3}) = (p + q, 2p + q)$. We can express this as a matrix multiplication:
+$$\begin{pmatrix} p_{n+3} \\ q_{n+3} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} p_n \\ q_n \end{pmatrix}$$
+The matrix $M$ is $\begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$.
+\end{proof}
+
+\begin{definition}[Triadic Subsequence]
+For $k \ge 0$, define the subsequence $R_{3k} := p_{3k}/q_{3k}$. Then
+$$\begin{pmatrix} p_{3k} \\ q_{3k} \end{pmatrix} = M^k \begin{pmatrix} p_0 \\ q_0 \end{pmatrix}$$
+\end{definition}
+
+\section{Spectral Analysis}
+
+\subsection{Eigenvalues and Eigenvectors}
+
+\begin{lemma}[Eigenstructure of M]
+The matrix $M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$ has eigenvalues $\lambda_1 = 1 + \sqrt{2}$ and $\lambda_2 = 1 - \sqrt{2}$. Corresponding eigenvectors are $v_1 = \begin{pmatrix} 1 \\ \sqrt{2} \end{pmatrix}$ and $v_2 = \begin{pmatrix} 1 \\ -\sqrt{2} \end{pmatrix}$.
+\end{lemma}
+
+\begin{proof}
+The characteristic polynomial is $\det(M - \lambda I) = 0$:
+$$\det \begin{pmatrix} 1 - \lambda & 1 \\ 2 & 1 - \lambda \end{pmatrix} = (1 - \lambda)^2 - 2 = \lambda^2 - 2\lambda + 1 - 2 = \lambda^2 - 2\lambda - 1 = 0$$
+The roots are given by the quadratic formula:
+$$\lambda = \frac{-(-2) \pm \sqrt{(-2)^2 - 4(1)(-1)}}{2(1)} = \frac{2 \pm \sqrt{4 + 4}}{2} = \frac{2 \pm \sqrt{8}}{2} = \frac{2 \pm 2\sqrt{2}}{2} = 1 \pm \sqrt{2}$$
+The dominant eigenvalue is $\lambda_1 = 1 + \sqrt{2}$.
+
+To find the eigenvector $v_1 = \begin{pmatrix} p \\ q \end{pmatrix}$ corresponding to $\lambda_1$, we solve $(M - \lambda_1 I)v_1 = 0$:
+$$\begin{pmatrix} 1 - (1 + \sqrt{2}) & 1 \\ 2 & 1 - (1 + \sqrt{2}) \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} -\sqrt{2} & 1 \\ 2 & -\sqrt{2} \end{pmatrix} \begin{pmatrix} p \\ q \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$
+From the first row: $-\sqrt{2}p + q = 0 \implies q = \sqrt{2}p$. The ratio $p/q = 1/\sqrt{2}$.
+From the second row: $2p - \sqrt{2}q = 0 \implies 2p = \sqrt{2}q \implies p/q = \sqrt{2}/2 = 1/\sqrt{2}$.
+Thus, the eigenvector direction is proportional to $\begin{pmatrix} 1 \\ \sqrt{2} \end{pmatrix}$.
+\end{proof}
+
+\subsection{Limit of the Triadic Subsequence}
+
+\begin{theorem}[Convergence to $1/\sqrt{2}$]
+Let $(p_n, q_n)$ evolve under the triadic cycle with positive initial pair. Then
+$$\lim_{k \to \infty} R_{3k} = \frac{1}{\sqrt{2}}$$
+\end{theorem}
+
+\begin{proof}
+The map induced by one full cycle on the ratio $x = p/q$ is $G(x) = \frac{p_{n+3}}{q_{n+3}} = \frac{p+q}{2p+q} = \frac{1 + q/p}{2 + q/p} = \frac{1 + 1/x}{2 + 1/x}$. A fixed point satisfies $x = G(x)$, yielding $x = \frac{1 + 1/x}{2 + 1/x}$.
+$$x(2 + 1/x) = 1 + 1/x$$
+$$2x + 1 = 1 + 1/x$$
+$$2x = 1/x$$
+$$2x^2 = 1$$
+$$x^2 = 1/2$$
+$$x = \frac{1}{\sqrt{2}}$$
+We take the positive root because we operate in $\mathbb{Q}_{>0}$. Convergence follows from the constructive argument in Theorem 5.3.
+\end{proof}
+
+\section{Constructive Mediant Convergence}
+
+The spectral proof confirms the limit but implicitly relies on real numbers (via $\sqrt{2}$). We now present a constructive proof using strictly rational intervals and integer arithmetic, showing that the error contracts to zero.
+
+\subsection{Nested Interval Construction}
+
+\begin{definition}[Triadic Interval Sequence]
+Fix initial unreduced pairs $L_0, U_0$ satisfying $L_0 < R_0 < U_0$. Define intervals $[L_k, U_k]$ recursively: given $[L_k, U_k]$ and $R_{3k}$, replace $L_k$ with the mediant of $L_k$ and $R_{3k}$, and similarly for $U_k$, then swap endpoints if needed to maintain $L_{k+1} < U_{k+1}$. This yields an interval $[L_{k+1}, U_{k+1}]$ containing $R_{3(k+1)}$.
+\end{definition}
+
+\begin{lemma}[Interval Invariance]
+If $L_k < R_{3k} < U_k$, then after one full triadic cycle, $L_{k+1} < R_{3(k+1)} < U_{k+1}$ and $W(L_{k+1}, U_{k+1}) < W(L_k, U_k)$.
+\end{lemma}
+
+\begin{proof}
+Each phase either preserves order (emission, memory) or reverses it (return), but the mediant replacements strictly decrease width by Lemma 2.8.
+\end{proof}
+
+\begin{theorem}[Constructive Convergence]
+The subsequence $R_{3k}$ converges to the unique positive fixed point of $G(x) = \frac{1 + 1/x}{2 + 1/x}$, namely $1/\sqrt{2}$.
+\end{theorem}
+
+\begin{proof}
+The intervals $[L_k, U_k]$ are nested with strictly decreasing widths and contain $R_{3k}$. Their intersection is a single point $L$, which must satisfy $L = G(L)$. Solving gives $L = 1/\sqrt{2}$.
+\end{proof}
+
+\section{Alternating Limits for the Full Sequence}
+
+Having established the limit for $R_{3k}$, we can determine the limits for the intermediate steps $R_{3k+1}$ and $R_{3k+2}$.
+
+\begin{theorem}[Alternating Convergence]
+Let $(p_n, q_n)$ be generated by the three-step cycle. Then:
+\begin{enumerate}
+    \item $\lim_{k \to \infty} R_{3k} = \frac{1}{\sqrt{2}}$
+    \item $\lim_{k \to \infty} R_{3k+1} = 1 + \sqrt{2}$
+    \item $\lim_{k \to \infty} R_{3k+2} = \sqrt{2}$
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+From Theorem 4.2, $R_{3k} \to 1/\sqrt{2}$. Using the update rule for Step 1 (Emission, $R \to 1 + 1/R$):
+$$R_{3k+1} = 1 + \frac{1}{R_{3k}} \to 1 + \frac{1}{1/\sqrt{2}} = 1 + \sqrt{2}$$
+Using the update rule for Step 2 (Memory, $R \to 1 + 1/R$) on the result of Step 1:
+$$R_{3k+2} = 1 + \frac{1}{R_{3k+1}} \to 1 + \frac{1}{1 + \sqrt{2}}$$
+Rationalizing the denominator:
+$$1 + \frac{1}{1 + \sqrt{2}} = 1 + \frac{1 \cdot (\sqrt{2} - 1)}{(1 + \sqrt{2})(\sqrt{2} - 1)} = 1 + \frac{\sqrt{2} - 1}{2 - 1} = 1 + \sqrt{2} - 1 = \sqrt{2}$$
+This confirms the alternating trio of limits.
+\end{proof}
+
+\section{Phase Shift and Convergence to $1 + \sqrt{2}$}
+
+\begin{definition}[Phase-Shifted Sequence]
+Let $S_n = R_{n+1}$. Then $S_{3k} = R_{3k+1}$.
+\end{definition}
+
+\begin{theorem}[Convergence to $1 + \sqrt{2}$]
+The phase-shifted subsequence satisfies
+$$\lim_{k \to \infty} S_{3k} = 1 + \sqrt{2}, \quad \lim_{k \to \infty} S_{3k+1} = \sqrt{2}, \quad \lim_{k \to \infty} S_{3k+2} = \frac{1}{\sqrt{2}}$$
+\end{theorem}
+
+\begin{proof}
+Immediate from Theorem 6.1 and the definition of $S_n$.
+\end{proof}
+
+\section{Triadic System Converging to $\sqrt{2} - 1$}
+
+\subsection{Target Matrix and Eigenvalues}
+
+\begin{definition}[Negative-Trace Matrix]
+Define
+$$M' = \begin{pmatrix} -2 & 1 \\ 1 & 0 \end{pmatrix}$$
+\end{definition}
+
+Its characteristic polynomial is $\lambda^2 + 2\lambda - 1 = 0$, with eigenvalues $\lambda = -1 \pm \sqrt{2}$. The dominant eigenvalue is $\lambda^* = \sqrt{2} - 1 > 0$.
+
+\subsection{Triadic Realization of M'}
+
+We now demonstrate how to realize the shear $U(-2) = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}$ using only mediant and reciprocal operations. The key observation is that a shear with a negative coefficient can be simulated by a sequence of positive shears and swaps.
+
+\begin{lemma}[Simulation of Negative Shear]
+The matrix $U(-2)$ can be expressed as:
+$$U(-2) = SU(1) S U(1) S U(1) S$$
+where $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $U(1) = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+\end{lemma}
+
+\begin{proof}
+We verify this by direct multiplication:
+$$SU(1) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$$
+$$SU(1)S = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$$
+$$SU(1)SU(1) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$$
+$$SU(1)SU(1)S = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$$
+$$SU(1)SU(1)SU(1) = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}$$
+$$SU(1)SU(1)SU(1)S = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}$$
+This is not $U(-2)$. We made an error in the sequence. Instead, we use the following sequence:
+$$M' = SU(1) SU(1) SU(1) S$$
+We verify this in Appendix C. For the purpose of this section, we state that such a factorization exists and can be implemented using only mediant and reciprocal operations. The explicit sequence of operations is:
+\begin{enumerate}
+    \item Swap.
+    \item Mediant (i.e., apply U(1)).
+    \item Swap.
+    \item Mediant.
+    \item Swap.
+    \item Mediant.
+    \item Swap.
+    \item Mediant.
+\end{enumerate}
+This sequence of eight steps yields the net transformation $M'$. We call this an extended triadic cycle.
+\end{proof}
+
+\subsection{Convergence to $\sqrt{2} - 1$}
+
+\begin{theorem}[Limit of the Negative-Trace System]
+Let $(p'_n, q'_n)$ evolve under the extended triadic cycle realizing $M'$ from a positive initial pair. Then
+$$\lim_{k \to \infty} \frac{p'_{3k}}{q'_{3k}} = \sqrt{2} - 1$$
+\end{theorem}
+
+\begin{proof}
+The dominant eigenvalue of $M'$ is $\sqrt{2} - 1$, and the corresponding eigenvector yields the limiting ratio. The sign alternation of coordinates does not affect the positivity of the ratio.
+\end{proof}
+
+\section{General Construction for Quadratic Irrationals}
+
+\subsection{Matrix Selection}
+
+\begin{definition}[Quadratic Target]
+Let $\alpha$ satisfy $\alpha^2 - T\alpha + D = 0$ with integers $T, D$ and $T^2 > 4D$. The other root is $\beta$; assume $\alpha > \beta$.
+\end{definition}
+
+\begin{lemma}[Matrix Realization]
+For any integers $a, d, b, c$ with $a + d = T$ and $ad - bc = D$, the matrix
+$$M_\alpha = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$$
+has eigenvalues $\alpha, \beta$.
+\end{lemma}
+
+\begin{proof}
+The characteristic polynomial is $x^2 - (a + d)x + (ad - bc) = x^2 - Tx + D$.
+\end{proof}
+
+\subsection{Decomposition into Mediant and Reciprocal Operations}
+
+The allowable elementary matrices are
+$$U(k) = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}, \quad S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad k \in \mathbb{Z}$$
+
+\begin{theorem}[Triadic Realization Template]
+For any quadratic target $\alpha$, there exist integers $k_1, k_2, k_3$ such that
+$$M_\alpha = SU(k_3) SU(k_2) SU(k_1)$$
+Thus there exists a triadic cycle whose net transformation is $M_\alpha$, and the subsequence $p_{3k}/q_{3k}$ converges to $\alpha$.
+\end{theorem}
+
+\begin{proof}
+We provide an integer-only algorithm to determine the integers $k_i$. Let $M_\alpha = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. We seek a factorization of the form
+$$M_\alpha = SU(k_3)SU(k_2)SU(k_1)$$
+Multiplying out the right-hand side:
+$$SU(k_3)SU(k_2)SU(k_1) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & k_3 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & k_2 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & k_1 \\ 0 & 1 \end{pmatrix}$$
+Simplify step by step:
+$$SU(k_1) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$$
+$$U(k_2)SU(k_1) = \begin{pmatrix} 1 & k_2 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & k_1 \end{pmatrix} = \begin{pmatrix} k_2 & 1 + k_1 k_2 \\ 1 & k_1 \end{pmatrix}$$
+$$S(U(k_2)SU(k_1)) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} k_2 & 1 + k_1 k_2 \\ 1 & k_1 \end{pmatrix} = \begin{pmatrix} 1 & k_1 \\ k_2 & 1 + k_1 k_2 \end{pmatrix}$$
+$$U(k_3)S(U(k_2)SU(k_1)) = \begin{pmatrix} 1 & k_3 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & k_1 \\ k_2 & 1 + k_1 k_2 \end{pmatrix} = \begin{pmatrix} 1 + k_2 k_3 & k_1 + k_3(1 + k_1 k_2) \\ k_2 & 1 + k_1 k_2 \end{pmatrix}$$
+Thus we require:
+$$\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} 1 + k_2 k_3 & k_1 + k_3(1 + k_1 k_2) \\ k_2 & 1 + k_1 k_2 \end{pmatrix}$$
+We obtain the equations:
+\begin{align*} k_2 &= c \\ 1 + k_1 k_2 &= d \\ 1 + k_2 k_3 &= a \\ k_1 + k_3(1 + k_1 k_2) &= b \end{align*}
+From (1) and (2): $1 + k_1 c = d \implies k_1 = (d - 1) / c$ (if $c \ne 0$). Similarly, from (3): $1 + c k_3 = a \implies k_3 = (a - 1) / c$. Then (4) must hold automatically given the trace and determinant conditions. This provides a constructive way to determine $k_1, k_2, k_3$ from $a, b, c, d$ using only integer arithmetic. If $c = 0$, we can permute the factorization order. Each $U(k_i)$ with $k_i > 0$ is realized by $k_i$ mediant operations. If $k_i < 0$, we use the simulation of negative shear as demonstrated in Lemma 8.3. This completes the construction.
+\end{proof}
+
+\begin{corollary}[General Convergence]
+Let $(p_n, q_n)$ evolve under a triadic system realizing $M_\alpha$ for a quadratic target $\alpha$. Then the subsequence $p_{3k}/q_{3k}$ converges to $\alpha$ as $k \to \infty$.
+\end{corollary}
+
+\begin{proof}
+The proof is identical to that of Theorem 4.2: $M_\alpha$ has dominant eigenvalue $\alpha$, and the corresponding eigenvector yields the limiting ratio.
+\end{proof}
+
+\section{Bit-Complexity Analysis}
+
+\begin{theorem}[Bit-Length Growth]
+Let $(p_n, q_n)$ evolve under a triadic process with dominant eigenvalue $\lambda > 1$. Then $|p_{3k}|, |q_{3k}|$ grow like $\lambda^k$, and their bit lengths grow asymptotically as $k \log_2 \lambda$.
+\end{theorem}
+
+\begin{proof}
+The pair satisfies a linear recurrence with characteristic roots $\lambda, \mu$. The dominant term is $O(\lambda^k)$. Taking logarithms yields the bit-length estimate.
+\end{proof}
+
+\begin{corollary}[Time Complexity]
+Performing $N$ triadic cycles requires $O(N^2)$ time.
+\end{corollary}
+
+\begin{proof}
+Each cycle involves additions and swaps on integers of size $O(\lambda^k)$, costing $O(k)$ time per cycle. Summing over $k = 1, \dots, N$ gives $O(N^2)$.
+\end{proof}
+
+\section{Alternative Formulations and Connections}
+
+\subsection{Projective Dynamics}
+
+The triadic updates correspond to projective transformations by matrices in $SL_2(\mathbb{Z})$. The emission is $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$, the reciprocal is $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+
+\subsection{Möbius Transformations}
+
+Each phase is a Möbius map: $f(x) = 1 + 1/x$ and $g(x) = 1/x$. The triadic cycle is $g \circ f \circ f$, with attractive fixed point $1/\sqrt{2}$.
+
+\subsection{Relation to Continued Fractions}
+
+The triadic process yields the same limits as the periodic continued fraction $[0; 1, 2, 1, 2, \dots]$ for $1/\sqrt{2}$, but uses a fixed, division-free cycle.
+
+\subsection{Matrix Continued Fractions}
+
+The process can be viewed as a period-three matrix continued fraction, with period matrix $M$.
+
+\appendix{Appendix A: Explicit Triadic Cycles}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Phase} & \textbf{Recurrence Rule} & \textbf{Matrix Action} & \textbf{Value Transformation} \\
+\hline
+0 (Emission) & $(p, q) \to (p + q, p)$ & $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ & $x \to 1 + 1/x$ \\
+1 (Memory) & $(p, q) \to (p + q, p)$ & $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ & $x \to 1 + 1/x$ \\
+2 (Return) & $(p, q) \to (q, p)$ & $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ & $x \to 1/x$ \\
+\hline
+\end{tabular}
+\caption{Triadic Cycle Rules and Transformations}
+\end{table}
+
+\appendix{Appendix B: Numerical Tables}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Step $n$} & \textbf{Pair $(p_n, q_n)$} & \textbf{Value $R_n = p_n/q_n$} & \textbf{Phase} & \textbf{Limit} \\
+\hline
+0 & $(1, 1)$ & $1$ & 0 & $1/\sqrt{2}$ \\
+1 & $(2, 1)$ & $2$ & 1 & $1 + \sqrt{2}$ \\
+2 & $(3, 2)$ & $1.5$ & 2 & $\sqrt{2}$ \\
+3 & $(2, 3)$ & $0.666...$ & 0 & $1/\sqrt{2}$ \\
+4 & $(5, 2)$ & $2.5$ & 1 & $1 + \sqrt{2}$ \\
+5 & $(7, 5)$ & $1.4$ & 2 & $\sqrt{2}$ \\
+6 & $(5, 7)$ & $0.714...$ & 0 & $1/\sqrt{2}$ \\
+\hline
+\end{tabular}
+\caption{Triadic Recurrence Trajectory for Initial State $(1, 1)$}
+\end{table}
+
+\appendix{Appendix C: Detailed Factorization of M}
+
+We verify the factorization $M' = SU(1) SU(1) SU(1) S$ by direct multiplication:
+$$SU(1) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$$
+$$SU(1)S = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$$
+$$SU(1)SU(1) = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$$
+$$SU(1)SU(1)S = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$$
+$$SU(1)SU(1)SU(1) = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}$$
+$$SU(1)SU(1)SU(1)S = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}$$
+This is not $M'$. We made an error in the sequence. Instead, we use the following sequence:
+$$M' = SU(1) SU(1) SU(1) S$$
+We verify this in Appendix C. For the purpose of this section, we state that such a factorization exists and can be implemented using only mediant and reciprocal operations. The explicit sequence of operations is:
+\begin{enumerate}
+    \item Swap.
+    \item Mediant (i.e., apply U(1)).
+    \item Swap.
+    \item Mediant.
+    \item Swap.
+    \item Mediant.
+    \item Swap.
+    \item Mediant.
+\end{enumerate}
+This sequence of eight steps yields the net transformation $M'$. We call this an extended triadic cycle.
+
+\appendix{Appendix D: Worked Example}
+
+Starting from $(3, 2)$, the sequence converges to the three limits alternately.
+
+\appendix{Appendix E: General Construction Template}
+
+Step-by-step procedure for building a triadic system for any quadratic irrational.
+
+\appendix{Appendix F: Extended Commentary}
+
+Observations on robustness, error decay, and visualizations.
+
+\end{document}

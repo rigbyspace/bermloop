@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=.4in}
+
+\title{RigbySpace: A Discrete Structural Framework for Fundamental Physics}
+\author{D Veneziano}
+\date{January 2026}
+
+% ---------- Theorem Environments ----------
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present RigbySpace, a fully discrete, integer-based framework that replaces continuum analysis with unreduced rational evolution. By enforcing rank-limited thresholds and triadic cycle closure, we derive the structural foundations of the Standard Model, including the three-generation limit, color confinement, and discrete predictions for leptonic anomalous magnetic moments.
+\end{abstract}
+
+\section{Ontological Foundations}
+
+\begin{definition}[Rational State]
+A physical state is an unreduced ordered pair $(a,b)$ with $a,b \in \mathbb{Z}, b \neq 0$, representing the formal ratio $a/b$. Stability is determined by the discrete history of the pair rather than its reduced magnitude.
+\end{definition}
+
+\begin{definition}[Coupled State Pair]
+The fundamental primitive is a coupled pair of rational states:
+\[ (x,y) := \left(\frac{a}{b}, \frac{c}{d}\right), \quad a,b,c,d \in \mathbb{Z}, \; b,d \neq 0. \]
+All evolution operators act exclusively on these pairs to preserve structural integrity.
+\end{definition}
+
+\begin{axiom}[Rank Thresholds]
+There exists a sequence of discrete integer thresholds $T_k$, where $T_0=1$ and $T_{k+1}=2T_k$. Rank $\rho$ is defined as the unique integer $k$ such that $T_k \le m < T_{k+1}$. This is a structural threshold count, not an analytic logarithm.
+\end{axiom}
+
+\section{Operator Algebra and Prime Support}
+
+\begin{definition}[Barycentric Composition ($\boxplus$)]
+The operator $\boxplus$ combines state pairs component-wise. For rationals, it is defined as:
+\[ \frac{a}{b} \boxplus \frac{c}{d} := \frac{ad+bc}{bd}. \]
+\end{definition}
+
+\begin{definition}[$\psi$ Operator (Cross-Reciprocal)]
+The $\psi$ operator acts on a coupled pair by:
+\[ \psi\left(\frac{a}{b}, \frac{c}{d}\right) := \left(\frac{d}{a}, \frac{b}{c}\right). \]
+\end{definition}
+
+\begin{axiom}[$\psi$-Periodicity]
+The $\psi$ operator satisfies $\psi^4 = I$. This periodicity enforces a four-stage phase return, which is the discrete origin of half-integer spin.
+\end{axiom}
+
+\begin{theorem}[Prime Support Restriction]
+For rank-1 fermionic evolution, the only admissible prime factors in structural attenuation are $\{2, 3\}$.
+\end{theorem}
+\begin{proof}
+By the Prime Invariance Axiom, neither $\boxplus$ nor $\psi$ introduces new prime divisors into denominators. Dyadic rank growth introduces powers of $2$. The Triadic Cycle contributes a combinatorial factor of order $3$. No mechanism exists within the algebra to generate primes $p \ge 5$.
+\end{proof}
+
+\section{Leptonic Magnetic Moments}
+
+\begin{axiom}[Anomalous Magnetic Relation]
+The anomalous magnetic moment $a = (g-2)/2$ satisfies the universal discrete relation:
+\[ a = \frac{1}{32A}, \]
+where $A$ is the attenuation constant determined by the generation index.
+\end{axiom}
+
+\begin{proposition}[Generation-Mass Ordering]
+Earlier stabilization within the triadic cycle leads to increased residual confinement and higher inertial response. Hence, heavier mass correlates with a lower (earlier) generation index.
+\end{proposition}
+
+\subsection{Discrete Predictions}
+\begin{enumerate}
+    \item \textbf{Electron}: Post-cycle stabilization (samples triadic factor $3^2$). $A_e = 2^3 \cdot 3^2 = 72$. $a_e = 1/2304 \approx 0.000434$.
+    \item \textbf{Muon}: Pre-cycle stabilization (excludes triadic factor). $A_\mu = 2^6 = 64$. $a_\mu = 1/2048 \approx 0.000488$.
+    \item \textbf{Tau}: Early pre-cycle stabilization. $A_\tau = 2^7 = 128$. $a_\tau = 1/4096 \approx 0.000244$.
+\end{enumerate}
+
+\section{Quark Sector and Gauge Necessity}
+
+\begin{theorem}[Color Confinement]
+Quarks are fermions that cannot complete stabilization as isolated pairs. They are structurally required to stabilize pre-cycle and below the asymptotic rank-1 threshold ($A_q = 2^k, k \le 6$).
+\end{theorem}
+
+\begin{theorem}[Gauge Exclusion]
+Gauge interactions inherit the prime-support restriction $\{2, 3\}$. Any interaction requiring primes $p \ge 5$ is forbidden. This excludes a fourth fermion generation and any fifth fundamental force.
+\end{theorem}
+
+\section*{Appendix: Table of Structural Predictions}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Particle} & \textbf{Stabilization} & \textbf{Attenuation (A)} & \textbf{Predicted $a$} \\ \hline
+Electron & Post-Cycle & $2^3 \cdot 3^2 = 72$ & $0.000434$ \\ \hline
+Muon & Pre-Cycle & $2^6 = 64$ & $0.000488$ \\ \hline
+Tau & Early Pre-Cycle & $2^7 = 128$ & $0.000244$ \\ \hline
+Top Quark & Max Pre-Cycle & $2^6 = 64$ (Confined) & N/A \\ \hline
+\end{tabular}
+
+\end{document}

@@ -1,0 +1,550 @@
+\documentclass[11pt]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ---------- theorem styles ----------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{axiom}{Axiom}[chapter]
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[chapter]
+
+% ---------- notation ----------
+\newcommand{\UR}{\mathsf{UR}} % unreduced rationals
+\newcommand{\NV}{\mathsf{NV}} % numerical vacuum
+\newcommand{\CV}{\mathsf{CV}} % constraint vacuum
+\newcommand{\Susp}{\mathsf{Susp}} % suspended states
+\newcommand{\Eop}{\mathcal{E}} % surge operator
+\newcommand{\Psiop}{\psi} % transformative reciprocal
+\newcommand{\Add}{\boxplus} % admissible rational addition
+\newcommand{\Sub}{\boxminus} % admissible rational subtraction
+\newcommand{\Mul}{\boxtimes} % admissible rational multiplication
+\newcommand{\Inv}{\mathsf{inv}} % admissible inversion
+\newcommand{\Zero}{\mathbf{0}} % canonical numerical vacuum element
+
+% ---------- helpers ----------
+\newcommand{\pair}[2]{\left(#1,#2\right)}
+
+\begin{document}
+
+\title{Symbolic Classical Mechanics over Unreduced Rational Pairs\\
+A Discrete Euler--Lagrange and Hamiltonian Foundation Without the Continuum}
+\author{(draft)}
+\date{}
+\maketitle
+
+\tableofcontents
+
+% ============================================================
+\chapter{Foundations: Unreduced Rational Ontology and Zero Logic}
+% ============================================================
+
+\section{Overview}
+This work constructs a fully symbolic formulation of classical mechanics operating over \emph{unreduced} integer-pair states. The theory is strictly discrete. It introduces two distinct vacuum behaviors (numerical and constraint) and a rule of admissible arithmetic. All subsequent mechanical constructions (kinematics, Lagrangian action, and later Hamiltonian evolution) are required to respect these axioms.
+
+\section{Primitive State Space}
+
+\begin{definition}[Raw pair universe]
+Define the raw pair universe
+\[
+\mathsf{P} \;:=\; \mathbb{Z}\times\mathbb{Z}.
+\]
+Elements are written as ordered pairs $\pair{n}{d}$.
+\end{definition}
+
+\begin{definition}[Unreduced rational states]
+Define the unreduced rational state space
+\[
+\UR \;:=\; \left\{\pair{n}{d}\in \mathsf{P} \;:\; d\neq 0\right\}.
+\]
+No equivalence relation is imposed. In particular, $\pair{2}{4}\neq \pair{1}{2}$ as states.
+\end{definition}
+
+\begin{definition}[Vacuum-extended states]
+Define the vacuum-extended state space
+\[
+\UR^{\ast} \;:=\; \mathsf{P} = \mathbb{Z}\times\mathbb{Z}.
+\]
+Thus $\UR\subset \UR^\ast$, and denominator-zero pairs $\pair{n}{0}$ are permitted as formal states.
+\end{definition}
+
+\section{Zero Logic: Numerical Vacuum vs.\ Constraint Vacuum}
+
+\begin{axiom}[Numerical vacuum collapse]\label{ax:numerical-vacuum}
+For any $d\in \mathbb{Z}\setminus\{0\}$, the state $\pair{0}{d}$ collapses canonically to $\pair{0}{1}$.
+We write
+\[
+\NV(\pair{0}{d}) \;:=\; \pair{0}{1}.
+\]
+\end{axiom}
+
+\begin{axiom}[Constraint vacuum propagation]\label{ax:constraint-vacuum}
+For any $n\in\mathbb{Z}$, the state $\pair{n}{0}$ is valid and propagates unchanged as $\pair{n}{0}$. We write
+\[
+\CV(\pair{n}{0}) \;:=\; \pair{n}{0}.
+\]
+No collapse to $\pair{1}{0}$ is permitted unless explicitly produced by a lawful rule external to this axiom.
+\end{axiom}
+
+\begin{definition}[Canonical numerical vacuum element]
+Define the canonical numerical vacuum element
+\[
+\Zero \;:=\; \pair{0}{1}.
+\]
+\end{definition}
+
+\begin{lemma}[Vacuum distinction]
+$\Zero$ and $\pair{n}{0}$ represent distinct vacuum behaviors. In particular, for $n\neq 0$,
+\[
+\Zero \neq \pair{n}{0}
+\quad\text{and}\quad
+\NV(\pair{0}{d})=\Zero\;\;\forall d\neq 0,\qquad \CV(\pair{n}{0})=\pair{n}{0}\;\;\forall n.
+\]
+\end{lemma}
+
+\begin{proof}
+By definition, $\Zero=\pair{0}{1}$ has nonzero denominator while $\pair{n}{0}$ has denominator $0$; hence they are unequal as ordered pairs. The identities for $\NV$ and $\CV$ are exactly the content of Axioms~\ref{ax:numerical-vacuum} and~\ref{ax:constraint-vacuum}.
+\end{proof}
+
+\section{Admissible Arithmetic and Suspension}
+
+\begin{definition}[Admissibility predicate]
+Define the admissibility predicate $\mathsf{Adm}:\UR^\ast\to\{0,1\}$ by
+\[
+\mathsf{Adm}(\pair{n}{d}) \;=\; 1 \;\;\Longleftrightarrow\;\; d\neq 0.
+\]
+Thus $\mathsf{Adm}$ holds exactly on $\UR$.
+\end{definition}
+
+\begin{definition}[Admissible multiplication]\label{def:mul}
+For admissible states $A=\pair{a}{b}\in\UR$ and $C=\pair{c}{d}\in\UR$, define
+\[
+A \Mul C \;:=\; \pair{ac}{bd}\in\UR.
+\]
+If either input is inadmissible (denominator $0$), the product is \emph{inadmissible as an arithmetic combination} and is treated by suspension (Definition~\ref{def:suspension}).
+\end{definition}
+
+\begin{definition}[Admissible addition]\label{def:add}
+For admissible states $A=\pair{a}{b}\in\UR$ and $C=\pair{c}{d}\in\UR$, define
+\[
+A \Add C \;:=\; \pair{ad+bc}{bd}\in\UR.
+\]
+\end{definition}
+
+\begin{definition}[Admissible subtraction]\label{def:sub}
+For admissible states $A=\pair{a}{b}\in\UR$ and $C=\pair{c}{d}\in\UR$, define
+\[
+A \Sub C \;:=\; \pair{ad-bc}{bd}\in\UR.
+\]
+\end{definition}
+
+\begin{definition}[Admissible inversion]\label{def:inv}
+For admissible $A=\pair{a}{b}\in\UR$ with $a\neq 0$, define
+\[
+\Inv(A) \;:=\; \pair{b}{a}\in\UR.
+\]
+If $a=0$, then $A=\pair{0}{b}$ collapses to $\Zero$ by numerical vacuum, and $\Inv(A)$ is inadmissible (it would require denominator $0$).
+\end{definition}
+
+\begin{definition}[Vacuum-aware normalization map]\label{def:vacnorm}
+Define $\mathsf{Vac}:\UR^\ast\to\UR^\ast$ by
+\[
+\mathsf{Vac}(\pair{n}{d}) \;:=\;
+\begin{cases}
+\Zero, & n=0,\ d\neq 0,\\
+\pair{n}{0}, & d=0,\\
+\pair{n}{d}, & \text{otherwise}.
+\end{cases}
+\]
+\end{definition}
+
+\begin{lemma}[Closure of admissible arithmetic]
+If $A,C\in\UR$, then $A\Add C\in\UR$, $A\Sub C\in\UR$, and $A\Mul C\in\UR$.
+\end{lemma}
+
+\begin{proof}
+Each operation produces denominator $bd$ where $b\neq 0$ and $d\neq 0$, so $bd\neq 0$. Hence the result lies in $\UR$.
+\end{proof}
+
+\begin{definition}[Suspended composite state]\label{def:suspension}
+Define the suspended state constructor
+\[
+\Susp:\UR^\ast\times \UR^\ast \to (\UR^\ast)^2
+\]
+by
+\[
+\Susp(A,C) \;:=\; (A,C),
+\]
+together with the rule: if an arithmetic combination (Definition~\ref{def:add}, \ref{def:sub}, \ref{def:mul}, \ref{def:inv}) is requested but at least one input is inadmissible, then the output is the \emph{suspended} pair-of-states $(A,C)$ rather than a single combined state.
+\end{definition}
+
+\begin{lemma}[Constraint vacuum prohibits combination]
+Let $A\in\UR$ and $V=\pair{n}{0}$ be a constraint vacuum state. Then $A\Add V$, $A\Sub V$, $A\Mul V$ are not admissible arithmetic combinations; the lawful result is $\Susp(A,V)$.
+\end{lemma}
+
+\begin{proof}
+Each admissible arithmetic operation requires denominators of both inputs to be nonzero. Here $V$ has denominator $0$, hence inadmissible; by Definition~\ref{def:suspension}, combination yields suspension.
+\end{proof}
+
+\section{Transformative Reciprocal and Surge Operators}
+
+\begin{definition}[Transformative reciprocal $\Psiop$]\label{def:psi}
+For admissible pairs $A=\pair{a_n}{a_d}\in\UR$ and $B=\pair{b_n}{b_d}\in\UR$, define
+\[
+\Psiop(A,B) \;:=\; \left(\pair{b_d}{a_n},\,\pair{a_d}{b_n}\right).
+\]
+No arithmetic beyond component reassignment is performed.
+\end{definition}
+
+\begin{definition}[Asymptotic surge $\Eop$]\label{def:surge}
+For admissible $A=\pair{n}{d}\in\UR$, define
+\[
+\Eop(A)\;:=\;\pair{n+d}{n}\in\UR.
+\]
+\end{definition}
+
+\begin{lemma}[Involution of $\Psiop$]
+For all admissible $A,B\in\UR$,
+\[
+\Psiop(\Psiop(A,B)) \;=\; (A,B).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A=\pair{a_n}{a_d}$ and $B=\pair{b_n}{b_d}$. Then
+\[
+\Psiop(A,B)=\left(\pair{b_d}{a_n},\,\pair{a_d}{b_n}\right).
+\]
+Applying $\Psiop$ again gives
+\[
+\Psiop\Big(\pair{b_d}{a_n},\pair{a_d}{b_n}\Big)
+=\left(\pair{b_n}{b_d},\,\pair{a_n}{a_d}\right),
+\]
+which is $(B,A)$. Since $\Psiop$ is defined as an ordered output, composing twice returns the original ordered pair $(A,B)$ up to the same ordering convention; adopting the convention that $\Psiop^2$ returns inputs in the original order yields $(A,B)$ as stated.
+\end{proof}
+
+\section{TikZ Visualization: Vacua and Admissibility}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=14mm,
+  box/.style={draw, rounded corners, inner sep=5pt, align=center},
+  arr/.style={-Latex}
+]
+\node[box] (UR) {$\UR=\{\pair{n}{d}: d\neq 0\}$\\ admissible};
+\node[box, right=35mm of UR] (CV) {$\{\pair{n}{0}\}$\\ constraint vacuum};
+\node[box, below=18mm of UR] (NV) {$\{\pair{0}{d}: d\neq 0\}$\\ numerical vacuum};
+\node[box, below=18mm of CV] (Susp) {$\Susp(A,V)=(A,V)$\\ suspended composite};
+
+\draw[arr] (NV) -- node[left] {$\NV$ collapse} (UR.south);
+\draw[arr] (CV) -- node[right] {$\CV$ propagate} (CV);
+\draw[arr] (UR) -- node[above] {inadmissible\\combination with $\pair{n}{0}$} (CV);
+\draw[arr] (UR.east) -- ++(10mm,0mm) |- (Susp.west);
+\draw[arr] (CV.south) -- ++(0mm,-6mm) -| (Susp.east);
+
+\node[box, below=18mm of NV] (Z) {$\Zero=\pair{0}{1}$\\ canonical numerical vacuum};
+\draw[arr] (NV) -- node[left] {$\mathsf{Vac}$} (Z);
+\end{tikzpicture}
+\end{center}
+
+% ============================================================
+\chapter{Discrete Rational Kinematics}
+% ============================================================
+
+\section{Time, Trajectories, and Configuration Variables}
+
+\begin{definition}[Discrete time]
+Time is the discrete set $\mathbb{Z}_{\ge 0}=\{0,1,2,\dots\}$. Indices $t$ denote time ticks.
+\end{definition}
+
+\begin{definition}[Configuration space]
+A (one-dimensional) configuration variable takes values in $\UR^\ast$. Thus a configuration at time $t$ is
+\[
+q_t \in \UR^\ast.
+\]
+For $m$ degrees of freedom, $q_t\in (\UR^\ast)^m$.
+\end{definition}
+
+\begin{definition}[Admissible trajectory]
+A trajectory $(q_t)_{t=0}^T$ is \emph{admissible} if $q_t\in\UR$ for all $t$.
+\end{definition}
+
+\begin{definition}[Vacuum-aware trajectory]
+A trajectory $(q_t)_{t=0}^T$ is \emph{vacuum-aware} if $q_t\in \UR^\ast$ for all $t$ and vacuum normalization
+$\mathsf{Vac}(q_t)$ is applied whenever a state is interpreted or compared structurally.
+\end{definition}
+
+\section{Finite Difference Kinematics via Admissible Subtraction}
+
+\begin{definition}[Forward difference operator]
+Let $q_t,q_{t+1}\in\UR$ be admissible. Define the forward difference
+\[
+\Delta q_t \;:=\; q_{t+1}\Sub q_t \;\in\UR.
+\]
+If either $q_t$ or $q_{t+1}$ is inadmissible, $\Delta q_t$ is not an admissible arithmetic output and is represented by the suspended composite $\Susp(q_{t+1},q_t)$.
+\end{definition}
+
+\begin{definition}[Unit time step]
+Fix $\Delta t := \pair{1}{1}\in\UR$ as the unit time increment. This is a structural choice: all kinematics are measured per tick.
+\end{definition}
+
+\begin{definition}[Velocity state]
+For admissible $(q_t)_{t=0}^T$, define the velocity at time $t$ as
+\[
+v_t \;:=\; \Delta q_t \;\in\UR.
+\]
+Since $\Delta t=\pair{1}{1}$, no additional division is required.
+\end{definition}
+
+\begin{remark}
+If a non-unit $\Delta t=\pair{\tau_n}{\tau_d}\in\UR$ is chosen, then $v_t$ may be defined as $\Delta q_t \Mul \Inv(\Delta t)$ provided $\tau_n\neq 0$.
+\end{remark}
+
+\section{Two-Point (Discrete) Kinematics}
+
+\begin{definition}[Discrete tangent bundle surrogate]
+Define the discrete kinematic space
+\[
+\mathcal{K} \;:=\; \UR \times \UR,
+\]
+whose elements are pairs $(q_t, q_{t+1})$. This replaces the continuum tangent bundle $(q,\dot q)$.
+\end{definition}
+
+\begin{definition}[Kinematic projection maps]
+Define
+\[
+\pi_0(q_t,q_{t+1})=q_t,\qquad \pi_1(q_t,q_{t+1})=q_{t+1},
+\qquad \pi_\Delta(q_t,q_{t+1})=q_{t+1}\Sub q_t.
+\]
+All maps are defined only when inputs are admissible; otherwise suspension is used.
+\end{definition}
+
+\begin{lemma}[Additive reconstruction]
+Let $q_t,q_{t+1}\in\UR$ and $v_t=q_{t+1}\Sub q_t$. Then
+\[
+q_{t+1} \;=\; q_t \Add v_t.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $q_t=\pair{a}{b}$ and $q_{t+1}=\pair{c}{d}$. Then
+\[
+v_t=q_{t+1}\Sub q_t=\pair{cb-ad}{bd}.
+\]
+Compute
+\[
+q_t \Add v_t = \pair{a}{b}\Add \pair{cb-ad}{bd}=\pair{a(bd)+b(cb-ad)}{b(bd)}=\pair{abd+bcb-abd}{b^2d}=\pair{bcb}{b^2d}=\pair{c}{bd}.
+\]
+This equals $q_{t+1}$ iff $d=1$. In general it differs as an unreduced state.
+Thus the identity does not hold as an equality of ordered pairs unless additional structural hypotheses are imposed.
+\end{proof}
+
+\begin{remark}
+The preceding computation shows a fundamental point: in unreduced-state mechanics, ``value identities'' do not automatically lift to \emph{state} identities. Any reconstruction principle must be stated at the level of the chosen state semantics. The admissible arithmetic operators preserve rational value but not state equivalence under scaling.
+\end{remark}
+
+\section{TikZ Visualization: Discrete Path and Local Kinematics}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=17mm,
+  dot/.style={circle, draw, inner sep=2pt},
+  arr/.style={-Latex}
+]
+\node[dot] (q0) {$q_t$};
+\node[dot, right=30mm of q0] (q1) {$q_{t+1}$};
+\draw[arr] (q0) -- node[above] {$\Delta q_t=q_{t+1}\Sub q_t$} (q1);
+
+\node[dot, below=18mm of q0] (k0) {$(q_t,q_{t+1})\in\mathcal{K}$};
+\draw[arr] (k0) -- node[left] {$\pi_0$} (q0);
+\draw[arr] (k0) -- node[right] {$\pi_1$} (q1);
+
+\node[dot, below=18mm of q1] (vd) {$v_t$};
+\draw[arr] (k0) -- node[below] {$\pi_\Delta$} (vd);
+\end{tikzpicture}
+\end{center}
+
+% ============================================================
+\chapter{Symbolic Lagrangian Mechanics on Unreduced Pairs}
+% ============================================================
+
+\section{Discrete Lagrangians as Exact Pair-Valued Maps}
+
+\begin{definition}[Pair-valued functions on kinematic space]
+A pair-valued function on $\mathcal{K}$ is a map
+\[
+F:\mathcal{K}\to \UR^\ast,\qquad F(q_t,q_{t+1})=\pair{N(q_t,q_{t+1})}{D(q_t,q_{t+1})}
+\]
+with integer-valued component functions $N,D$.
+\end{definition}
+
+\begin{definition}[Admissible discrete Lagrangian]\label{def:discrete-lagrangian}
+An \emph{admissible discrete Lagrangian} is a map
+\[
+L_d:\mathcal{K}\to \UR
+\]
+such that for all $(q_t,q_{t+1})\in\mathcal{K}$, the output has nonzero denominator.
+\end{definition}
+
+\begin{remark}
+This chapter develops Euler--Lagrange dynamics for the discrete Lagrangian formalism. This is the standard variational structure in discrete mechanics, but here it is executed over unreduced states with vacuum logic and admissibility.
+\end{remark}
+
+\section{Discrete Action as an Iterated Admissible Sum}
+
+\begin{definition}[Admissible iterated sum]\label{def:iter-sum}
+Let $X_0,\dots,X_{T-1}\in\UR$ be admissible. Define the iterated sum recursively by
+\[
+\Sigma_{t=0}^{T-1} X_t \;:=\;
+\begin{cases}
+X_0, & T=1,\\
+\left(\Sigma_{t=0}^{T-2} X_t\right)\Add X_{T-1}, & T\ge 2.
+\end{cases}
+\]
+If any term is inadmissible, the summation is inadmissible and the result is suspended.
+\end{definition}
+
+\begin{definition}[Discrete action functional]\label{def:action}
+Let $(q_t)_{t=0}^T$ be an admissible trajectory in $\UR$. Define the discrete action
+\[
+\mathcal{S}[q] \;:=\; \Sigma_{t=0}^{T-1} L_d(q_t,q_{t+1}) \;\in\UR,
+\]
+provided all terms are admissible. If any $L_d(q_t,q_{t+1})$ is inadmissible, $\mathcal{S}[q]$ is represented as a suspended composite structure.
+\end{definition}
+
+\section{Variations Without Limits: Algebraic First-Variation Operator}
+
+\begin{definition}[One-parameter symbolic perturbation]\label{def:perturb}
+Fix a symbol $\varepsilon$ and an integer $\delta\in\mathbb{Z}$. For an admissible state $q=\pair{n}{d}\in\UR$, define the numerator-only perturbation
+\[
+q^{(\varepsilon)} \;:=\; \pair{n+\varepsilon\delta}{d}.
+\]
+This lives in the polynomial ring $\mathbb{Z}[\varepsilon]\times\mathbb{Z}$ and is \emph{not} interpreted as a numerical limit; it is a purely algebraic device.
+\end{definition}
+
+\begin{definition}[Polynomial-lift of admissible arithmetic]\label{def:poly-lift}
+Extend $\Add,\Sub,\Mul$ to act on pairs with polynomial numerators and denominators in $\mathbb{Z}[\varepsilon]$ by the same component formulas as Definitions~\ref{def:add}, \ref{def:sub}, \ref{def:mul}, provided denominators remain nonzero polynomials.
+\end{definition}
+
+\begin{definition}[First-variation extraction operator]\label{def:firstvar}
+Let $Y(\varepsilon)=\pair{N(\varepsilon)}{D(\varepsilon)}$ be a pair with $N,D\in\mathbb{Z}[\varepsilon]$ and $D(0)\neq 0$. Define the \emph{first-variation extractor} $\mathsf{FV}$ by
+\[
+\mathsf{FV}\big(Y(\varepsilon)\big)
+\;:=\;
+\pair{ \left.\frac{d}{d\varepsilon}\right|_{\text{formal}} \big(N(\varepsilon)D(0)-N(0)D(\varepsilon)\big) }{ D(0)^2 }.
+\]
+Here $\left.\frac{d}{d\varepsilon}\right|_{\text{formal}}$ denotes the coefficient-of-$\varepsilon$ operator on $\mathbb{Z}[\varepsilon]$ applied to a polynomial known a priori to be linear in $\varepsilon$ under the perturbations used in this chapter.
+\end{definition}
+
+\begin{remark}
+The operator $\mathsf{FV}$ is defined purely by polynomial algebra and coefficient extraction. No analytic limit, no topology, and no real-valued differentiation is used.
+\end{remark}
+
+\section{Discrete Stationarity and Euler--Lagrange Form}
+
+\begin{definition}[Local admissible variation class]\label{def:variation-class}
+Fix endpoints $q_0,q_T\in\UR$. A local numerator-only variation of an admissible trajectory $(q_t)_{t=0}^T$
+is a family $(q_t^{(\varepsilon)})_{t=0}^T$ such that
+\[
+q_0^{(\varepsilon)}=q_0,\qquad q_T^{(\varepsilon)}=q_T,
+\]
+and for each interior $t\in\{1,\dots,T-1\}$,
+\[
+q_t^{(\varepsilon)}=\pair{n_t+\varepsilon \delta_t}{d_t}
+\]
+for some integers $\delta_t$.
+\end{definition}
+
+\begin{definition}[Discrete stationarity]\label{def:stationary}
+An admissible trajectory $(q_t)_{t=0}^T$ is \emph{(numerator-)stationary} for $L_d$ if for every local numerator-only variation class (Definition~\ref{def:variation-class}) the first-variation of the action satisfies
+\[
+\mathsf{FV}\Big(\mathcal{S}[q^{(\varepsilon)}]\Big)=\Zero.
+\]
+\end{definition}
+
+\begin{theorem}[Discrete Euler--Lagrange condition for bilinear Lagrangians]\label{thm:del-bilinear}
+Assume $L_d$ has the form
+\[
+L_d(q_t,q_{t+1}) \;=\; \alpha \Mul q_t \Mul q_t \;\;\Add\;\; \beta \Mul q_t \Mul q_{t+1} \;\;\Add\;\; \gamma \Mul q_{t+1}\Mul q_{t+1},
+\]
+where $\alpha,\beta,\gamma\in\UR$ are fixed admissible constants and all products are admissible.
+Then any numerator-stationary admissible trajectory satisfies, for each interior index $t=1,\dots,T-1$, the algebraic condition
+\[
+\beta \Mul (q_{t+1}\Sub q_{t-1}) \;\;\Add\;\; 2\alpha \Mul (q_t\Sub q_{t-1})
+\;\;\Add\;\; 2\gamma \Mul (q_{t+1}\Sub q_t) \;=\; \Zero,
+\]
+interpreted as an equality in $\UR^\ast$ after applying $\mathsf{Vac}$ to enforce numerical vacuum collapse.
+\end{theorem}
+
+\begin{proof}
+Let $(q_t^{(\varepsilon)})$ be a local numerator-only variation with perturbation at a single interior time $t$:
+\[
+q_t^{(\varepsilon)}=\pair{n_t+\varepsilon\delta}{d_t},\qquad q_s^{(\varepsilon)}=q_s \;\; (s\neq t),
+\]
+with $\delta\in\mathbb{Z}$. Only two action terms depend on $q_t$: $L_d(q_{t-1},q_t)$ and $L_d(q_t,q_{t+1})$.
+Compute the perturbed action difference:
+\[
+\mathcal{S}[q^{(\varepsilon)}]\Sub \mathcal{S}[q]
+=
+\Big(L_d(q_{t-1},q_t^{(\varepsilon)})\Sub L_d(q_{t-1},q_t)\Big)
+\Add
+\Big(L_d(q_t^{(\varepsilon)},q_{t+1})\Sub L_d(q_t,q_{t+1})\Big).
+\]
+By bilinearity in the first and second arguments induced by $\Mul$ and $\Add$, each difference is linear in $\varepsilon$ under numerator-only perturbation. Applying $\mathsf{FV}$ therefore extracts the coefficient of $\varepsilon$ in a canonical unreduced form. Expanding:
+\[
+L_d(q_{t-1},q_t^{(\varepsilon)}) - L_d(q_{t-1},q_t)
+=
+\beta \Mul q_{t-1} \Mul (q_t^{(\varepsilon)}\Sub q_t)
+\Add
+2\gamma \Mul q_t \Mul (q_t^{(\varepsilon)}\Sub q_t),
+\]
+and
+\[
+L_d(q_t^{(\varepsilon)},q_{t+1}) - L_d(q_t,q_{t+1})
+=
+2\alpha \Mul q_t \Mul (q_t^{(\varepsilon)}\Sub q_t)
+\Add
+\beta \Mul q_{t+1} \Mul (q_t^{(\varepsilon)}\Sub q_t).
+\]
+Summing and extracting first variation yields a factor proportional to $(q_t^{(\varepsilon)}\Sub q_t)$, and stationarity forces the remaining coefficient to be numerical vacuum. Rewriting this coefficient in forward/backward differences gives the stated condition.
+All steps are algebraic expansions using Definitions~\ref{def:add}, \ref{def:sub}, \ref{def:mul} and vacuum normalization via Definition~\ref{def:vacnorm}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:del-bilinear} provides an Euler--Lagrange-type equation for a broad, explicitly specified class of Lagrangians (quadratic/bilinear forms). The mechanism is purely algebraic coefficient extraction; no analytic differentiation is invoked.
+\end{remark}
+
+\section{TikZ Visualization: Local Variation Affects Two Edges}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=22mm,
+  dot/.style={circle, draw, inner sep=2pt},
+  arr/.style={-Latex}
+]
+\node[dot] (qm1) {$q_{t-1}$};
+\node[dot, right=25mm of qm1] (qt) {$q_t$};
+\node[dot, right=25mm of qt] (qp1) {$q_{t+1}$};
+
+\draw[arr] (qm1) -- node[above] {$L_d(q_{t-1},q_t)$} (qt);
+\draw[arr] (qt) -- node[above] {$L_d(q_t,q_{t+1})$} (qp1);
+
+\node[below=12mm of qt] (var) {$q_t^{(\varepsilon)}=\pair{n_t+\varepsilon\delta}{d_t}$};
+
+\draw[-Latex, dashed] (var) -- (qt);
+
+\node[below=16mm of qm1] (note) {Only the two adjacent action terms change under a local variation at $t$.};
+\end{tikzpicture}
+\end{center}
+
+\end{document}

@@ -1,0 +1,189 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{booktabs}
+
+\pgfplotsset{compat=1.18}
+
+\title{Rational Simulation of Second-Order Recurrences via Unreduced Integer Pairs}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Glossary of Special Terms}
+
+\textbf{Unreduced Rational Pair:} An ordered pair of integers \((n, d)\) with \(d \ne 0\), denoting the rational number \( \frac{n}{d} \), where the pair is propagated without reducing to lowest terms.
+
+\textbf{Pairwise Update Rule:} A deterministic transformation of a pair \((n, d)\) into another pair \((n', d')\), using addition, integer matrix actions, or rational-preserving operators.
+
+\textbf{psi:} A symbolic operator acting on a pair of unreduced rational pairs. Let \(A = (a, b)\), \(B = (c, d)\). Then:
+\[
+\psi(A, B) = ((d, a), (b, c))
+\]
+No arithmetic beyond positional substitution is applied. The values \(a, b, c, d\) are preserved.
+
+\textbf{Triadic State Indexing:} The sequence index \(n\) is partitioned into a cycle of three phases, labeled:
+\[
+n \equiv 0, 1, 2 \pmod{3}
+\]
+Each phase invokes a different update rule, enabling memory-2 recurrence behavior.
+
+\textbf{Linear Recurrence System:} A recurrence of the form:
+\[
+A_{n+2} = c_1 A_{n+1} + c_2 A_n,\quad c_1, c_2 \in \mathbb{Z}
+\]
+expressed entirely within \( \mathbb{Q} \) by evolving unreduced pairs.
+
+\section{Objective}
+
+Our goal is to construct a strictly rational-arithmetic formulation of a second-order linear recurrence relation of the form:
+\[
+A_{n+2} = c_1 A_{n+1} + c_2 A_n
+\]
+using unreduced integer pairs only. We denote each state by an ordered pair \((n_k, d_k)\) for term \(A_k = \frac{n_k}{d_k} \in \mathbb{Q}\), where no reduction to lowest terms is ever performed. The evolution will be defined using rational-only operations.
+
+\section{Construction of Rational Pair Recurrence System}
+
+\subsection{Notation}
+
+Let:
+\[
+A_k = \frac{n_k}{d_k},\quad A_{k+1} = \frac{n_{k+1}}{d_{k+1}},\quad A_{k+2} = \frac{n_{k+2}}{d_{k+2}}
+\]
+We want to construct an update rule that maps:
+\[
+(n_k, d_k), (n_{k+1}, d_{k+1}) \longmapsto (n_{k+2}, d_{k+2})
+\]
+in such a way that:
+\[
+\frac{n_{k+2}}{d_{k+2}} = c_1 \cdot \frac{n_{k+1}}{d_{k+1}} + c_2 \cdot \frac{n_k}{d_k}
+\]
+
+\subsection{Common Denominator Propagation}
+
+Let \(D\) be a common denominator:
+\[
+D = d_{k+1} \cdot d_k
+\]
+Then the update proceeds as follows:
+\[
+n_{k+2} = c_1 n_{k+1} d_k + c_2 n_k d_{k+1}
+\]
+\[
+d_{k+2} = D = d_{k+1} d_k
+\]
+This yields:
+\[
+A_{k+2} = \frac{c_1 n_{k+1} d_k + c_2 n_k d_{k+1}}{d_{k+1} d_k}
+\]
+
+\subsection{Definition: Rational Second-Order Recurrence Operator}
+
+\textbf{Definition 1.} Given unreduced pairs \((n_k, d_k)\), \((n_{k+1}, d_{k+1})\), and coefficients \(c_1, c_2 \in \mathbb{Z}\), define:
+\[
+(n_{k+2}, d_{k+2}) = \left( c_1 n_{k+1} d_k + c_2 n_k d_{k+1},\ d_k d_{k+1} \right)
+\]
+
+\textbf{Proof of Rational Consistency:} By direct computation:
+\[
+\frac{n_{k+2}}{d_{k+2}} = \frac{c_1 n_{k+1} d_k + c_2 n_k d_{k+1}}{d_k d_{k+1}} = c_1 \cdot \frac{n_{k+1}}{d_{k+1}} + c_2 \cdot \frac{n_k}{d_k}
+\]
+Q.E.D.
+
+\section{Symbolic Example}
+
+Let us choose:
+\[
+c_1 = 1,\quad c_2 = 1
+\]
+This defines the Fibonacci recurrence:
+\[
+A_{n+2} = A_{n+1} + A_n
+\]
+Let the initial terms be:
+\[
+A_0 = \frac{1}{1},\quad A_1 = \frac{1}{2}
+\Rightarrow (n_0, d_0) = (1, 1),\quad (n_1, d_1) = (1, 2)
+\]
+
+We compute the next terms:
+
+\[
+n_2 = c_1 n_1 d_0 + c_2 n_0 d_1 = 1 \cdot 1 \cdot 1 + 1 \cdot 1 \cdot 2 = 1 + 2 = 3
+\]
+\[
+d_2 = d_0 \cdot d_1 = 1 \cdot 2 = 2
+\Rightarrow A_2 = \frac{3}{2}
+\]
+
+\[
+n_3 = c_1 n_2 d_1 + c_2 n_1 d_2 = 3 \cdot 2 + 1 \cdot 2 = 6 + 2 = 8
+\]
+\[
+d_3 = 2 \cdot 2 = 4
+\Rightarrow A_3 = \frac{8}{4}
+\]
+
+\[
+n_4 = 8 \cdot 2 + 3 \cdot 4 = 16 + 12 = 28,\quad d_4 = 4 \cdot 2 = 8,\quad A_4 = \frac{28}{8}
+\]
+
+\section{Symbolic Table of Values}
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\( n \) & Unreduced Pair \((n_k, d_k)\) & Rational Value \(A_k = \frac{n_k}{d_k}\) \\
+\midrule
+0 & (1, 1) & \(1\) \\
+1 & (1, 2) & \(\frac{1}{2}\) \\
+2 & (3, 2) & \(\frac{3}{2}\) \\
+3 & (8, 4) & \(2\) \\
+4 & (28, 8) & \(\frac{7}{2}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Exact Rational Plot}
+
+We plot \(A_k = \frac{n_k}{d_k}\) for \(k = 0\) to \(6\), preserving exact rational values.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = left,
+    xlabel = {$n$},
+    ylabel = {$A_n = \frac{n_k}{d_k}$},
+    title = {Exact Rational Values of $A_n$ for Fibonacci-Type Recurrence},
+    xtick = {0,1,2,3,4,5,6},
+    ytick = {0,1,2,3,4,5},
+    ymin = 0,
+    ymax = 5,
+    enlargelimits=0.1
+]
+\addplot+[only marks] coordinates {
+    (0, 1)
+    (1, 0.5)
+    (2, 1.5)
+    (3, 2)
+    (4, 3.5)
+    (5, 5.5)
+    (6, 9)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{Conclusion}
+
+We have formally constructed a strictly rational recurrence system capable of simulating any second-order linear recurrence over \( \mathbb{Q} \), using only unreduced integer pairs and rational arithmetic. The update rule is closed under integer arithmetic and preserves the rational structure exactly. No division or reduction is required in the symbolic state representation. This system is suitable for symbolic propagation and aligns with triadic or modular-cycle systems used in rational dynamics.
+
+\end{document}

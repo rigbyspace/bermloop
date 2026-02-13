@@ -1,0 +1,234 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{booktabs}
+
+\pgfplotsset{compat=1.18}
+
+\title{Projective Geometry via Unreduced Rational Coordinates}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Glossary of Special Terms}
+
+\textbf{Unreduced Rational Triple:} An ordered triple of integers \((x, y, z) \in \mathbb{Z}^3\), with \(z \neq 0\), representing a projective point \( [x : y : z] \in \mathbb{P}^2(\mathbb{Q}) \). No reduction, normalization, or simplification is performed.
+
+\textbf{Homogeneous Coordinates:} A representation of a point in projective space as an equivalence class of triples \((x, y, z)\) under scalar multiplication. In our system, we track the full unreduced triple explicitly without identifying equivalent classes.
+
+\textbf{Projective Line:} The set of points \( [x : y] \in \mathbb{P}^1(\mathbb{Q}) \), represented by unreduced pairs \((x, y) \in \mathbb{Z}^2\), \( y \ne 0 \), interpreted as \( \frac{x}{y} \).
+
+\textbf{Projective Transformation:} An invertible linear transformation \( T \in \mathrm{GL}_3(\mathbb{Z}) \) acting on \((x, y, z)\) via matrix multiplication. All maps are exact and preserve unreduced form.
+
+\textbf{Möbius Map:} A special case of a projective transformation acting on \( \mathbb{P}^1(\mathbb{Q}) \), written symbolically as a map \( x \mapsto \frac{ax + b}{cx + d} \), derived from a \(2 \times 2\) matrix \( M = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \).
+
+\section{Objective}
+
+Our objective is to demonstrate how basic projective geometry constructions can be performed symbolically and exactly using only integer arithmetic on unreduced rational triples. The system avoids any reduction or normalization and remains within the rational number field \( \mathbb{Q} \) with strict adherence to exactness.
+
+\section{Projective Points and Lines}
+
+\subsection{Definition: Homogeneous Point}
+
+\textbf{Definition 1.} A point in projective plane \( \mathbb{P}^2(\mathbb{Q}) \) is represented as an unreduced triple \( (x, y, z) \in \mathbb{Z}^3 \), with \(z \ne 0\). Its interpreted value is \( \left( \frac{x}{z}, \frac{y}{z} \right) \in \mathbb{Q}^2 \), but simplification is never performed in computation.
+
+\subsection{Definition: Projective Line}
+
+\textbf{Definition 2.} A projective line in \( \mathbb{P}^2(\mathbb{Q}) \) is represented by the equation:
+\[
+L: ax + by + cz = 0
+\]
+with integer coefficients \( (a, b, c) \in \mathbb{Z}^3 \). A point \( (x, y, z) \) lies on \(L\) if:
+\[
+a x + b y + c z = 0
+\]
+
+\section{Integer Matrix Actions on Homogeneous Coordinates}
+
+Let \( T \in \mathrm{GL}_3(\mathbb{Z}) \) be an invertible \(3 \times 3\) integer matrix. Then \( T \) acts on any projective point by:
+\[
+(x', y', z')^\top = T \cdot (x, y, z)^\top
+\]
+All updates are performed using integer multiplication and addition. No division or simplification occurs.
+
+\subsection{Example Matrix: Projective Shear}
+
+Let:
+\[
+T = 
+\begin{bmatrix}
+1 & 1 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\]
+This matrix shears the projective plane along the \(x\)-axis.
+
+Apply to point \(P = (2, 3, 1)\):
+\[
+\begin{bmatrix}
+x' \\
+y' \\
+z'
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 & 1 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+2 \\
+3 \\
+1
+\end{bmatrix}
+=
+\begin{bmatrix}
+2 + 3 \\
+3 \\
+1
+\end{bmatrix}
+=
+\begin{bmatrix}
+5 \\
+3 \\
+1
+\end{bmatrix}
+\Rightarrow P' = (5, 3, 1)
+\]
+
+\section{Symbolic Derivation: Möbius Action in \(\mathbb{P}^1(\mathbb{Q})\)}
+
+\subsection{Definition: Möbius Matrix}
+
+Let:
+\[
+M =
+\begin{bmatrix}
+a & b \\
+c & d
+\end{bmatrix} \in \mathrm{GL}_2(\mathbb{Z})
+\]
+Define action on unreduced pair \((x, y) \in \mathbb{Z}^2\), with \(y \ne 0\), by:
+\[
+(x', y') = (a x + b y,\ c x + d y)
+\]
+
+\textbf{Lemma 1.} The resulting rational value is:
+\[
+\frac{x'}{y'} = \frac{a x + b y}{c x + d y}
+\]
+\textbf{Proof.} Direct computation. Denote:
+\[
+x' = a x + b y,\quad y' = c x + d y
+\Rightarrow \frac{x'}{y'} = \frac{a x + b y}{c x + d y}
+\]
+Q.E.D.
+
+\subsection{Example: Inversion Transformation}
+
+Let:
+\[
+M = \begin{bmatrix}
+0 & 1 \\
+1 & 0
+\end{bmatrix}
+\Rightarrow (x', y') = (y, x)
+\]
+Thus:
+\[
+\frac{x'}{y'} = \frac{y}{x} = \frac{1}{\frac{x}{y}}
+\]
+This corresponds to rational inversion:
+\[
+x \mapsto \frac{1}{x}
+\]
+without requiring actual division.
+
+\section{Symbolic Sequence: Repeated Projective Transformations}
+
+We define a sequence \(P_k = (x_k, y_k)\) via repeated action of a Möbius matrix \(M\) on an initial pair.
+
+Let:
+\[
+M = \begin{bmatrix}
+1 & 1 \\
+1 & 0
+\end{bmatrix}
+\]
+Start with:
+\[
+(x_0, y_0) = (1, 1)
+\]
+Update:
+\[
+(x_1, y_1) = M \cdot (x_0, y_0) = (1+1, 1+0) = (2, 1)
+\]
+\[
+(x_2, y_2) = M \cdot (2, 1) = (2+1, 2) = (3, 2)
+\]
+\[
+(x_3, y_3) = M \cdot (3, 2) = (3+2, 3) = (5, 3)
+\]
+\[
+(x_4, y_4) = M \cdot (5, 3) = (5+3, 5) = (8, 5)
+\]
+
+\subsection{Table of Projective Points}
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\(k\) & Unreduced Pair \((x_k, y_k)\) & Value \( \frac{x_k}{y_k} \) \\
+\midrule
+0 & (1, 1) & \(1\) \\
+1 & (2, 1) & \(2\) \\
+2 & (3, 2) & \(\frac{3}{2}\) \\
+3 & (5, 3) & \(\frac{5}{3}\) \\
+4 & (8, 5) & \(\frac{8}{5}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Exact Rational Plot}
+
+We now plot the values \( \frac{x_k}{y_k} \in \mathbb{Q} \) from \(k = 0\) to \(4\), preserving rational structure.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = left,
+    xlabel = {$k$},
+    ylabel = {$\frac{x_k}{y_k}$},
+    title = {Rational Values from Projective Möbius Sequence},
+    xtick = {0,1,2,3,4},
+    ytick = {0,1,2,3},
+    ymin = 0,
+    ymax = 3,
+    enlargelimits=0.1
+]
+\addplot+[only marks] coordinates {
+    (0, 1)
+    (1, 2)
+    (2, 1.5)
+    (3, 1.6667)
+    (4, 1.6)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{Conclusion}
+
+We have demonstrated a fully rational construction of projective geometry operations using unreduced integer coordinates. Points are stored as exact triples or pairs without simplification. Matrix actions using integer entries implement exact symbolic projective transformations, including Möbius transformations. All computations remain in the rational domain \( \mathbb{Q} \), and no operations implying a continuum structure are used.
+
+\end{document}

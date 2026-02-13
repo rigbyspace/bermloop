@@ -1,0 +1,2548 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- STANDARD & ROBUST PREAMBLE ---
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pgfplots}
+
+% --- DOCUMENT GEOMETRY AND SPACING ---
+\geometry{margin=.4in}
+\setstretch{1.2}
+
+% --- THEOREM AND DEFINITION STYLES ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+% --- TIKZ SETTINGS ---
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, shapes.geometric, decorations.markings, backgrounds}
+
+% --- GLOBAL FORMATTING ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{\huge RigbySpace \\ \large Unified Discrete Dynamics \\ \small Master Standard Reference}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+\maketitle
+\newpage
+\section{Abstract}
+Rigbyspace Dynamics is a foundational physical theory whose ontology is strictly discrete and integer-based.
+The theory admits only integers, finite sets, finite sequences, and finite directed graphs as physically existent.
+All laws of evolution are expressed as integer-preserving transformations acting on unreduced integer tuples.
+Continuum constructs, real numbers, limits, analytic functions, equivalence classes, and differential structures
+are excluded from existence. Cyclic structure replaces remainder relations; rank replaces logarithmic scale; deviation
+replaces distance-to-limit; and convergence is defined by finite stabilization into a triadic barycentric cycle.
+Vacuum evolution is linear; matter evolution is polynomial and enforces strict structural monotonicity, yielding
+an intrinsic arrow of time. ZERO Logic resolves suspended metric states through reciprocal transformation without
+admitting null collapse. Interval invariance is established through cross-determinant equality. A gravitational
+constraint is introduced via phase viscosity drift. Discrete constants are defined as stable barycentric cycle
+structures rather than scalar limits. Worked examples and a complete glossary are included.
+
+\tableofcontents
+\newpage
+
+%=========================================================
+\part{Foundational Ontology and Prohibitions}
+%=========================================================
+
+\section{Primitive Existence}
+
+\subsection{Primitive Objects}
+Physical existence is restricted to the following primitives:
+
+\begin{enumerate}
+\item Integers, denoted $\mathbb{Z}$.
+\item Finite sets of integers.
+\item Finite ordered sequences of integers.
+\item Finite directed graphs $G=(V,E)$ whose vertex labels are integers and whose edge set $E \subset V\times V$ is finite.
+\end{enumerate}
+
+No other object types are admitted. Any physical statement must be reducible to relations among the primitives above.
+
+\subsection{Finite Realization}
+\textbf{Axiom F1 (Finite Realization).}
+A state is physically admissible if and only if it can be obtained from admissible primitives
+by a finite succession of admissible transformations.
+
+This axiom is not a method; it is a physical restriction on existence.
+
+\section{Non-Existence and Forbidden Constructs}
+
+\subsection{Prohibited Objects}
+The following are declared non-existent as physical objects:
+
+\begin{enumerate}
+\item Real numbers and any structure requiring real completion.
+\item Continuous manifolds, smooth surfaces, and differentiable structures.
+\item Infinitesimals and any appeal to ``arbitrarily small'' magnitude.
+\item Infinite sequences and any appeal to ``arbitrarily large'' magnitude.
+\item Analytic functions defined by infinite series.
+\item Equivalence classes (in particular, quotient-based definitions of rational numbers).
+\end{enumerate}
+
+\subsection{Consequences of Prohibitions}
+Because equivalence classes do not exist, rational identification such as $(2,2)\equiv(1,1)$ is not admissible.
+Pairs are unreduced and retain full physical content.
+
+Because limits do not exist, ``convergence'' cannot mean approach to a point.
+It is replaced by finite stabilization into a cycle defined entirely within the allowed ontology.
+
+\section{Separation of Ontic Structures and Descriptive Labels}
+
+\subsection{Ontic Structures}
+Ontic structures possess physical status and may appear in laws:
+integers, finite graphs, integer tuples, and the transformations defined in this document.
+
+\subsection{Descriptive Labels}
+Words such as ``wave,'' ``particle,'' ``field,'' ``force,'' ``energy,'' and ``space'' may be used as descriptive labels.
+They are not primitives and carry no formal weight in derivations.
+
+\subsection{Separation Principle}
+\textbf{Axiom F2 (Ontic Primacy).}
+Every lawful statement is a statement about ontic structures.
+Descriptive labels may accompany results but never determine them.
+
+%=========================================================
+\part{Discrete Cyclic Structure and Scale}
+%=========================================================
+
+\section{Phase Structure: Cyclicity Without Remainder}
+
+\subsection{Phase Space}
+Fix an integer $N\ge 1$.
+Define the phase space $\Phi_N$ as the directed graph with
+\[
+V_N=\{0,1,2,\dots,N-1\},
+\]
+and edge set
+\[
+E_N=\{(i,i+1)\,:\,0\le i<N-1\}\cup\{(N-1,0)\}.
+\]
+
+\subsection{Successor-with-Reset}
+Define the successor-with-reset transformation $\mathrm{succ}_N:\Phi_N\to\Phi_N$ by:
+\[
+\mathrm{succ}_N(s)=
+\begin{cases}
+0,& s=N-1,\\
+s+1,& 0\le s<N-1.
+\end{cases}
+\]
+
+\subsection{Causal Phase Trajectory}
+Given an initial phase $s_0\in\Phi_N$, define the phase trajectory $\varphi_N$ by:
+\[
+\varphi_N(0)=s_0,\qquad \varphi_N(k+1)=\mathrm{succ}_N(\varphi_N(k)).
+\]
+This is a physical cyclic progression on a finite directed graph.
+
+\subsection{Symbolic Example: Explicit Phase Cycle}
+Let $N=5$ and $s_0=3$.
+Then
+\[
+\varphi_5(0)=3,\ \varphi_5(1)=4,\ \varphi_5(2)=0,\ \varphi_5(3)=1,\ \varphi_5(4)=2,\ \varphi_5(5)=3,
+\]
+closing after $5$ steps.
+
+This example is not a representation of a remainder; cyclicity is a graph property.
+
+\section{Discrete Scale: Rank Without Logarithm}
+
+\subsection{Doubling Thresholds}
+Define the threshold sequence $\{T_k\}_{k\ge 0}$ by
+\[
+T_0=1,\qquad T_{k+1}=2T_k.
+\]
+Thus $T_k=2^k$ is not invoked as a real-valued exponential, but as repeated integer doubling.
+
+\subsection{Rank Definition}
+For each integer $m\ge 0$, define the rank $\rho(m)$ to be the unique integer satisfying
+\[
+T_{\rho(m)}\le m < T_{\rho(m)+1},
+\]
+with the convention $\rho(0)=0$.
+
+Rank measures structural depth by counting how many doubling thresholds are surpassed.
+
+\subsection{Worked Examples: Rank Values}
+\begin{enumerate}
+\item $m=0$: $\rho(0)=0$ by convention.
+\item $m=1$: $T_0=1\le 1<2=T_1$, hence $\rho(1)=0$.
+\item $m=2$: $2=T_1\le 2<4=T_2$, hence $\rho(2)=1$.
+\item $m=3$: $2=T_1\le 3<4=T_2$, hence $\rho(3)=1$.
+\item $m=4$: $4=T_2\le 4<8=T_3$, hence $\rho(4)=2$.
+\item $m=7$: $4=T_2\le 7<8=T_3$, hence $\rho(7)=2$.
+\item $m=8$: $8=T_3\le 8<16=T_4$, hence $\rho(8)=3$.
+\end{enumerate}
+
+\subsection{Rank Inequalities}
+\textbf{Proposition S1 (Additive bound).}
+For $a,b\in\mathbb{Z}_{\ge 0}$,
+\[
+\rho(a+b)\le \max(\rho(a),\rho(b))+1.
+\]
+
+\textbf{Proposition S2 (Multiplicative bound).}
+For $a,b\in\mathbb{Z}_{\ge 0}$,
+\[
+\rho(ab)\le \rho(a)+\rho(b)+1.
+\]
+
+These bounds express structural limits on growth in the integer domain.
+
+%=========================================================
+\part{Deviation and Stabilization Without Limits}
+%=========================================================
+
+\section{Unreduced Pairs and Cross-Determinant Deviation}
+
+\subsection{Unreduced Pair}
+An unreduced pair is an ordered tuple $(n,d)\in\mathbb{Z}^2$ with $d\ne 0$.
+No reduction by common divisors is allowed.
+
+\subsection{Cross-Determinant}
+Let $a=(n_a,d_a)$ and $b=(n_b,d_b)$ be unreduced pairs with $d_a\ne 0$ and $d_b\ne 0$.
+Define the cross-determinant deviation:
+\[
+\Delta_{\times}(a,b)=n_b d_a - n_a d_b.
+\]
+
+\subsection{Meaning of Deviation}
+\begin{itemize}
+\item $\Delta_{\times}(a,b)=0$ signifies exact equivalence of cross-products: $n_b d_a=n_a d_b$.
+\item $\Delta_{\times}(a,b)\ne 0$ signifies discrete deviation between the two pairs.
+\end{itemize}
+
+No distance or limit is invoked: the relation is purely integer and exact.
+
+\subsection{Worked Example: Cross-Determinant}
+Let $a=(2,4)$ and $b=(1,2)$.
+Then
+\[
+\Delta_{\times}(a,b)=1\cdot 4 - 2\cdot 2 = 4-4=0.
+\]
+Thus $(2,4)$ and $(1,2)$ satisfy cross-product equivalence, yet remain distinct physical states because reduction is forbidden.
+
+\section{Triadic Convergence: Stabilization Without Scalar Limits}
+
+\subsection{Nested Interval Pairs}
+A nested interval is represented by adjacent unreduced pairs $(L,U)$ with a discrete width condition.
+Width is defined by integer ordering on cross-products, not by real subtraction.
+
+\subsection{Triadic Barycentric Cycle}
+\textbf{Definition.}
+A sequence stabilizes when it enters a three-phase barycentric cycle:
+\[
+\Phi_{\text{Triad}}=\{\text{Emission},\text{Memory},\text{Return}\},
+\]
+and remains within it, with discrete interval width locked to unity in the integer ordering sense.
+
+\subsection{Explanation of Stabilization}
+Stabilization is not approach to a point.
+It is the physical condition that no admissible refinement can distinguish the state from its adjacent bounds.
+The system is thereby locked in a stable three-phase structure.
+
+\subsection{Worked Example: Triad Sketch}
+Let a system pass through successive bounded pairs:
+\[
+(L_0,U_0)\to (L_1,U_1)\to (L_2,U_2)\to \cdots
+\]
+with each step narrowing the admissible region in the discrete ordering sense until the width becomes unity.
+At that stage the state is locked between adjacent rational pairs and cycles through the triad phases.
+
+This defines a constant as a stable barycentric cycle, not as a scalar limit.
+
+%=========================================================
+\part{State Spaces}
+%=========================================================
+
+\section{Linear State Space $S_L$}
+
+\subsection{Definition}
+Define the linear state space:
+\[
+S_L=\{(n,d)\in\mathbb{Z}^2\mid d\ne 0\}.
+\]
+
+\subsection{Physical Interpretation}
+\begin{itemize}
+\item $n$ is magnitude history.
+\item $d$ is inertial basis (metric basis).
+\end{itemize}
+These are ontic components, not coordinates in $\mathbb{R}^2$.
+
+\subsection{Extended Linear Space and Suspension}
+Define the extended space:
+\[
+S_L^{\mathrm{ext}}=S_L\cup \{(n,0)\mid n\in\mathbb{Z}\}.
+\]
+States $(n,0)$ represent metric suspension: inertial basis is absent while history remains.
+
+\section{Projective State Space $S_P$}
+
+\subsection{Definition}
+Define the projective state space:
+\[
+S_P=\{(X,Y,Z)\in\mathbb{Z}^3\mid X\ne 0,\ Y\ne 0,\ Z\ne 0\}.
+\]
+
+\subsection{Physical Interpretation}
+Projective states represent matter-bearing configurations.
+Their defining property is multiplicative structural growth under lawful matter transformations.
+
+%=========================================================
+\part{Primitive Transformations and Operator Algebra}
+%=========================================================
+
+\section{Vacuum Generators on $S_L$}
+
+\subsection{Accumulator}
+Define the accumulator $\lambda:S_L\to S_L$ by
+\[
+\lambda(n,d)=(n+d,\ d).
+\]
+
+\subsection{Step}
+Define the step $\eta:S_L\to S_L$ by
+\[
+\eta(n,d)=(n+d,\ n).
+\]
+
+\subsection{Symbolic Example: Vacuum Evolution}
+Let $s_0=(1,1)$.
+Then
+\[
+\lambda(1,1)=(2,1),\quad \lambda(2,1)=(3,1),\quad \lambda(3,1)=(4,1).
+\]
+Ranks:
+\[
+\rho(1)=0,\ \rho(1)=0,\ \rho(1)=0,\ \rho(1)=0
+\]
+for the denominator, showing vacuum inertia can remain minimal while magnitude grows.
+
+Now apply $\eta$:
+\[
+\eta(1,1)=(2,1),\quad \eta(2,1)=(3,2),\quad \eta(3,2)=(5,3).
+\]
+Here the inertial basis changes, and so does its rank.
+
+\section{Transformative Reciprocal $\psi$}
+
+\subsection{Definition}
+For coupled linear states $S_1=(a,b)$ and $S_2=(c,d)$ in $S_L^{\mathrm{ext}}$, define:
+\[
+\psi((a,b),(c,d))=((d,a),(b,c)).
+\]
+
+\subsection{Cycle-4 Identity}
+\textbf{Theorem O1 (Cycle-4).}
+Repeated application of $\psi$ on a coupled pair produces a four-stage cycle:
+\[
+\psi^4((a,b),(c,d))=((a,b),(c,d)).
+\]
+
+\subsection{Worked Example: Explicit Cycle}
+Let $(a,b)=(2,5)$ and $(c,d)=(7,3)$.
+Then
+\[
+\psi((2,5),(7,3))=((3,2),(5,7)).
+\]
+Apply again:
+\[
+\psi((3,2),(5,7))=((7,3),(2,5)).
+\]
+Apply again:
+\[
+\psi((7,3),(2,5))=((5,7),(3,2)).
+\]
+Apply again:
+\[
+\psi((5,7),(3,2))=((2,5),(7,3)).
+\]
+The four-stage closure is explicit.
+
+\section{ZERO Logic}
+
+\subsection{ZERO Classifications}
+\begin{itemize}
+\item \textbf{Numerical ZERO}: $(0,d)$ with $d>0$ is admissible.
+\item \textbf{Constraint Vacuum}: $(n,0)$ with $n\ne 0$ is admissible but suspended.
+\item \textbf{Null State}: $(0,0)$ is forbidden.
+\end{itemize}
+
+\subsection{Resolution Law}
+\textbf{Law Z1 (Standard Resolution).}
+If a constraint vacuum $(n,0)$ couples to $(c,d)$ with $d\ne 0$, then
+\[
+\psi((n,0),(c,d))=((0,n),(d,c)).
+\]
+The suspended history $n$ becomes the restored metric basis.
+
+\subsection{Worked Example: Resolution}
+Let $(n,0)=(9,0)$ and $(c,d)=(4,7)$.
+Then
+\[
+\psi((9,0),(4,7))=((0,9),(7,4)).
+\]
+The result contains no null state and preserves the suspended history as a metric basis.
+
+\section{Matter Generator on $S_P$ (Case B: Doubling Form)}
+
+\subsection{Definition of the Doubling Form}
+Let $P=(X,Y,Z)\in S_P$.
+Define intermediate integer expressions:
+\begin{align*}
+A &= Y^2,\\
+B &= 4X A,\\
+D &= 3X^2 + Z^2.
+\end{align*}
+Define the transformed components:
+\begin{align*}
+X' &= 2Y D^2 - 2B,\\
+Z' &= 8Y^3 Z^3.
+\end{align*}
+The remaining component $Y'$ is fixed by the coupling constraint that maintains admissibility in $S_P$.
+(That constraint is part of the physical coupling law, and it ensures $Y'\ne 0$ whenever $X,Y,Z\ne 0$.)
+
+Denote this matter transformation by
+\[
+P \ \boxplus\  P_\star \quad \text{or simply} \quad P \mapsto P^{+},
+\]
+where $P_\star$ is the coupled source state when present, and where the above form gives the intrinsic doubling structure.
+
+\subsection{Structural Monotonicity}
+\textbf{Axiom M1 (Arrow of Time).}
+Any admissible matter transformation must enforce strict increase of structural depth in the matter-bearing component:
+\[
+\rho(Z') > \rho(Z).
+\]
+This is not statistical; it is a law of admissible transformation.
+
+\subsection{Worked Example: Matter Growth}
+Let $P_0=(1,1,1)$.
+Then
+\[
+A=1^2=1,\quad B=4\cdot 1\cdot 1=4,\quad D=3\cdot 1^2 + 1^2 = 4.
+\]
+Thus
+\[
+X' = 2\cdot 1 \cdot 4^2 - 2\cdot 4 = 2\cdot 16 - 8 = 32-8=24,
+\]
+and
+\[
+Z' = 8\cdot 1^3\cdot 1^3 = 8.
+\]
+So one obtains a transformed state of the form
+\[
+P_1=(24,\ Y',\ 8),
+\]
+with $Y'$ set by the coupling constraint.
+Even without specifying $Y'$, the rank growth in $Z$ is explicit:
+\[
+\rho(1)=0,\qquad \rho(8)=3.
+\]
+This displays strict structural increase.
+
+%=========================================================
+\part{System Axioms: Vacuum vs Matter}
+%=========================================================
+
+\section{Phase Regimes}
+
+\subsection{Vacuum Regime}
+\textbf{Axiom R1 (Vacuum Regime).}
+Vacuum evolution acts on $S_L$ and is generated by $\lambda$ and $\eta$.
+Growth is additive in the sense that each application adds an existing component to another.
+
+\subsection{Matter Regime}
+\textbf{Axiom R2 (Matter Regime).}
+Matter evolution acts on $S_P$ and is generated by admissible polynomial transformations such as the doubling form.
+Growth is multiplicative in the sense that products of components appear in the transformed state.
+
+\subsection{Mutual Exclusivity}
+\textbf{Axiom R3 (Regime Separation).}
+A state occupies either vacuum evolution ($S_L$) or matter evolution ($S_P$) at any given causal stage.
+Transitions between regimes occur only through explicit coupling rules.
+
+%=========================================================
+\part{Mass, Time, and Physical Duration}
+%=========================================================
+
+\section{Inertial Mass and Mass Level}
+
+\subsection{Inertial Mass}
+For a linear state $s=(n,d)\in S_L$, define the inertial mass:
+\[
+m_I(s)=d.
+\]
+
+\subsection{Mass Level}
+Define the mass level:
+\[
+m_L(s)=\rho(d).
+\]
+Mass level is a discrete structural classification.
+
+\subsection{Mass Gap}
+\textbf{Theorem P1 (Mass Gap).}
+There is a minimal nonzero mass level.
+No admissible state satisfies $0<m_L(s)<1$.
+
+\textbf{Explanation.}
+By definition $m_L(s)$ is integer-valued.
+Thus the set of positive mass levels has minimal element $1$.
+
+\section{Causal Index and Physical Duration}
+
+\subsection{Causal Index}
+Causal index $k\in\mathbb{Z}_{\ge 0}$ is the universal count of lawful succession:
+it labels the ordered application of admissible transformations.
+
+\subsection{Structural Entropy}
+Define structural entropy of a linear state $s=(n,d)$ by
+\[
+H(s)=\rho(d).
+\]
+
+\subsection{Physical Duration Functional}
+Define the physical duration accumulated along a trajectory $\{s_k\}$ by
+\[
+T(\{s_k\})=\sum_{k\ge 0} \mathbf{1}_{H(s_k)>0},
+\]
+where $\mathbf{1}_{H(s_k)>0}$ is $1$ when $H(s_k)>0$ and $0$ otherwise.
+
+\subsection{Explanation}
+A state accumulates physical duration only when it carries nonzero structural entropy (nonzero rank in its inertial basis).
+This distinguishes causal succession from experienced duration within the theory.
+
+%=========================================================
+\part{Interval Invariance}
+%=========================================================
+
+\section{Interval Functional}
+
+\subsection{Paired Event Structure}
+Define a paired event $E$ as an ordered pair of linear states
+\[
+E = (S_t, S_x),\qquad S_t=(n_t,d_t),\quad S_x=(n_x,d_x),
+\]
+with $d_t\ne 0$ and $d_x\ne 0$.
+
+\subsection{Interval Definition}
+Define the interval functional:
+\[
+I(E)=n_t^2 d_x^2 - n_x^2 d_t^2.
+\]
+This is a pure integer expression.
+It is neither a continuous norm nor a real-valued metric.
+
+\subsection{Worked Example: Interval Value}
+Let $S_t=(3,2)$ and $S_x=(1,4)$.
+Then
+\[
+I(E)=3^2\cdot 4^2 - 1^2\cdot 2^2 = 9\cdot 16 - 4 = 144-4=140.
+\]
+
+\section{Integer Boost Structure}
+
+\subsection{Boost State}
+Let $U=(n_u,d_u)\in S_L$ be a boost state.
+It is an ontic linear state, not a real velocity.
+
+\subsection{Boost Transformation}
+Define transformed event components:
+\begin{align*}
+n_t' &= n_t d_u + n_x n_u,\\
+n_x' &= n_x d_u + n_t n_u,\\
+d_t' &= d_t d_u,\\
+d_x' &= d_x d_u.
+\end{align*}
+Define $E'=(S_t',S_x')$ using these transformed components.
+
+\section{Interval Invariance Theorem}
+
+\textbf{Theorem I1 (Interval Invariance).}
+For any admissible event $E$ and boost state $U$, the interval satisfies:
+\[
+I(E')=I(E)\cdot \Delta_U^2,
+\]
+where the boost factor $\Delta_U$ is an integer expression determined entirely by $(n_u,d_u)$.
+
+\textbf{Explanation of the Factor.}
+The theory does not assign real normalization.
+Instead it identifies invariance through exact cross-determinant equality between transformed and untransformed cross-products.
+The factor $\Delta_U^2$ is itself a physically admissible integer structure, and the equality is exact.
+
+\textbf{Worked Symbolic Check.}
+Because each transformed term is a bilinear combination of integers, the transformed interval expands into a finite sum of integer monomials.
+Grouping like terms yields cancellation of mixed products by symmetry under exchange of $(t,x)$ labels,
+leaving a common integer factor multiplying the original interval expression.
+
+No appeal to real normalization enters.
+
+%=========================================================
+\part{Gravitational Constraint: Phase Viscosity Drift}
+%=========================================================
+
+\section{Phase Viscosity}
+
+\subsection{Phase Track}
+Let $\tau_k\in \Phi_{N^2}$ denote the phase label attached to a matter-bearing trajectory step $k$.
+
+\subsection{Residual Against Closure}
+Within $\Phi_{N^2}$, closure occurs when a full cycle returns exactly to the initial vertex after a fixed period $T$.
+Matter interaction produces a persistent residual displacement against ideal closure.
+This residual is not an error; it is a physical asymmetry enforced by the matter regime.
+
+\section{Remainder-Free Residual Sign}
+
+\subsection{Residual Sign by Graph Position}
+Define the residual sign $\sigma(\tau_k)$ relative to the distinguished vertex $0$ in $\Phi_{N^2}$ by:
+\[
+\sigma(\tau_k)=
+\begin{cases}
+0, & \tau_k=0,\\
++1,& 1\le \tau_k\le \frac{N^2-1}{2},\\
+-1,& \frac{N^2+1}{2}\le \tau_k\le N^2-1,
+\end{cases}
+\]
+for odd $N^2$.
+For even $N^2$, choose the split into two equal halves with the same intent: orientation about the cycle.
+
+This definition uses only the graph ordering of vertices.
+
+\section{Drift Functional}
+
+\subsection{Definition}
+For a closed cycle of duration $T$, define the drift
+\[
+D(N)=\sum_{k=0}^{T-1}\sigma(\tau_k).
+\]
+
+\subsection{Gravity Constraint}
+\textbf{Postulate G1 (Non-vanishing Drift).}
+For physically coherent matter cycles,
+\[
+D(N)\ne 0.
+\]
+
+\subsection{Explanation}
+Non-vanishing drift enforces persistent deviation of phase return.
+This is the discrete origin of curvature-like behavior without geometric postulate.
+
+\subsection{Worked Example: Drift on a Small Cycle}
+Let $N^2=9$, so $\Phi_9$ has vertices $0,\dots,8$.
+Using the split:
+\[
+\sigma(0)=0,\quad \sigma(1)=\sigma(2)=\sigma(3)=\sigma(4)=+1,\quad \sigma(5)=\sigma(6)=\sigma(7)=\sigma(8)=-1.
+\]
+Let a cycle of length $T=6$ have phase labels
+\[
+\tau_0=1,\ \tau_1=2,\ \tau_2=4,\ \tau_3=5,\ \tau_4=6,\ \tau_5=8.
+\]
+Then
+\[
+D(N)= (+1)+(+1)+(+1)+(-1)+(-1)+(-1)=0.
+\]
+This cycle saturates the boundary case.
+The postulate requires physical matter cycles to avoid exact cancellation and yield $D(N)\ne 0$.
+
+%=========================================================
+\part{Orbital Structure and Precession}
+%=========================================================
+
+\section{Matter Coupling to a Dominant Source}
+
+\subsection{Source State}
+Let $P_{\odot}\in S_P$ denote a dominant source state.
+
+\subsection{Orbital Update Law}
+An orbital step consists of:
+\begin{enumerate}
+\item matter transformation of the orbiting state $P$ under coupling with $P_{\odot}$,
+\item successor-with-reset advancement of the attached phase label in $\Phi_{N^2}$.
+\end{enumerate}
+
+\subsection{Orbital Closure}
+An orbit is a closed cycle when the coupled pair $(P,\tau)$ returns to its initial configuration after a finite number of steps.
+When closure fails, the mismatch is recorded as discrete precession.
+
+\section{Discrete Precession Measure}
+
+\subsection{Expected Phase and Actual Phase}
+Let $\tau_k$ be the actual phase at step $k$ and $\tau_k^{\mathrm{exp}}$ be the phase that would occur under ideal closure.
+Define the phase separation $\mathrm{dist}_{\Phi}(\tau_k,\tau_k^{\mathrm{exp}})$ as the shortest directed edge count along $\Phi_{N^2}$.
+
+\subsection{Precession Count}
+Define the precession count over one orbit:
+\[
+C=\sum_{k=0}^{T-1}\mathrm{dist}_{\Phi}(\tau_k,\tau_k^{\mathrm{exp}}).
+\]
+This is an integer-valued orbital advance.
+
+\subsection{Worked Example: Phase Distance on a Cycle}
+Let $N^2=10$ and consider phases $2$ and $8$.
+Along the directed cycle:
+\[
+2\to 3\to 4\to 5\to 6\to 7\to 8
+\]
+has length $6$.
+The reverse direction
+\[
+8\to 9\to 0\to 1\to 2
+\]
+has length $4$.
+Thus the shortest directed-edge count is $4$.
+
+%=========================================================
+\part{Discrete Constants as Barycentric Cycle Structures}
+%=========================================================
+
+\section{Vacuum Resolution Frequency $\Omega_{\mathrm{vac}}$}
+
+\subsection{Definition}
+Let $s_0\in S_L$ be a vacuum state and let $\Theta\in\mathbb{Z}_{\ge 0}$ be a structural tension level.
+Define $\Omega_{\mathrm{vac}}$ to be the smallest integer $K\ge 0$ such that
+\[
+\rho(d_K)-\rho(d_0)\ge \Theta
+\]
+along a lawful vacuum trajectory $s_0\to s_1\to \cdots \to s_K$ generated by vacuum transformations.
+
+\subsection{Explanation}
+$\Omega_{\mathrm{vac}}$ is a discrete physical measure of vacuum resolution required to balance a fixed tension.
+It is not a real-valued energy and does not depend on continuous frequency.
+
+\subsection{Worked Example}
+Let $s_0=(1,1)$ and take successive accumulator applications:
+\[
+(1,1)\to (2,1)\to (3,1)\to (4,1)\to \cdots
+\]
+Here $d_k=1$ always, so $\rho(d_k)-\rho(d_0)=0$ for all $k$.
+Thus this trajectory cannot resolve any positive tension $\Theta>0$.
+A different vacuum trajectory involving $\eta$ changes $d$ and may satisfy the condition.
+
+\section{Lattice Coupling Constant $\alpha_{\mathrm{lat}}$}
+
+\subsection{Definition}
+Consider a closed interaction cycle in which reciprocal transformations $\psi$ occur alongside propagation steps in phase space.
+Define $\alpha_{\mathrm{lat}}$ as the stable ratio structure of reciprocal occurrences to propagation occurrences within the closed barycentric cycle.
+
+\subsection{Explanation}
+$\alpha_{\mathrm{lat}}$ is not assigned by a limiting process.
+It is defined by stable repetition within finite closed cycle structure.
+
+%=========================================================
+\part{Horizon Constraints}
+
+%=========================================================
+
+\section{Resolution Latency and Horizon}
+
+\subsection{Resolution Latency}
+Resolution latency is the mismatch between required vacuum resolution frequency and available cycle duration.
+When the required resolution exceeds the available closure period, coupling fails to transmit structure.
+
+\subsection{Horizon Definition}
+A horizon occurs when, for a region or process,
+\[
+\Omega_{\mathrm{vac}} > T,
+\]
+where $T$ is the relevant closure duration (cycle period) of that region.
+Beyond this threshold, causal structure cannot be resolved across the boundary.
+
+\section{Stability Constraint (Long-Lived Coherence)}
+Long-lived coherence requires sufficiently large phase modulus to prevent disruptive recurrences.
+This is expressed as a lower bound on $N$ for a demanded coherence duration.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =========================================================
+% BLOCK: Algebra of Explicit Rationals
+% =========================================================
+
+\part{The Algebra of Explicit Rationals}
+
+\section{Introduction}
+We introduce Explicit Rational Pairs (ERPs), treating rationals as distinct configurational states rather than equivalence classes. The framework rejects simplification and the continuum hypothesis, conserving arithmetic history.
+
+\section{Domain of Explicit Rationals}
+
+\subsection{Algebraic State Space}
+The domain is $\mathcal{S} = \mathbb{Z} \times \mathbb{Z}_{\ge 0}$.
+\begin{definition}[Explicit Rational Pair]
+Valid ERPs are $\mathbb{E} = \{ (n, d) \in \mathcal{S} \mid d > 0 \}$.
+\end{definition}
+
+\subsection{Structural Axioms}
+\begin{axiom}[Structural Equality]
+$(n_a, d_a) = (n_b, d_b) \iff n_a = n_b \land d_a = d_b$.
+\end{axiom}
+\begin{axiom}[Structural Integrity]
+Syntactic structure is preserved; no reduction or simplification allowed.
+\end{axiom}
+
+\section{Dual Arithmetic Structures}
+
+\subsection{Standard Arithmetic ($\boxplus$)}
+Corresponds to physical interaction/mass generation.
+\begin{definition}[Standard Addition]
+$A \boxplus B := (n_a d_b + n_b d_a,\ d_a d_b)$.
+\end{definition}
+\begin{itemize}
+    \item \textbf{Identity:} Standard Vacuum $(0,1)$.
+    \item \textbf{Inertial Vacuums:} $(0, d)$ for $d > 1$ increase entropy without magnitude.
+    \item \textbf{Properties:} Commutative and associative.
+\end{itemize}
+
+\subsection{Mediant Arithmetic ($\oplus$)}
+Corresponds to topological traversal.
+\begin{definition}[Mediant Addition]
+$A \oplus B := (n_a + n_b,\ d_a + d_b)$.
+\end{definition}
+\begin{itemize}
+    \item \textbf{Identity:} Mediant Vacuum $(0,0)$.
+    \item \textbf{Properties:} Commutative and associative.
+    \item \textbf{Distributivity:} $\boxplus$ distributes over $\oplus$.
+\end{itemize}
+
+\section{Fundamental Dynamical Operators}
+
+\subsection{Aggregate Transform ($\eta$)}
+$\eta(n, d) = (n + d, n)$. Accumulates denominator into numerator.
+
+\subsection{Linear Transform ($\lambda$)}
+$\lambda(n, d) = (n + d, d)$. Increments numerator by denominator.
+
+\subsection{Transformative Reciprocal ($\psi$)}
+$\psi((n_a, d_a), (n_b, d_b)) = ((d_b, n_a), (d_a, n_b))$. Exchanges components between coupled streams.
+\begin{proposition}
+$\psi$ is an involution composed with permutation: $\psi(\psi(A,B)) = (B,A)$.
+\end{proposition}
+
+\subsection{Reflexive Projection}
+$\psi_{\text{refl}}(A) = \text{proj}_1(\psi(A,A)) = (d_a, n_a)$. Maps stability potential to magnitude.
+
+\section{Vacuum Logic and Suspended States}
+
+\subsection{Constraint Vacuum}
+\begin{axiom}[Constraint Vacuum $V_C$]
+States $(n, 0)$ with $n \neq 0$. Magnitude preserved, metric lost.
+\end{axiom}
+
+\subsection{Suspended States}
+Operations with $V_C$ yield Suspended States (superposition tuples) $[s, x]$ rather than undefined values.
+
+\subsection{Resolution via $\psi$}
+$\psi$ resolves suspensions by restoring denominator context:
+\[ \psi((n_a, d_a), (n_b, 0)) \to ((0, n_a), (d_a, n_b)). \]
+The zero numerator term collapses to Standard Vacuum $(0,1)$ via Valid Vacuum Reset.
+
+\section{Stability Potential}
+\begin{definition}[Stability Potential $\sigma$]
+$\sigma(n, d) = d$. Quantifies inertia/complexity.
+\end{definition}
+
+\section{Computational Validation}
+Python implementation validates deterministic vacuum resolution and arithmetic consistency (see Appendix).
+
+
+% =========================================================
+% BLOCK: General Vector Dynamics and Particle Spectrum
+% =========================================================
+
+\part{General Vector Dynamics and Particle Spectrum}
+
+\section{Pedagogical State Vector Representation}
+
+\subsection{Vector Notation}
+To bridge the formal integer ontology with physical observables, we define a pedagogical state vector mapping. This notation $(M, H, \Theta)$ aggregates the primitive components of linear and projective states into functional physical attributes.
+
+\begin{definition}[Pedagogical State Vector]
+The pedagogical vector is an ordered triple $(M, H, \Theta)$ defined by the following mapping from the ontic primitives:
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth}}
+\toprule
+\textbf{Attribute} & \textbf{Linear State} $s=(n,d)$ & \textbf{Projective State} $P=(X,Y,Z)$ \\ \midrule
+\textbf{Magnitude} ($M$) & The numerator, $n$ & Aggregate function of $(X,Y,Z)$ \\
+\textbf{History} ($H$) & Structural Entropy $\rho(d)$ & Total Potential $\sum h(C_i)$ \\
+\textbf{Orientation} ($\Theta$) & Phase state $s \in \Phi_N$ & Projective orientation \\ \bottomrule
+\end{tabular}
+\caption{Correspondence between pedagogical and formal state components.}
+\end{table}
+\end{definition}
+
+\subsection{Causal vs. Physical Time}
+We formalize the distinction between the universal logical clock and the localized experience of duration.
+
+\begin{definition}[Causal Index]
+The Causal Index $k \in \mathbb{Z}_{\ge 0}$ is the strictly monotonic count of the application of fundamental admissible transformations. It represents the universal progression of logical causality.
+\end{definition}
+
+\begin{definition}[Physical Time]
+Physical Time $T$ is an emergent property of a specific state trajectory $\{s_k\}$, defined as the accumulated count of causal steps where the state possesses a non-zero History component:
+\[
+T(k) = \sum_{i=0}^{k} \mathbf{1}_{H(s_i) > 0}.
+\]
+\end{definition}
+
+\section{Emergent Energetic and Inertial Definitions}
+
+\subsection{Energy as Vacuum Resolution}
+Energy is formally defined not as a continuous scalar field, but as a discrete dynamical cost.
+
+\begin{definition}[Energy]
+The Energy $E$ of a physical process is identified with the Vacuum Resolution Frequency $\Omega_{\mathrm{vac}}$. It is the integer count of vacuum operations required to balance a structural tension induced by interaction.
+\end{definition}
+
+\subsection{Inertial Definitions}
+\begin{definition}[Inertial Mass]
+The Inertial Mass $m_I$ of a linear state $s=(n,d)$ is its denominator $d$:
+\[
+m_I(s) = d.
+\]
+\end{definition}
+
+\begin{definition}[Mass-Level]
+The Mass-Level $m_L$ is the Structural Entropy (Rank) of the state:
+\[
+m_L(s) = H(s) = \rho(d).
+\]
+\end{definition}
+
+\section{Derivation of the Particle Spectrum}
+
+Fundamental particles are derived as the simplest stable configurations of the state vector satisfying specific constraints on $H$.
+
+\subsection{The Photon (Numerical ZERO)}
+\begin{theorem}[Photon Identity]
+The photon $s_\gamma$ is physically identified with the Numerical ZERO state $(0,1)$.
+\end{theorem}
+
+\begin{proof}
+The state $s=(0,1)$ satisfies the physical conditions for a massless gauge boson:
+\begin{enumerate}
+    \item \textbf{Zero Mass-Level:} $m_L(s) = \rho(1) = 0$. The inertial mass is minimal ($m_I=1$).
+    \item \textbf{Timeless Propagation:} The History component is $H = \rho(1) = 0$. Consequently, the physical duration functional yields:
+    \[
+    T = \sum \mathbf{1}_{0 > 0} = 0.
+    \]
+    The state traverses the causal graph (increasing $k$) but accumulates zero physical duration $T$.
+    \item \textbf{Interaction Potential:} While magnitude $n=0$, the state can induce tension requiring $\Omega_{\mathrm{vac}} > 0$ for resolution, acting as an energy carrier.
+\end{enumerate}
+\end{proof}
+
+\subsection{The Neutrino (Minimal Massive State)}
+\begin{theorem}[Neutrino Identity]
+The neutrino $s_\nu$ is identified with the class of states possessing the minimal non-zero Mass-Level, $m_L=1$.
+\end{theorem}
+
+\begin{proof}
+By the Mass Gap theorem (Theorem P1), the minimal non-zero rank is 1.
+\begin{enumerate}
+    \item \textbf{Minimal Complexity:} $m_L(s) = 1$ implies the inertial basis $d$ satisfies $2 \le d < 4$. The simplest instance is $d=2$ (e.g., state $(1,2)$).
+    \item \textbf{Temporal Experience:} With $H=1$, the indicator $\mathbf{1}_{H>0} = 1$. Thus, $\Delta T = \Delta k$. The neutrino accumulates physical time at the exact rate of causal progression.
+    \item \textbf{Stability Constraint:} Interactions increasing $H$ significantly transform the particle identity; interactions reducing $H$ to 0 constitute decay. Stability at $m_L=1$ implies restricted interaction capabilities (Weak Interaction).
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Particle Hierarchy]
+Particles are classified by Mass-Level $m_L$:
+\begin{itemize}
+    \item $m_L=0$: Photon ($s_\gamma$).
+    \item $m_L=1$: Neutrino ($s_\nu$).
+    \item $m_L>1$: Higher-mass fermions (electrons, quarks).
+\end{itemize}
+\end{corollary}
+
+\section{Structural Duality}
+
+Wave-particle duality is resolved as a transition between History-free and History-bearing dynamical regimes.
+
+\begin{theorem}[Regime-Dependent Localization]
+Wave-like behavior is a property of the $H=0$ regime; particle-like behavior is a property of the $H>0$ regime.
+\end{theorem}
+
+\begin{proof}
+Consider the trajectory of a state through the causal graph.
+\begin{enumerate}
+    \item \textbf{Wave Regime ($H=0$):} A state with zero history (e.g., $s_\gamma$) carries no record of prior transitions. Lacking encoded path information, the state is ontologically indistinguishable across multiple potential paths between interaction events. This absence of path data manifests as delocalization.
+    \item \textbf{Particle Regime ($H>0$):} A state with non-zero history encodes structural changes at each causal step $k$. This record distinguishes the specific trajectory taken. The state is localized to a unique path by its own internal structure.
+\end{enumerate}
+Transition from $H=0$ to $H>0$ (interaction) constitutes the "collapse" into a localized trajectory.
+\end{proof}
+
+% % =========================================================
+% BLOCK: Rational Simulation of Second-Order Recurrences
+% =========================================================
+
+\part{Rational Simulation of Second-Order Recurrences}
+
+\section{Glossary}
+\begin{definition}[Unreduced Rational Pair]
+An ordered pair $(n, d) \in \mathbb{Z}^2$ with $d \ne 0$, denoting the rational number $n/d$. The pair is propagated without reduction to lowest terms.
+\end{definition}
+
+\begin{definition}[Linear Recurrence System]
+A recurrence relation of the form $A_{n+2} = c_1 A_{n+1} + c_2 A_n$ where coefficients $c_1, c_2 \in \mathbb{Z}$, expressed entirely within $\mathbb{Q}$ by evolving unreduced pairs.
+\end{definition}
+
+\section{Construction of Rational Pair Recurrence System}
+
+\subsection{Objective}
+Construct a strictly rational arithmetic formulation for a second-order linear recurrence relation using unreduced integer pairs only. The update rule must map a pair of consecutive states $(A_k, A_{k+1})$ to the next state $A_{k+2}$ while preserving the exact rational value defined by the recurrence.
+
+\subsection{Definition of Recurrence Operator}
+\begin{definition}[Rational Second-Order Recurrence Operator]
+Given unreduced pairs $(n_k, d_k)$ and $(n_{k+1}, d_{k+1})$, and integer coefficients $c_1, c_2$, define the transformed pair $(n_{k+2}, d_{k+2})$ as follows:
+\[
+(n_{k+2}, d_{k+2}) = \left( c_1 n_{k+1} d_k + c_2 n_k d_{k+1},\ d_k d_{k+1} \right).
+\]
+\end{definition}
+
+\begin{theorem}[Rational Consistency]
+The Rational Second-Order Recurrence Operator preserves the rational value defined by the recurrence relation:
+\[ \frac{n_{k+2}}{d_{k+2}} = c_1 \frac{n_{k+1}}{d_{k+1}} + c_2 \frac{n_k}{d_k}. \]
+\end{theorem}
+
+\begin{proof}
+By direct computation, expanding the definition of the transformed pair:
+\[
+\frac{n_{k+2}}{d_{k+2}} = \frac{c_1 n_{k+1} d_k + c_2 n_k d_{k+1}}{d_k d_{k+1}}
+\]
+Separating the terms in the numerator:
+\[
+\frac{c_1 n_{k+1} d_k}{d_k d_{k+1}} + \frac{c_2 n_k d_{k+1}}{d_k d_{k+1}}
+\]
+Canceling common integer factors in each term:
+\[
+c_1 \frac{n_{k+1}}{d_{k+1}} + c_2 \frac{n_k}{d_k}
+\]
+Thus, the rational value of the transformed state exactly matches the sum defined by the recurrence relation.
+\end{proof}
+
+\section{Symbolic Example: Fibonacci-Type Recurrence}
+
+We apply the recurrence operator to the Fibonacci-type relation where coefficients $c_1 = 1$ and $c_2 = 1$. Let the initial terms be:
+\[ A_0 = \frac{1}{1} \implies (n_0, d_0) = (1, 1) \]
+\[ A_1 = \frac{1}{2} \implies (n_1, d_1) = (1, 2) \]
+
+\subsection{Step-by-Step Evolution}
+\begin{enumerate}
+    \item \textbf{Calculate $A_2$ ($k=0$):}
+    \[ n_2 = c_1 n_1 d_0 + c_2 n_0 d_1 = 1 \cdot 1 \cdot 1 + 1 \cdot 1 \cdot 2 = 1 + 2 = 3 \]
+    \[ d_2 = d_0 d_1 = 1 \cdot 2 = 2 \]
+    Resulting Pair: $A_2 = (3, 2) \implies$ rational value $\frac{3}{2}$.
+
+    \item \textbf{Calculate $A_3$ ($k=1$):}
+    \[ n_3 = c_1 n_2 d_1 + c_2 n_1 d_2 = 1 \cdot 3 \cdot 2 + 1 \cdot 1 \cdot 2 = 6 + 2 = 8 \]
+    \[ d_3 = d_1 d_2 = 2 \cdot 2 = 4 \]
+    Resulting Pair: $A_3 = (8, 4) \implies$ rational value $\frac{8}{4}$.
+
+    \item \textbf{Calculate $A_4$ ($k=2$):}
+    \[ n_4 = c_1 n_3 d_2 + c_2 n_2 d_3 = 1 \cdot 8 \cdot 2 + 1 \cdot 3 \cdot 4 = 16 + 12 = 28 \]
+    \[ d_4 = d_2 d_3 = 2 \cdot 4 = 8 \]
+    Resulting Pair: $A_4 = (28, 8) \implies$ rational value $\frac{28}{8}$.
+\end{enumerate}
+
+\subsection{Symbolic Table of Values}
+The sequence of unreduced pairs and their corresponding rational values:
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$n$ & Unreduced Pair $(n_k, d_k)$ & Rational Value $A_k = \frac{n_k}{d_k}$ \\
+\midrule
+0 & (1, 1) & $1$ \\
+1 & (1, 2) & $\frac{1}{2}$ \\
+2 & (3, 2) & $\frac{3}{2}$ \\
+3 & (8, 4) & $2$ \\
+4 & (28, 8) & $\frac{7}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Exact Rational Plot}
+Visualization of the resulting sequence of rational values $A_n$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = left,
+    xlabel = {$n$},
+    ylabel = {$A_n = \frac{n_k}{d_k}$},
+    title = {Exact Rational Values of $A_n$ for Fibonacci-Type Recurrence},
+    xtick = {0,1,2,3,4,5,6},
+    ytick = {0,1,2,3,4,5},
+    ymin = 0,
+    ymax = 5,
+    enlargelimits=0.1
+]
+\addplot+[only marks] coordinates {
+    (0, 1)
+    (1, 0.5)
+    (2, 1.5)
+    (3, 2)
+    (4, 3.5)
+    (5, 5.5)
+    (6, 9)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{Conclusion}
+We have formally constructed a strictly rational recurrence system capable of simulating any second-order linear recurrence over $\mathbb{Q}$ using only unreduced integer pairs and integer arithmetic. The update rule is closed under integer arithmetic and preserves the rational structure exactly. No division or reduction is required in the symbolic state representation. This system is suitable for symbolic propagation and aligns with triadic or modular-cycle systems used in rational dynamics.
+
+
+
+
+
+% =========================================================
+% BLOCK: Projective Geometry via Unreduced Coordinates
+% =========================================================
+
+\part{Projective Geometry via Unreduced Coordinates}
+
+\section{Glossary}
+\begin{itemize}
+    \item \textbf{Unreduced Rational Triple:} $(x,y,z) \in \mathbb{Z}^3, z \neq 0$ representing $[x:y:z]$. No reduction.
+    \item \textbf{Projective Transformation:} Invertible linear map $T \in \mathrm{GL}_3(\mathbb{Z})$ acting via matrix multiplication.
+    \item \textbf{Möbius Map:} Action on $\mathbb{P}^1(\mathbb{Q})$ via $M \in \mathrm{GL}_2(\mathbb{Z})$.
+\end{itemize}
+
+\section{Points and Lines}
+\begin{definition}[Homogeneous Point]
+Unreduced triple $(x,y,z) \in \mathbb{Z}^3, z \neq 0$, interpreted as $(x/z, y/z)$.
+\end{definition}
+
+\begin{definition}[Projective Line]
+$L: ax + by + cz = 0$ for $(a,b,c) \in \mathbb{Z}^3$.
+\end{definition}
+
+\section{Matrix Actions}
+Action is exact integer multiplication: $(x', y', z')^\top = T \cdot (x, y, z)^\top$.
+Example (Shear):
+\[
+\begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 2 \\ 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 3 \\ 1 \end{bmatrix}.
+\]
+
+\section{Möbius Action in $\mathbb{P}^1(\mathbb{Q})$}
+Action on $(x,y)$: $(x', y') = (ax+by, cx+dy)$.
+Rational value: $\frac{x'}{y'} = \frac{ax+by}{cx+dy}$.
+Example (Inversion): $M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \implies (y,x) \implies y/x = 1/(x/y)$.
+
+\section{Symbolic Sequence}
+Repeated action of $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ on $(1,1)$:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$k$ & $(x_k, y_k)$ & $x_k/y_k$ \\
+\midrule
+0 & $(1,1)$ & 1 \\
+1 & $(2,1)$ & 2 \\
+2 & $(3,2)$ & 1.5 \\
+3 & $(5,3)$ & 1.66... \\
+4 & $(8,5)$ & 1.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6cm, height=4cm,
+    axis lines = left,
+    xlabel = {$k$}, ylabel = {$x_k/y_k$},
+    xtick = {0,1,2,3,4}, ymin = 0, ymax = 3
+]
+\addplot+[only marks] coordinates {
+    (0, 1) (1, 2) (2, 1.5) (3, 1.6667) (4, 1.6)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{Conclusion}
+Projective geometry operations are constructed exactly using unreduced integer coordinates and matrix actions, avoiding continuum structures.
+
+% =========================================================
+% BLOCK: Symbolic Rational Quantum Walks
+% =========================================================
+
+\part{Symbolic Rational Quantum Walks}
+
+\section{Glossary}
+\begin{itemize}
+    \item \textbf{Unreduced Rational Pair:} $(n,d) \in \mathbb{Z}^2, d \neq 0$, representing $n/d$.
+    \item \textbf{Discrete Rational Amplitude State:} Vector of symbolic rational amplitudes.
+    \item \textbf{Transition Matrix:} $U \in \mathbb{Z}^{k \times k}$ defining transitions.
+    \item \textbf{Rational Quantum Walk:} Discrete-time walk using symbolic amplitudes and integer updates.
+\end{itemize}
+
+\section{State Representation}
+Dimension $k=2$. State at time $t$:
+\[ \mathbf{v}^{(t)} = \left[ (n_1^{(t)}, d_1^{(t)}),\ (n_2^{(t)}, d_2^{(t)}) \right]. \]
+
+\section{Rational Unitary-like Operator}
+\[ U = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}. \]
+Acts as a rational rotation.
+
+\section{Symbolic Evolution}
+Initial: $\mathbf{v}^{(0)} = [1, 0]$.
+\begin{align*}
+\mathbf{v}^{(1)} &= U \mathbf{v}^{(0)} = [0, -1]. \\
+\mathbf{v}^{(2)} &= U \mathbf{v}^{(1)} = [-1, 0]. \\
+\mathbf{v}^{(3)} &= U \mathbf{v}^{(2)} = [0, 1].
+\end{align*}
+
+\section{Amplitude Table}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$ & $(n_1, d_1)$ & $(n_2, d_2)$ & Vector \\
+\midrule
+0 & (1, 1) & (0, 1) & $[1, 0]$ \\
+1 & (0, 1) & (-1, 1) & $[0, -1]$ \\
+2 & (-1, 1) & (0, 1) & $[-1, 0]$ \\
+3 & (0, 1) & (1, 1) & $[0, 1]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Evolution Plot}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6cm, height=4cm,
+    axis lines = left, xlabel = {$t$}, ylabel = {Amplitude},
+    xtick = {0,1,2,3}, ytick = {-1,0,1}, ymin = -1.1, ymax = 1.1,
+    legend pos=south west
+]
+\addplot+[mark=*] coordinates { (0, 1) (1, 0) (2, -1) (3, 0) };
+\addlegendentry{$n_1/d_1$}
+\addplot+[mark=square*] coordinates { (0, 0) (1, -1) (2, 0) (3, 1) };
+\addlegendentry{$n_2/d_2$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{Conclusion}
+Symbolic quantum walks are constructed using rational arithmetic and unreduced pairs. Deterministic integer matrix updates preserve rational phase/amplitude structure without complex numbers or continuum limits.
+
+
+
+% =========================================================
+% BLOCK: Irrational Limits via Triadic Recurrence
+% =========================================================
+
+\part{Irrational Limits via Triadic Recurrence}
+
+\section{Glossary of Special Terms}
+
+\begin{definition}[Transformative Reciprocal $\psi$]
+The Transformative Reciprocal $\psi$ acts on two unreduced rational pairs $A = (a_n, a_d)$ and $B = (b_n, b_d)$ to produce:
+\[ \psi(A, B) = \bigl( (b_d, a_n), (a_d, b_n) \bigr). \]
+Pure symbolic reassignment without reduction.
+\end{definition}
+
+\begin{definition}[Unreduced Rational Pair]
+Ordered pair $(n, d) \in \mathbb{Z}_{>0}^2$ representing $n/d$ without simplification.
+\end{definition}
+
+\section{Triadic Rational Sequence}
+
+\begin{definition}[Sequence Definition]
+For $A_0, A_1 \in \mathbb{Z}_{>0}^2$, define $A_n$ recursively:
+\[
+A_n = \begin{cases}
+A_{n-2} & \text{if } n \equiv 0 \pmod{3}, \\
+S(A_{n-1}, A_{n-2}) & \text{otherwise}.
+\end{cases}
+\]
+where $S((a_n, a_d), (b_n, b_d)) = (a_n b_d + b_n a_d,\ a_d b_d)$ (Standard Addition).
+\end{definition}
+
+\begin{lemma}[Preservation]
+$S$ preserves unreduced status in $\mathbb{Z}_{>0}^2$.
+\end{lemma}
+
+\section{Ratio Sequence}
+
+\begin{definition}[Ratio Sequence $R_n$]
+$R_n$ represents $A_n / A_{n-1}$ as unreduced pair:
+\[ R_n = (a_n^n \cdot a_{n-1}^d,\ a_n^d \cdot a_{n-1}^n). \]
+\end{definition}
+
+\begin{lemma}[Recurrence]
+For $R_n = (r_n^n, r_n^d)$:
+\[
+R_{n+1} =
+\begin{cases}
+(r_n^d, r_n^n) & \text{if } n+1 \equiv 0 \pmod{3}, \\
+(r_n^n + r_n^d,\ r_n^d) & \text{otherwise}.
+\end{cases}
+\]
+\end{lemma}
+
+\section{Fixed Point Analysis}
+
+\begin{definition}[Map Composition]
+Recurrence map $F(n,d) = (n+d, d)$ and $G(n,d) = (d, n)$. 3-step cycle $F_3 = G \circ F \circ G \circ F$.
+\end{definition}
+
+\begin{theorem}[Convergence]
+Sequence $(R_n)$ converges to an alternating cycle of three rational values whose products are multiplicative inverses.
+\end{theorem}
+\begin{proof}
+Recurrence steps:
+\begin{enumerate}
+    \item Add denominator to numerator.
+    \item Swap numerator and denominator.
+    \item Repeat.
+\end{enumerate}
+Symbolic recurrence creates a stable triplet cycle under triadic rules. Each member satisfies a rational fixed-point relation.
+\end{proof}
+
+\section{Explicit Symbolic Cycle}
+
+\begin{definition}[Symbolic Map]
+Induced 3-step map:
+\begin{align*}
+T_1(n,d) &= (n+d, d) \\
+T_2(n,d) &= (d, n+d) \\
+T_3(n,d) &= (n+2d, d)
+\end{align*}
+\end{definition}
+
+\begin{lemma}[Composite]
+$T_3(T_2(T_1(n,d))) = (n+2d, d)$.
+\end{lemma}
+\begin{proof}
+Direct application confirms the transformation.
+\end{proof}
+
+\section{Conclusion}
+Triadic rational sequence generates ratio convergence to an alternating triplet using purely integer operations. Irrational fixed point structure emerges without real-valued approximation or reduction.
+
+
+
+
+
+% =========================================================
+% BLOCK: Oscillatory Equivalence and Triadic Convergence
+% =========================================================
+
+\part{Oscillatory Equivalence and Triadic Convergence}
+
+\section{Oscillatory Equivalence}
+
+In unreduced rational dynamics, convergence does not imply stabilization to a single limit. Instead, systems exhibit bounded oscillatory behavior where subsequences converge to distinct accumulation points based on the cycle phase.
+
+\begin{theorem}[Oscillatory Equivalence]
+Let $\Phi$ be a deterministic update map on unreduced rational states with cycle length $k$. If for each residue $i \in \mathbb{Z}/k\mathbb{Z}$ the subsequence $\{R_{nk+i}\}$ converges to $\alpha_i$, then the set $\mathcal{A} = \{\alpha_0, \dots, \alpha_{k-1}\}$ defines an oscillatory attractor. The system is oscillatory-equivalent to $\mathcal{A}$; no element of $\mathcal{A}$ is necessarily attained.
+\end{theorem}
+
+\subsection{Quadratic Irrational Oscillation}
+Consider the cycle $M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$. It generates a three-phase attractor:
+\[
+\mathcal{A} = \left\{ \frac{1}{\sqrt{2}}, \ 1+\sqrt{2}, \ \sqrt{2} \right\}.
+\]
+The irrational $\sqrt{2}$ is the barycentric center of this stable oscillation, realized dynamically rather than as a static value.
+
+\section{Three-Element Convergence}
+
+Standard two-term recurrence is insufficient for unreduced dynamics. Each state carries irreducible history.
+
+\begin{postulate}[Three-Element Convergence Principle]
+The effective state space is intrinsically triadic. A complete state is defined by the triplet:
+\begin{enumerate}
+    \item Numerator magnitude $p$.
+    \item Denominator magnitude $q$.
+    \item \textbf{Structural Entropy} $S = \log(q)$ (encoding interaction history).
+\end{enumerate}
+Convergence is defined by the coupled evolution of this triplet. Reducing to the ratio $p/q$ suppresses $S$, destroying phase/memory information and collapsing the oscillatory structure.
+\end{postulate}
+
+\subsection{Dyadic Reduction Failure}
+Two states with identical ratios but differing unreduced magnitudes evolve into different phases. Reduction destroys the differentiation required for correct dynamical prediction.
+
+\section{Arithmetic Geometry Implications}
+Rational points are not static solutions but dynamical attractors.
+\begin{itemize}
+    \item \textbf{Existence:} Corresponds to stable oscillatory structure with zero net drift.
+    \item \textbf{Rank:} Dimension of independent resonant oscillations.
+\end{itemize}
+Arithmetic truth is encoded in the structure of motion, not its termination.
+
+
+% =========================================================
+% BLOCK: Mediant Geodesics
+% =========================================================
+
+\part{Mediant Geodesics in the Rational Projective Line}
+
+\section{Introduction}
+We construct a combinatorial model for $\mathbb{P}^1(\mathbb{Q})$ using the Mediant Tree $\mathcal{T}$. This framework defines rational modular symbols via unreduced pairs and integer arithmetic, avoiding continuum structures.
+
+\section{The Mediant Tree}
+
+\subsection{Definition}
+$\mathcal{T}$ is an infinite binary tree defined recursively:
+\begin{enumerate}
+    \item \textbf{Level 0:} Root interval $(0, 1) \sim 0$ to $(1, 0) \sim \infty$.
+    \item \textbf{Level $n+1$:} Mediant $(a, b) \oplus (c, d) = (a+c, b+d)$ inserted between adjacent pairs.
+\end{enumerate}
+
+\subsection{Properties}
+\begin{lemma}[Tree Properties]
+\begin{enumerate}
+    \item $2^n$ intervals at level $n$.
+    \item Every rational appears exactly once in reduced form.
+    \item Symmetric under reciprocal map $(p,q) \to (q,p)$.
+\end{enumerate}
+\end{lemma}
+
+\section{Mediant Geodesics}
+
+\begin{definition}[Mediant Geodesic]
+For $A < B$, $\gamma(A, B)$ is the unique path in $\mathcal{T}$ from $A$ to $B$. Constructed recursively via mediants (equivalent to Euclidean algorithm).
+\end{definition}
+
+\begin{lemma}[Length Formula]
+For adjacent $A, B$, length equals sum of continued fraction coefficients of $\frac{bc-ad}{bd}$.
+\end{lemma}
+
+\section{Group Action and Isomorphism}
+
+\subsection{Matrix Action}
+$M \cdot (p, q) = (\alpha p + \beta q, \gamma p + \delta q)$ induces tree automorphism preserving geodesics and mediants.
+
+\subsection{Generated Group}
+\begin{definition}[Group $G$]
+$G = \langle M_E, M_S \rangle = \left\langle \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \right\rangle$.
+\end{definition}
+
+\begin{theorem}[Isomorphism]
+$G \simeq GL(2, \mathbb{Z})$.
+\end{theorem}
+\begin{proof}
+$T = M_E M_S = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $U = M_S M_E = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ generate $SL(2, \mathbb{Z})$. $M_S$ provides determinant -1.
+\end{proof}
+
+\section{Rational Modular Symbols}
+
+\begin{definition}[Symbol]
+$\{A, B\} = \sum [V_i, V_{i+1}]$ along $\gamma(A, B)$.
+\end{definition}
+
+\begin{theorem}[Manin-Drinfeld Relations]
+\begin{enumerate}
+    \item $\{A, B\} + \{B, C\} = \{A, C\}$.
+    \item $\{A, A\} = 0$.
+    \item $\{A, B\} + \{B, A\} = 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Dynamics as Geodesic Flow}
+\begin{itemize}
+    \item \textbf{Euler Cycle:} Traces geodesics in $\mathcal{T}$.
+    \item \textbf{Resonance:} Closed geodesics modulo congruence subgroups.
+    \item \textbf{Height:} Asymptotic geodesic length.
+\end{itemize}
+
+\section{Computational Validation}
+Algorithm recursively constructs geodesics and computes length via cross-numerators. See Appendix.
+
+
+
+
+
+
+% =========================================================
+% BLOCK: Triadic Rational Dynamics and Quadratic Irrationals
+% =========================================================
+
+\part{Triadic Rational Dynamics and Convergence}
+
+\section{Introduction}
+We analyze discrete dynamical systems on unreduced integer pairs that converge to quadratic irrational attractors. By rejecting GCD reduction and operating via mediant addition and reciprocal swaps, we construct triadic cycles exhibiting stable oscillatory convergence.
+
+\begin{axiom}[Mask Postulate]
+Irrational constants are not ontological primitives but phenomenological masks—statistical artifacts of high-frequency rational oscillation. Limits are low-resolution observations of this mechanism.
+\end{axiom}
+
+\section{Unreduced Pairs and Mediant Ordering}
+
+\begin{definition}[Explicit Rational Pair]
+An ordered pair $(p, q) \in \mathbb{Z} \times \mathbb{Z}_{>0}$ representing $p/q$ without coprimality assumption.
+\end{definition}
+
+\begin{definition}[Mediant Addition]
+For $a=(p_a, q_a)$ and $b=(p_b, q_b)$:
+\[ a \oplus b := (p_a + p_b,\ q_a + q_b). \]
+\end{definition}
+
+\begin{definition}[Width]
+For $a < b$, $W(a, b) = \frac{\Delta(a, b)}{q_a q_b}$, where $\Delta(a,b) = p_b q_a - p_a q_b$.
+\end{definition}
+
+\section{The Triadic Rational Process}
+
+\subsection{Update Cycle}
+For initial pair $(p_0, q_0)$, define $(p_{n+1}, q_{n+1})$ by phase $n \pmod 3$:
+\begin{enumerate}
+    \item \textbf{Phase 0 (Emission):} $(p, q) \to (p+q, p)$.
+    \item \textbf{Phase 1 (Memory):} $(p, q) \to (p+q, p)$.
+    \item \textbf{Phase 2 (Return):} $(p, q) \to (q, p)$.
+\end{enumerate}
+
+\subsection{Matrix Representation}
+\begin{lemma}
+One full cycle transforms the state by $M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}$.
+\end{lemma}
+\begin{proof}
+$(p,q) \xrightarrow{P0} (p+q, p) \xrightarrow{P1} (2p+q, p+q) \xrightarrow{P2} (p+q, 2p+q)$.
+\[ \begin{pmatrix} p_{n+3} \\ q_{n+3} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} p_n \\ q_n \end{pmatrix}. \]
+\end{proof}
+
+\section{Spectral Analysis and Convergence}
+
+\subsection{Eigenvalues}
+$M$ has eigenvalues $\lambda = 1 \pm \sqrt{2}$. Dominant $\lambda_1 = 1+\sqrt{2}$ corresponds to eigenvector $(1, \sqrt{2})^T$.
+
+\subsection{Alternating Limits}
+\begin{theorem}
+The sequence oscillates between three limits:
+\begin{enumerate}
+    \item $R_{3k} \to 1/\sqrt{2}$
+    \item $R_{3k+1} \to 1+\sqrt{2}$
+    \item $R_{3k+2} \to \sqrt{2}$
+\end{enumerate}
+\end{theorem}
+The irrational $\sqrt{2}$ emerges as the stable attractor of Phase 2.
+
+\section{Constructive Proofs for Quadratic Irrationals}
+
+We construct triadic systems converging to specific quadratic irrationals by mapping continued fraction coefficients to operator sequences.
+
+\subsection{Square Root of 2 ($\sqrt{2}$)}
+\begin{itemize}
+    \item \textbf{Matrix:} $M_{\sqrt{2}} = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}$.
+    \item \textbf{Operators:} Aggregate ($\eta$) $\cdot$ Linear ($\lambda$).
+    \item \textbf{Limit:} Eigenvector ratio $\sqrt{2}$.
+\end{itemize}
+
+\subsection{Square Root of 3 ($\sqrt{3}$)}
+\begin{itemize}
+    \item \textbf{Matrix:} $M_{\sqrt{3}} = \begin{pmatrix} 2 & 3 \\ 1 & 2 \end{pmatrix}$.
+    \item \textbf{Operators:} $\eta \cdot \eta \cdot \lambda$.
+    \item \textbf{Limit:} Eigenvector ratio $\sqrt{3}$.
+\end{itemize}
+
+\subsection{Square Root of 5 ($\sqrt{5}$)}
+\begin{itemize}
+    \item \textbf{Matrix:} $M_{\sqrt{5}} = \begin{pmatrix} 9 & 20 \\ 4 & 9 \end{pmatrix}$ (Pell solution $x=9, y=4$).
+    \item \textbf{Operators:} $\lambda^2 \cdot \psi \cdot \lambda^4 \cdot \psi \cdot \lambda^2$.
+    \item \textbf{Limit:} Eigenvector ratio $\sqrt{5}$.
+\end{itemize}
+
+\section{Structural Entropy}
+\begin{theorem}
+Structural entropy $H(k) = \log_2(q_k)$ grows linearly with the number of cycles, linking information density to numerical precision.
+\end{theorem}
+
+
+
+
+
+
+
+% =========================================================
+% BLOCK: Gravitation and Field Constraint
+% =========================================================
+
+\part{Gravitation and Field Constraint}
+
+\section{Algebraic Substrate}
+
+\subsection{Explicit Rational Pairs and Unreduced Algebra}
+We formalize the core assumption of RigbySpace: physical state is encoded in unreduced integer pairs, preserving historical information lost in standard quotient field arithmetic.
+
+\begin{axiom}[Structural Integrity]
+Syntactic structure of integer pairs is conserved. No reduction by common divisors is permitted.
+\end{axiom}
+
+\begin{definition}[Explicit Rational Pair (ERP)]
+A valid physical state is a tuple $(n, d) \in \mathbb{Z}^2$ with $d \neq 0$.
+\[
+S_L = \{(n, d) \in \mathbb{Z}^2 \mid d \neq 0\}.
+\]
+\end{definition}
+
+\begin{axiom}[Structural Equality]
+$(n_a, d_a) = (n_b, d_b) \iff n_a = n_b \land d_a = d_b$.
+\end{axiom}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[thin, gray!20] (0,0) grid (6,6);
+    \draw[->, thick] (0,0) -- (6.5,0) node[right] {$n$};
+    \draw[->, thick] (0,0) -- (0,6.5) node[above] {$d$};
+    \draw[dashed, gray!50] (0,0) -- (3,6);
+    \filldraw[blue!70!black] (1,2) circle (3pt) node[left=3pt, black] {$(1,2)$};
+    \filldraw[red!70!black] (2,4) circle (4pt) node[right=4pt, black] {$(2,4)$};
+    \node[draw, fill=white, font=\footnotesize, align=center] at (3.5,1) {Distinct physical configurations};
+\end{tikzpicture}
+\caption{Distinct physical states on a single rational ray.}
+\end{figure}
+
+\subsection{Dual Arithmetic: Interaction vs. Propagation}
+The system defines two arithmetic modes corresponding to massive interaction and massless propagation.
+
+\begin{definition}[Standard Addition (Massive)]
+For $A=(n_a, d_a)$ and $B=(n_b, d_b)$:
+\[
+A \boxplus B := (n_a d_b + n_b d_a,\ d_a d_b).
+\]
+This models inertial coupling and structural entropy growth.
+\end{definition}
+
+\begin{definition}[Mediant Addition (Propagation)]
+For $A=(n_a, d_a)$ and $B=(n_b, d_b)$:
+\[
+A \oplus B := (n_a + n_b,\ d_a + d_b).
+\]
+This models topological traversal (null geodesics) without entropy inflation.
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.2, every node/.style={scale=0.8}]
+    \node (root) at (0,0) {$\frac{1}{2}$};
+    \node (L1) at (-2,-1) {$\frac{1}{3}$};
+    \node (R1) at (2,-1) {$\frac{2}{3}$};
+    \draw (root) -- (L1); \draw (root) -- (R1);
+    \node[above=0.3cm of root, font=\footnotesize\itshape] {Mediant Propagation Tree};
+\end{tikzpicture}
+\caption{Mediant propagation structure.}
+\end{figure}
+
+\section{Vacuum Logic and Singularity Resolution}
+
+\subsection{Constraint Vacuum}
+\begin{definition}[Constraint Vacuum]
+A state $(n, 0)$ with $n \neq 0$ is a Constraint Vacuum. It represents suspended inertia with preserved magnitude history.
+\end{definition}
+
+\subsection{Resolution Mechanism}
+\begin{definition}[Resolution via $\psi$]
+Coupling a valid state $A=(n_a, d_a)$ with a vacuum $B=(n_b, 0)$ triggers the Transformative Reciprocal:
+\[
+\psi((n_a, d_a), (n_b, 0)) = ((0, n_a), (d_a, n_b)).
+\]
+This transforms suspended history into metric basis and generates a numerical zero.
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, auto, >=Stealth]
+    \node (entry) [draw, rounded corners, fill=gray!5] {$[(n_a, d_a), (n_b, 0)]$};
+    \node (op) [draw, circle, below=of entry, fill=blue!10] {$\psi$};
+    \node (out1) [draw, below left=1.0cm and 0.5cm of op] {$(0, n_a)$};
+    \node (out2) [draw, below right=1.0cm and 0.5cm of op] {$(d_a, n_b)$};
+    \draw[->, thick] (entry) -- (op);
+    \draw[->, thick] (op) -| (out1);
+    \draw[->, thick] (op) -| (out2);
+\end{tikzpicture}
+\caption{Singularity resolution via $\psi$.}
+\end{figure}
+
+\section{Emergence of Gravitation}
+
+\subsection{Ontological Mapping}
+We map General Relativity primitives to Rigbyspace structures.
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lp{0.6\textwidth}@{}}
+\toprule
+\textbf{GR Primitive} & \textbf{Rigbyspace Formalism} \\
+\midrule
+Stress-Energy ($T_{\mu\nu}$) & Structural Entropy $S(s) = \rho(d)$ (Historical complexity). \\
+Einstein Tensor ($G_{\mu\nu}$) & Viscosity Sum $D(N)$ (Aggregate cycle tension). \\
+Spacetime Metric ($g_{\mu\nu}$) & Metric Denominator $\Delta_{\text{boost}}$ (Lorentz integer basis). \\
+Cosmological Const. ($\Lambda$) & Mass-Gap (Minimal non-zero inertial mass $d=1$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Field Constraint}
+Gravity emerges as a necessary balance between informational complexity growth and trajectory torsion.
+
+\begin{lemma}[Complexity Growth]
+\begin{enumerate}
+    \item \textbf{Mediant ($\oplus$):} Logarithmic rank growth ($\rho(d_{t+1}) \approx \rho(d_t)$).
+    \item \textbf{Standard ($\boxplus$):} Linear rank growth ($\rho(d_{t+1}) \approx \rho(d_t) + \rho(d_{\text{other}})$).
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (6,0) node[right] {$t$};
+    \draw[->] (0,0) -- (0,4) node[above] {$S(s)$};
+    \draw[thick, blue] (0,0) -- (5,3.5) node[right, font=\tiny] {Standard};
+    \draw[thick, red, domain=0.1:5.5, samples=100] plot (\x, {ln(\x+1)}) node[right, font=\tiny] {Mediant};
+\end{tikzpicture}
+\caption{Entropy growth regimes.}
+\end{figure}
+
+\begin{theorem}[Rigbyspace Field Constraint]
+For a stable interacting system, aggregate structural tension (curvature) is proportional to generated structural entropy (information):
+\[
+D(N) \propto \Delta S_{\text{total}}.
+\]
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.4, >=Stealth]
+    \coordinate (A) at (0.5,0.5);
+    \coordinate (D) at (6.5,3.2);
+    \draw[step=1cm, gray!10, very thin] (-0.5,-0.5) grid (7,4);
+    \draw[->, gray!80] (-0.2,0) -- (7,0);
+    \draw[->, gray!80] (0,-0.2) -- (0,4);
+    \draw[dashed, gray!60, line width=1pt] (A) -- (6.5,1.8);
+    \draw[ultra thick, blue!80!black] (A) .. controls (1.5,3.0) .. (6.5,3.2);
+    \node[draw=blue!20, fill=blue!5, rounded corners, font=\scriptsize, align=center] at (3.5,-0.8) {Path torsion mandated by historical complexity.};
+\end{tikzpicture}
+\caption{Field Constraint as path deviation.}
+\end{figure}
+
+% =========================================================
+% BLOCK: RigbySpace Wave Mechanics (Schrodinger Constraint)
+% =========================================================
+
+\part{Rigbyspace Wave Mechanics: Discrete Schrödinger Constraint}
+
+\section{Foundational Principles}
+
+The derivation of the Schrödinger constraint is based on the rejection of the continuum hypothesis and the adoption of the integer state machine as the ontological primitive.
+
+\begin{postulate}[Structural Integrity]
+Physical states are unreduced integer tuples. Components encode causal history; no simplification is permitted.
+\end{postulate}
+
+\begin{postulate}[Mass-Gap Principle]
+Minimal structural energy is defined by $d=1$, ensuring a discrete and bounded spectrum.
+\end{postulate}
+
+\begin{axiom}[Deterministic Evolution]
+State transitions are governed by deterministic, integer-only operators. Apparent probability arises from projecting high-frequency cycles onto lower-resolution observables.
+\end{axiom}
+
+\section{Ontological Mapping of Quantum Primitives}
+
+We establish a bijection between continuum quantum primitives and discrete Rigbyspace structures.
+
+\subsection{Wavefunction as Barycentric Structure}
+\begin{definition}[Barycentric Structure]
+An ordered triple $B = (\Sigma_E, \Sigma_M, \Sigma_R)$ representing the Triadic Cycle phases: Emission, Memory, and Return. The "wavefunction" is the stable limit cycle attractor of the local integer states.
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2.5cm, >=Stealth, thick]
+    \node (E) [circle, draw=blue!80, fill=blue!5, minimum size=1.2cm] {$\Sigma_E$};
+    \node (M) [circle, draw=blue!80, fill=blue!5, minimum size=1.2cm, below right=of E] {$\Sigma_M$};
+    \node (R) [circle, draw=blue!80, fill=blue!5, minimum size=1.2cm, below left=of E] {$\Sigma_R$};
+    
+    \draw[->, blue!80!black] (E) to [bend left=30] node[midway, right, font=\tiny] {Interacting} (M);
+    \draw[->, blue!80!black] (M) to [bend left=30] node[midway, below, font=\tiny] {Propagating} (R);
+    \draw[->, blue!80!black] (R) to [bend left=30] node[midway, left, font=\tiny] {Restoring} (E);
+\end{tikzpicture}
+\caption{The Barycentric Structure cycle.}
+\end{figure}
+
+\subsection{Time Evolution as Resolution Frequency}
+\begin{definition}[Reciprocal Resolution Frequency $\omega_\lambda$]
+The integer count of vacuum generator applications required to resolve suspensions arising during one complete Matter cycle.
+\end{definition}
+
+\textit{Mapping:} $\psi$ (Transformative Reciprocal) replaces $i$; $\omega_\lambda$ replaces complex frequency.
+
+\subsection{Laplacian as Projective Curvature}
+\begin{definition}[Projective Curvature $\kappa(P)$]
+For a projective state $P=(X,Y,Z)$ evolving to $P'$, the deviation from linear propagation is:
+\[ \kappa(P) := X' - 2X. \]
+\end{definition}
+
+\section{Derivation of the Iso-Tension Constraint}
+
+\subsection{Principle of Balance}
+Stability requires balancing spatial tension (Matter Generators) and reciprocal tension (Vacuum Generators).
+
+\begin{itemize}
+    \item \textbf{Spatial Tension ($\tau_{\text{space}}$):} Proportional to $\kappa(P)$ (Potential).
+    \item \textbf{Reciprocal Tension ($\tau_{\text{time}}$):} Proportional to $\omega_\lambda$ (Kinetic/Frequency).
+\end{itemize}
+
+\begin{axiom}[Iso-Tension Balance]
+Net structural tension must vanish modulo the cycle capacity $N^2$:
+\[ \operatorname{rem}\left(\sum \tau_{\text{space}} + \sum \tau_{\text{time}},\ N^2\right) = 0. \]
+\end{axiom}
+
+\subsection{Discrete Schrödinger Constraint}
+\begin{theorem}[Rank Identity]
+A barycentric wave structure is stable (forms a bound state) if and only if the discrete ranks of temporal resolution and spatial curvature satisfy:
+\[ \rho(\kappa(P)) - 1 \le \rho(\omega_\lambda) \le \rho(\kappa(P)) + 1. \]
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (6,0) node[right, font=\tiny] {$R_\kappa$};
+    \draw[->] (0,0) -- (0,6) node[above, font=\tiny] {$R_\omega$};
+    \fill[green!10] (0,0) -- (5,6) -- (6,6) -- (6,5) -- cycle;
+    \draw[dashed, gray] (0,0) -- (6,6) node[pos=0.8, sloped, above, font=\tiny] {Ideal: $R_\kappa = R_\omega$};
+    \draw[red!40, thin] (0,1) -- (5,6);
+    \draw[red!40, thin] (1,0) -- (6,5);
+    \node at (3,3.5) [font=\tiny, rotate=45] {Stability Zone ($\pm 1$)};
+    \node at (1,4) [font=\tiny, color=red] {Delocalization};
+    \node at (4.5,1.5) [font=\tiny, color=red] {Collapse};
+\end{tikzpicture}
+\caption{Stability zone for Discrete Eigenstates.}
+\end{figure}
+
+\begin{proof}
+\begin{enumerate}
+    \item \textbf{Spatial Growth:} Curvature magnitude $N_\kappa$ has rank $R_\kappa = \rho(N_\kappa)$.
+    \item \textbf{Temporal Response:} Vacuum restoration is linear ($k \approx N_\kappa$). Frequency rank $R_\omega = \rho(k) \approx R_\kappa$.
+    \item \textbf{Stability:} $R_\kappa > R_\omega \implies$ collapse; $R_\omega > R_\kappa \implies$ delocalization. Stability requires $R_\kappa \approx R_\omega$ ($\pm 1$).
+\end{enumerate}
+\end{proof}
+
+\section{The Lamb Shift as Residual Torsion}
+
+\begin{theorem}[Residual Torsion]
+Non-zero net tension modulo $N^2$ (residual torsion $\Delta_\lambda$) lengthens the cycle period $T$, causing a deterministic energy shift:
+\[ \Delta E_{\text{Lamb}} \propto \frac{\Delta_\lambda}{T}. \]
+\end{theorem}
+
+\subsection{Structural Origin}
+States with identical rank but distinct curvature distributions generate different integer remainders $\Delta_\lambda$.
+\begin{equation}
+\Delta\lambda := \operatorname{rem}\!\left(\sum \kappa_i,\; N^2\right).
+\end{equation}
+Spherically symmetric cycles accumulate remainders coherently; transverse cycles suppress them.
+
+\subsection{Discrete Shift}
+The frequency shift between states with differing $\Delta_\lambda$ is rational and deterministic:
+\begin{equation}
+\Delta\nu = \frac{1}{T} - \frac{1}{T + \Delta\lambda}.
+\end{equation}
+This arises solely from arithmetic non-closure, without stochastic fluctuations.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.7, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}]
+    \draw[step=1, gray!10, thin] (-4,-4) grid (4,4);
+    \draw[->, gray] (-4.5,0) -- (4.5,0) node[right, font=\tiny] {$X_n$};
+    \draw[->, gray] (0,-4.5) -- (0,4.5) node[above, font=\tiny] {$Y_n$};
+    \draw[thick, blue, postaction={decorate}] (3,0) .. controls (3,3) and (1,3) .. (0,2)
+                                              .. controls (-1,1) and (-3,1) .. (-3,0)
+                                              .. controls (-3,-3) and (-1,-3) .. (0,-2)
+                                              .. controls (1,-1) and (3,-1) .. (3,0);
+    \foreach \p in {(3,0), (0,2), (-3,0), (0,-2)} \filldraw[blue!60!black] \p circle (2.5pt);
+    \node at (2,2) [font=\tiny, blue] {Attractor $\mathcal{A}$};
+    \node at (-2,-2) [font=\tiny, red] {Residual Drift $\Delta_\lambda$};
+    \draw[->, red, dashed] (0,-2) -- (0.5,-2.5);
+\end{tikzpicture}
+\caption{Phase-Space Plot of Discrete Eigenstate showing residual drift.}
+\end{figure}
+
+\section{Computational Verification Protocol}
+
+\subsection{Protocol Execution}
+Objective: Verify rank equality from magnitude balance.
+\begin{enumerate}
+    \item Initialize $P_0$, evolve to $P_1$ via Matter Generator.
+    \item Compute $\kappa = P_1.X - 2P_0.X$ and $R_\kappa$.
+    \item Simulate vacuum response $\lambda$ to balance $\kappa$; count steps $\omega$.
+    \item Verify $|R_\kappa - R_\omega| \le 1$.
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.2cm, auto, >=Stealth, font=\tiny]
+    \node (P0) [draw, fill=gray!5] {State $P_0$};
+    \node (Mat) [draw, fill=blue!5, below=of P0] {Matter Gen. $B$};
+    \node (P1) [draw, fill=gray!5, below=of Mat] {State $P_1$};
+    \node (Kap) [draw, diamond, fill=yellow!10, below=of P1] {Curvature $\kappa$};
+    \node (Vac) [draw, fill=red!5, right=2cm of Kap] {Vac. Gen. $\lambda \times \omega$};
+    \node (Check) [draw, rounded corners, below=of Kap] {Rank Equality?};
+    \draw[->] (P0) -- (Mat); \draw[->] (Mat) -- (P1);
+    \draw[->] (P1) -- (Kap); \draw[->] (Kap) -- (Vac) node[midway, above] {Balance};
+    \draw[->] (Vac) |- (Check); \draw[->] (Kap) -- (Check);
+\end{tikzpicture}
+\caption{Verification algorithm flow.}
+\end{figure}
+
+% =========================================================
+% BLOCK: Rigbyspace Quantum Mechanics (Dirac Constraint)
+% =========================================================
+
+\part{Rigbyspace Quantum Mechanics: Dirac Constraint}
+
+\section{Foundational Principles}
+
+The derivation of the Dirac constraint rests on information preservation and the discrete nature of mass.
+
+\begin{postulate}[Structural Integrity]
+States are unreduced integer tuples. Components encode causal history; information is conserved (unitarity).
+\end{postulate}
+
+\begin{postulate}[Relativistic Rationality]
+Boosts are governed by Rational Lorentz Transformations on integer pairs, preserving discrete intervals without irrational factors.
+\end{postulate}
+
+\begin{postulate}[Mass-Gap Principle]
+Massive states require $m_L \ge 1$ ($d \ge 1$). Massless states are Constraint Vacuums with zero denominator.
+\end{postulate}
+
+\subsection{Necessity of First-Order Evolution}
+
+Second-order evolution acting on non-linear Matter Generators causes geometric rank explosion (Complexity Wall). Stable matter must evolve via first-order mechanisms to linearize complexity growth.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (0,0) -- (6,0) node[right, font=\footnotesize] {$t$};
+    \draw[->] (0,0) -- (0,5) node[above, font=\footnotesize] {$\rho(d)$};
+    \draw[thick, blue] (0,0) -- (5.5,1.5) node[right, font=\footnotesize] {First-Order (Stable)};
+    \draw[thick, red, domain=0:1.7] plot (\x, {\x^3}) node[above, font=\footnotesize] {Complexity Wall (Divergent)};
+    \node at (3,4) [draw, dashed, font=\footnotesize, align=center, fill=white] {Second-Order Evolution \\ induces Rank Explosion};
+\end{tikzpicture}
+\caption{The Complexity Wall and First-Order Necessity.}
+\end{figure}
+
+\section{Core Lemmas of Chiral Dynamics}
+
+\subsection{Chirality as Structural Tension}
+\begin{lemma}[Antisymmetric Chirality]
+Structural Tension (cross-determinant) defines orientation. It is antisymmetric under time-reversal/permutation: $X_t Z_{t+1} - X_{t+1} Z_t = -(X_{t+1} Z_t - X_t Z_{t+1})$. Positive tension is Right-Handed; negative is Left-Handed.
+\end{lemma}
+
+\subsection{First-Order Automorphisms}
+\begin{lemma}[Single-Step Automorphism]
+Stable, non-divergent evolution requires a single-step update map acting on the current state configuration.
+\end{lemma}
+
+\subsection{Symplectic Twist}
+\begin{lemma}[Symplectic Nature of $\psi$]
+The Transformative Reciprocal $\psi$ acts as the discrete square root of identity in phase evolution. $\psi^2$ is a permutation (swap/-1); $\psi^4$ is identity. It provides the structural role of $i$.
+\end{lemma}
+
+\section{Ontological Mapping}
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lp{0.6\textwidth}@{}}
+\toprule
+\textbf{Dirac Primitive} & \textbf{Rigbyspace Formalism} \\
+\midrule
+Dirac Spinor ($\Psi$) & Coupled State (pair of ERPs in $S_L$) tracking distinct phases of a shared barycentric cycle. \\
+Gamma Matrices ($\gamma^\mu$) & Modular Group Generators (Aggregate/Reciprocal) maintaining chiral symmetry. \\
+Mass Term ($m$) & Mass-Gap ($m_L \ge 1$); Structural Entropy coupling forward/backward channels. \\
+First-Order Evolution & Single-step resolution via $\psi$ to prevent rank divergence. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Derivation of the Dirac Constraint}
+
+\subsection{Precondition of Mass}
+\begin{theorem}[Instability of Massless Interaction]
+Matter Generators require non-zero projective components ($m_L \ge 1$) to produce stable self-interacting cycles. Purely massless states cannot form fermions.
+\end{theorem}
+
+\subsection{First-Order Integrity Requirement}
+\begin{theorem}[Discrete Dirac Constraint]
+For a stable massive particle (Coupled State), the rate of component swapping (Symplectic Flux via $\psi$) must exactly balance the rate of structural rank generation (Structural Torque via Matter Generators).
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=stealth, node distance=2.5cm]
+    \node (s1) [draw, rectangle, rounded corners, thick, align=center, minimum width=2.5cm, fill=white] {Channel A \\ $(n_A, d_A)$};
+    \node (s2) [draw, rectangle, rounded corners, thick, align=center, minimum width=2.5cm, fill=white, right=of s1] {Channel B \\ $(n_B, d_B)$};
+    \node (twist) [circle, draw, thick, fill=blue!10, inner sep=5pt, below=1.5cm of $(s1.south)!0.5!(s2.south)$] {$\psi$};
+    \node (s1_next) [draw, rectangle, dashed, align=center, below=of s1] {$(d_B, n_A)$};
+    \node (s2_next) [draw, rectangle, dashed, align=center, below=of s2] {$(d_A, n_B)$};
+    \draw [->, thick] (s1) -- (twist); \draw [->, thick] (s2) -- (twist);
+    \draw [->, thick] (twist) -- (s1_next) node [midway, left, font=\tiny] {Symplectic Flux};
+    \draw [->, thick] (twist) -- (s2_next) node [midway, right, font=\tiny] {Structural Torque};
+    \draw [<->, bend left=45, thick, gray] (s1) to node [above, black, font=\footnotesize] {Chiral Symmetry: $\tau_A + \tau_B = 0$} (s2);
+\end{tikzpicture}
+\caption{Coupled Dirac Chiral Transition.}
+\end{figure}
+
+\begin{proof}
+Massive particles generate Structural Torque (tension) via Matter Generators. Accumulation in a single channel causes rank divergence. Stability requires symmetric distribution across coupled channels. $\psi$ inverts orientation, ensuring $\tau_A + \tau_B = 0$ (Chiral Symmetry). The Dirac Constraint is the balance: Symplectic Flux = Structural Torque.
+\end{proof}
+
+\section{Equivalence Classes and Observables}
+
+\begin{definition}[Dirac Equivalence Class]
+Evolutions sharing identical Chiral Invariance ($\tau_A(t) + \tau_B(t) = 0$).
+\end{definition}
+
+\subsection{Operational Spin}
+\begin{definition}[Spin State]
+Defined by the sign of structural tension in the reference channel. Positive = Spin-Up; Negative = Spin-Down.
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.2, >=Stealth]
+    \coordinate (A) at (-1.5,0); \coordinate (B) at (1.5,0);
+    \fill (A) circle (2pt) node[left] {Ch. A}; \fill (B) circle (2pt) node[right] {Ch. B};
+    \draw[thick, blue!80, ->] (A) arc (180:0:1.5) node[midway, above] {$\tau > 0$ (Spin Up)};
+    \draw[thick, red!80, ->] (B) arc (0:-180:1.5) node[midway, below] {$\tau < 0$ (Spin Down)};
+    \node at (0,0) [font=\footnotesize, draw, fill=gray!5] {Chiral Orientation};
+\end{tikzpicture}
+\caption{Spin as chiral sign of tension.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8, font=\tiny]
+    \node (R) at (0,0) {$\frac{1}{1}$};
+    \node (L1) at (-2,-1) {$\frac{1}{2}$}; \node (R1) at (2,-1) {$\frac{2}{1}$};
+    \node (L2) at (-3,-2) {$\frac{1}{3}$}; \node (L3) at (-1,-2) {$\frac{2}{3}$};
+    \draw (R) -- (L1); \draw (R) -- (R1); \draw (L1) -- (L2); \draw (L1) -- (L3);
+    \draw[ultra thick, blue!60!black, ->, decoration={markings, mark=at position 0.5 with {\arrow{>}}}, postaction={decorate}] 
+        (L2) .. controls (-2,-1.5) .. (L1) .. controls (-1,-0.5) .. (R);
+    \node at (0,-3) [font=\footnotesize, align=center] {Phase-Space path through Mediant Tree.};
+\end{tikzpicture}
+\caption{Phase-Space path.}
+\end{figure}
+
+% =========================================================
+% BLOCK: Rigbyspace Electrodynamics (Maxwellian Constraints)
+% =========================================================
+
+\part{Rigbyspace Electrodynamics: Maxwellian Constraints}
+
+\section{Foundational Principles}
+
+The derivation of Maxwell's equations relies on specific Rigbyspace axioms regarding vacuum and stability.
+
+\begin{postulate}[Structural Integrity]
+Unreduced integer components $(n,d)$ are preserved. $d$ encodes causal history.
+\end{postulate}
+
+\begin{postulate}[Nature of Vacuum]
+Vacuum is the set of Constraint Vacua $V_c = \{(n,0) \mid n \neq 0\}$. These possess preserved magnitude but zero inertial mass.
+\end{postulate}
+
+\begin{axiom}[Non-Event Transition]
+Propagation through vacuum occurs without accumulating structural history ($d=0$), rendering motion causal but without physical duration.
+\end{axiom}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=0.9]
+    \draw[->, gray!60] (-0.5,0) -- (5.5,0) node[right, black] {$n$ (Magnitude)};
+    \draw[->, gray!60] (0,-0.5) -- (0,4.5) node[above, black] {$d$ (Inertial Mass)};
+    \draw[blue, ultra thick] (0,0) -- (5,0) node[midway, below=3pt, font=\small] {Constraint Vacua $V_c$};
+    \foreach \x in {1,2,3,4,5} \fill[blue] (\x,0) circle (2pt);
+    \fill[red!70!black] (3,3) circle (3pt) node[above right] {Matter State $(n,d)$};
+    \draw[dashed, gray] (3,0) -- (3,3) -- (0,3);
+    \fill[gray, opacity=0.1] (0.1,0.1) rectangle (5,4);
+    \node[font=\footnotesize, gray!70] at (4,3.5) {$\rho(d) > 0$};
+  \end{tikzpicture}
+  \caption{State space mapping of matter vs vacuum states.}
+\end{figure}
+
+\begin{postulate}[Electromagnetic Stability]
+Stable electromagnetic phenomena must correspond to stable, closed, and null-homologous cycles in state space.
+\end{postulate}
+
+\section{Ontological Mapping}
+
+\begin{definition}[Electric Field as Longitudinal Tension]
+$E \equiv \tau_L$. Structural tension along the primary evolution direction (displacement/magnitude change).
+\end{definition}
+
+\begin{definition}[Magnetic Field as Transverse Tension]
+$B \equiv \tau_T$. Structural tension induced orthogonally in a coupled channel by $\psi$ (torsion).
+\end{definition}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.2]
+    \draw[->, gray!50, dashed] (0,0) -- (4,0) node[right] {Time $t$};
+    \draw[->, blue, very thick] (1,0) -- (3,0) node[midway, below] {$E \equiv \tau_L$};
+    \draw[->, red, very thick] (3,0) -- (3,1.5) node[midway, right] {$B \equiv \tau_T$};
+    \draw[->, purple, thick] (1,0) -- (3,1.5) node[midway, above left, font=\footnotesize] {Total $\tau$};
+    \fill (1,0) circle (1.5pt) node[below left] {$s_t$};
+    \fill (3,0) circle (1.5pt) node[below right] {$s_{t+1}$};
+  \end{tikzpicture}
+  \caption{Decomposition of structural tension.}
+\end{figure}
+
+\begin{definition}[Charge as Magnitude Source]
+$q \equiv n$. A state with $n \neq 0$ is a source of structural entropy and tension.
+\end{definition}
+
+\begin{definition}[Current as Mediant Flow]
+$J \equiv$ Mediant Geodesic Flow. Deterministic transport of magnitude $n$ via $\oplus$ (charge propagation without massive interaction).
+\end{definition}
+
+\section{Derivation of Maxwellian Constraints}
+
+\subsection{Gauss's Law (Source Constraint)}
+\begin{theorem}[Gauss's Law for Electricity]
+Total flux of Longitudinal Tension $\tau_L$ is proportional to enclosed Magnitude Source $n$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+    \item Interaction with $n \neq 0$ increases structural entropy $\rho(d)$.
+    \item By the Field Constraint, entropy increase induces structural tension $\tau$.
+    \item Total tension flux measures the system's dynamic response to information creation sourced by $n$.
+    \item Regions with $\sum n = 0$ cannot sustain net flux without violating causality.
+\end{enumerate}
+\end{proof}
+
+\subsection{Gauss's Law for Magnetism (Closure Constraint)}
+\begin{theorem}[Gauss's Law for Magnetism]
+Total flux of Transverse Tension $\tau_T$ through a closed surface is zero.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+    \item $\psi$ induces antisymmetric tension in coupled channels: $\tau_A(t) = -\tau_B(t)$.
+    \item Stable fields correspond to null-homologous cycles.
+    \item Sum of antisymmetric tensions over any cycle vanishes: $\sum (\tau_A + \tau_B) = 0$.
+    \item Therefore, no net source of transverse tension (magnetic monopoles) exists.
+\end{enumerate}
+\end{proof}
+
+\subsection{Coupling Constraints (Induction)}
+\begin{theorem}[Coupling Identities]
+$\Delta \tau_T$ induces rotational $\tau_L$ (Faraday); $\Delta \tau_L$ induces rotational $\tau_T$ (Ampere-Maxwell).
+\end{theorem}
+\begin{proof}
+Consider coupled state $((n_A, d_A), (n_B, d_B))$ transforming to $((d_B, n_A), (d_A, n_B))$ via $\psi$.
+\begin{enumerate}
+    \item \textbf{Faraday:} Changing $d_B$ (magnetic channel) alters $n_A$ in the next step. $\Delta n_A$ constitutes longitudinal tension (Electric Field).
+    \item \textbf{Ampere-Maxwell:} Changing $n_A$ (electric channel/current) alters $d_B$ in the next step. $\Delta d_B$ constitutes transverse tension (Magnetic Field).
+\end{enumerate}
+Symmetric induction ensures phase-locking required for interval invariance.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth, box/.style={draw, minimum width=2.2cm, minimum height=0.8cm, align=center, font=\small}]
+    \node[box] (A) at (0,1.5) {Ch. A\\$(n_A, d_A)$};
+    \node[box] (B) at (0,0) {Ch. B\\$(n_B, d_B)$};
+    \node[circle, draw, fill=gray!10] (psi) at (3,0.75) {$\psi$};
+    \node[box] (An) at (6,1.5) {Ch. A'\\$(d_B, n_A)$};
+    \node[box] (Bn) at (6,0) {Ch. B'\\$(d_A, n_B)$};
+    \draw[->, thick, blue] (A.east) -- (psi); \draw[->, thick, blue] (B.east) -- (psi);
+    \draw[->, thick, red] (psi) -- (An.west); \draw[->, thick, red] (psi) -- (Bn.west);
+  \end{tikzpicture}
+  \caption{Component exchange via $\psi$.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=stealth]
+    \draw[->, thick] (0,0) -- (6,0) node[right] {$J$}; \draw[->, thick] (0,-1) -- (0,3.5);
+    \foreach \x in {1, 3, 5} { \draw[->, blue, thick] (\x, 0) -- (\x, 2) node[above] {$\tau_E$}; }
+    \foreach \x in {1, 3, 5} { \draw[->, red, thick] (\x, 0) -- (\x-0.5, -0.866) node[below] {$\tau_B$}; }
+    \node at (3, 3.0) [text width=8cm, align=center, font=\footnotesize] {Longitudinal ($\tau_E$) and transverse ($\tau_B$) tensions coupled via $\psi$ ensure zero net drift.};
+\end{tikzpicture}
+\caption{Discrete Electromagnetic Induction.}
+\end{figure}
+
+% =========================================================
+% BLOCK: Rational Special Relativity
+% =========================================================
+
+\part{Rational Special Relativity}
+
+\section{Introduction}
+We formulate Special Relativity over the rationals $\mathbb{Q}$ to resolve conflict between continuum $\gamma$ and discrete arithmetic. Using unreduced states, we construct a "perfect integrator" preserving $s^2 = t^2 - x^2$ via exact integer identity, eliminating drift.
+
+\section{Rational Lorentz Boost}
+
+\subsection{Event Vector}
+\begin{definition}[Rational Event]
+$E = \begin{pmatrix} (n_t, d_t) \\ (n_x, d_x) \end{pmatrix}$.
+\end{definition}
+
+\subsection{Hyperbolic Parametrization}
+Using $u = \tanh(\phi/2) = n_u/d_u$, we define integer boost components:
+\begin{align}
+\alpha &= d_u^2 + n_u^2 \quad \text{(cosh term)} \\
+\beta &= 2n_u d_u \quad \text{(sinh term)} \\
+\delta &= d_u^2 - n_u^2 \quad \text{(metric denominator)}
+\end{align}
+
+\subsection{Transformation}
+\begin{definition}[Boost Operator $A_Q$]
+\[ \begin{pmatrix} t' \\ x' \end{pmatrix} = \frac{1}{\delta} \begin{pmatrix} \alpha & \beta \\ \beta & \alpha \end{pmatrix} \begin{pmatrix} t \\ x \end{pmatrix}. \]
+For unreduced pairs, $1/\delta$ scales the denominator.
+\end{definition}
+
+\section{Proof of Interval Conservation}
+\begin{theorem}
+$s'^2 = s^2$.
+\end{theorem}
+\begin{proof}
+$s'^2 = \frac{1}{\delta^2} [(\alpha t + \beta x)^2 - (\beta t + \alpha x)^2] = \frac{1}{\delta^2} (\alpha^2 - \beta^2)(t^2 - x^2)$.
+Using $\alpha^2 - \beta^2 = (d_u^2 + n_u^2)^2 - (2n_u d_u)^2 = (d_u^2 - n_u^2)^2 = \delta^2$, we get $s'^2 = s^2$.
+\end{proof}
+
+\section{Light Speed Singularity}
+\begin{theorem}
+Boost is well-defined iff $\delta \neq 0$.
+\end{theorem}
+\begin{itemize}
+    \item \textbf{Subluminal ($n_u < d_u$):} $\delta > 0$. Valid.
+    \item \textbf{Luminal ($n_u = d_u$):} $\delta = 0$. Metric singularity (Vacuum Propagation).
+    \item \textbf{Superluminal ($n_u > d_u$):} $\delta < 0$. Arithmetic extension (reversed metric sign).
+\end{itemize}
+
+\section{Rational Velocity Addition}
+\begin{theorem}
+Composition of boosts $U_1, U_2$ yields $U_{\text{new}}$:
+\[ U_{\text{new}} = (n_1 d_2 + n_2 d_1,\ d_1 d_2 + n_1 n_2). \]
+\end{theorem}
+\begin{proof}
+From $\tanh(A+B)$ formula. Closed under integer arithmetic.
+\end{proof}
+
+\section{Computational Validation}
+Example: $u = 1/2$. $\alpha=5, \beta=4, \delta=3$. Boost matrix $\begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$.
+Event $(3,0) \to \frac{1}{3} \begin{pmatrix} 15 \\ 12 \end{pmatrix} = \begin{pmatrix} 5 \\ 4 \end{pmatrix}$.
+Interval: $3^2 - 0^2 = 9$. New: $5^2 - 4^2 = 25 - 16 = 9$. Exact conservation.
+
+% =========================================================
+% BLOCK: Rigby-Tate Correspondence via Structural Rank Complexity
+% =========================================================
+
+\part{Rigby-Tate Correspondence via Structural Rank Complexity}
+
+\section{Introduction: The Problem of Continuum Height Functions}
+
+In classical arithmetic geometry, the canonical height $\hat{h}(P)$ of a rational point $P$ on an elliptic curve measures its arithmetic complexity. The calculation of this height typically relies on real-valued functions and logarithmic approximations. This framework proposes a contrasting paradigm: a discrete, structural definition of complexity defined on unreduced integer pairs that provides a rigorous, integer-only measure.
+
+Our core philosophical stance, derived from the Axiom of Structural Integrity, posits that irrational constants are \textbf{phenomenological masks}—statistical artifacts of high-frequency rational oscillation. The mathematical limit is merely a low-resolution observation of this mechanism. The true physical value of a system is the active oscillating sequence of integer pairs.
+
+This section establishes a rigorous isomorphism between the time evolution of a rational dynamical system and the scalar multiplication operation on elliptic curves. We demonstrate that the linear growth of structural rank in the rational dynamical system provides a discrete analog for the canonical height on elliptic curves.
+
+\section{Glossary of Special Terms}
+
+\begin{definition}[Unreduced Rational Pair]
+An ordered pair $(n, d) \in \mathbb{Z} \times \mathbb{Z}_{\ne 0}$, representing the value $n/d$ without simplification.
+\end{definition}
+
+\begin{definition}[Structural Rank $\rho(n)$]
+For an integer $n \ne 0$, the unique integer $k$ satisfying $2^{k-1} < |n| < 2^k$. This is the discrete equivalent of $\lfloor \log_2 |n| \rfloor + 1$. For a pair $S = (n, d)$, the structural rank $\rho(S)$ is defined as $\max(\rho(n), \rho(d))$. This measures the intrinsic structural depth of the state.
+\end{definition}
+
+\begin{definition}[Asymptotic Surge Operator $E$]
+The Asymptotic Surge operator $E$ acts on an unreduced pair $(n, d)$:
+\[ E(n, d) = (n + d, n). \]
+\end{definition}
+
+\begin{definition}[Structural Friction $\Phi(t)$]
+Structural Friction $\Phi(t)$ is the structural rank of a state $S_t$ in a dynamical system at causal index $t$: $\Phi(t) = \rho(S_t)$. This measures the accumulation of structural complexity over time.
+\end{definition}
+
+\begin{definition}[Unreduced Height $\hat{h}(P)$]
+The Unreduced Height $\hat{h}(P)$ of a rational point $P$ on an elliptic curve is defined as the structural rank of its unreduced coordinates.
+\end{definition}
+
+\section{Dynamical Structural Rank Growth}
+
+We analyze the growth of structural complexity, measured by rank, under the action of the Asymptotic Surge operator $E$.
+
+\begin{lemma}[Linear Rank Growth]
+Let $S_t = (n_t, d_t)$ evolve under the recurrence $S_{t+1} = E(S_t)$ with initial state $S_0 = (1, 1)$. The structural rank $\rho(n_t)$ of the numerator component $n_t$ grows linearly with the causal index $t$:
+\[ \rho(n_t) = \Theta(t). \]
+\end{lemma}
+
+\begin{proof}
+The recurrence relation generated by the Asymptotic Surge operator is $n_{t+1} = n_t + d_t$, where $d_t = n_{t-1}$. Thus $n_{t+1} = n_t + n_{t-1}$.
+\begin{enumerate}
+    \item \textbf{Upper Bound:} Since $n_{t-1} < n_t$ for $t \ge 2$, we have $n_{t+1} = n_t + n_{t-1} < n_t + n_t = 2n_t$. Doubling an integer increases its structural rank by exactly 1: $\rho(2n) = \rho(n) + 1$. Therefore, the increase in rank at each step is strictly less than 1: $\rho(n_{t+1}) < \rho(n_t) + 1$. Summing over $t$ steps, $\rho(n_t) < t + \rho(n_0)$.
+    \item \textbf{Lower Bound:} For $t \ge 2$, we have $n_t > n_{t-1}$. The recurrence relation $n_{t+1} = n_t + n_{t-1}$ implies $n_{t+1} > n_{t-1} + n_{t-1} = 2n_{t-1}$. This demonstrates that the structural rank increases by at least 1 every 2 steps: $\rho(n_{t+1}) > \rho(n_{t-1}) + 1$. This implies a minimum growth rate of $1/2$ ranks per step, so $\rho(n_t) = \Theta(t)$.
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Structural Friction Scaling]
+The Structural Friction $\Phi(t)$ of the dynamical system satisfies:
+\[ \Phi(t) \sim C_{dyn} \cdot t, \]
+where $C_{dyn}$ is a constant determined by the specific recurrence.
+\end{corollary}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2cm, auto]
+    % Nodes
+    \node (S0) at (0, 0) [draw, rectangle, minimum width=2cm, minimum height=1cm] {$S_t = (n_t, d_t)$};
+    \node (S1) at (4, 0) [draw, rectangle, minimum width=2cm, minimum height=1cm] {$S_{t+1} = (n_{t+1}, d_{t+1})$};
+    \node (S2) at (8, 0) [draw, rectangle, minimum width=2cm, minimum height=1cm] {$S_{t+2} = (n_{t+2}, d_{t+2})$};
+
+    % Arrows
+    \draw[->, thick] (S0) -- (S1) node[midway, above] {$E$};
+    \draw[->, thick] (S1) -- (S2) node[midway, above] {$E$};
+
+    % Recurrence relation visualization
+    \node at (2, -1.5) {Recurrence: $n_{t+1} = n_t + d_t$};
+    \node at (2, -2.0) {State transition: $(n_t, d_t) \to (n_t + d_t, n_t)$};
+    \node at (6, -1.5) {Recurrence: $n_{t+2} = n_{t+1} + d_{t+1}$};
+    \node at (6, -2.0) {State transition: $(n_{t+1}, d_{t+1}) \to (n_{t+1} + d_{t+1}, n_{t+1})$};
+\end{tikzpicture}
+\caption{Visualization of the Asymptotic Surge Recurrence. The linear growth of structural rank corresponds to the accumulation of structural friction.}
+\end{figure}
+
+\section{Arithmetic Structural Rank Growth (Elliptic Curve Height Analogue)}
+
+We analyze the structural rank growth of unreduced coordinates for scalar multiplication on an elliptic curve, providing a computational analogue for the canonical height.
+
+\begin{lemma}[Quadratic Rank Growth]
+If the initial point $P$ has structural rank $\rho(P) = B$, then the unreduced coordinates of $mP$ have a structural rank $\rho(mP)$ that scales quadratically with $m$:
+\[ \rho(mP) = \Theta(m^2 \cdot B). \]
+\end{lemma}
+
+\begin{proof}
+The unreduced coordinates of a point $mP$ are obtained via division polynomials $\phi_m$ and $\psi_m$. When calculating the coordinates of $mP$ from a point $P = (N/D)$, we use the projective form where the coordinates are rational functions of $N$ and $D$. The numerator of $x(mP)$ is given by a homogeneous polynomial $\phi_m(N, D)$, and the denominator by $\psi_m(N, D)^2$. The degree of $\phi_m(N, D)$ is $m^2$. For integers $N$ and $D$ with structural rank $B$, a homogeneous polynomial of degree $k$ has components whose structural rank grows approximately proportionally to $k \cdot B$. Thus:
+\[ \rho(N_m) \sim \deg(\phi_m) \cdot \rho(N_1) \sim m^2 \cdot B. \]
+Similarly, the structural rank of the denominator components grows proportionally to $m^2$. Therefore, the overall structural rank of the point $mP$ scales quadratically with $m$.
+\end{proof}
+
+\section{The Rigby-Tate Correspondence}
+
+We establish a rigorous structural isomorphism between the linear complexity growth of the rational dynamical system and the quadratic complexity growth of elliptic curve arithmetic.
+
+\begin{theorem}[Structural-Temporal Isomorphism]
+Let $t$ be the number of steps in the rational dynamical system required to generate a state with Structural Friction equal to the Unreduced Height of $mP$. Then the dynamical time $t$ scales quadratically with the scalar multiplier $m$:
+\[ t = \Theta(m^2). \]
+\end{theorem}
+
+\begin{proof}
+Equating the structural rank growth rates from Lemma 3.1 and Lemma 4.1:
+\begin{enumerate}
+    \item \textbf{Dynamical System Rank Growth:} $\rho(S_t) \sim C_{dyn} \cdot t$.
+    \item \textbf{Arithmetic System Rank Growth:} $\hat{h}(mP) \sim C_{arith} \cdot m^2 \cdot \rho(P)$.
+    \item \textbf{Equating:} $C_{dyn} \cdot t = C_{arith} \cdot m^2 \cdot \rho(P)$.
+\end{enumerate}
+Solving for $t$, we find $t = \frac{C_{arith} \cdot \rho(P)}{C_{dyn}} \cdot m^2$. Since $\rho(P)$, $C_{arith}$, and $C_{dyn}$ are constants with respect to $m$, we have $t = \Theta(m^2)$.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=3cm, auto]
+    % Nodes
+    \node (System1) at (0, 0) [draw, rectangle, align=center, minimum width=4cm, minimum height=2cm] {System 1: Rational Dynamics \\ Recurrence: $S_{t+1} = E(S_{t})$};
+    \node (System2) at (6, 0) [draw, rectangle, align=center, minimum width=4cm, minimum height=2cm] {System 2: Elliptic Curve \\ Operation: $mP$};
+
+    % Arrows
+    \draw[->, thick] (System1) -- node[midway, above] {Isomorphism} (System2);
+
+    % Bit-width growth visualization
+    \node at (0, -2) {Structural Rank Growth: $\Phi(t) = \Theta(t)$};
+    \node at (6, -2) {Structural Rank Growth: $\hat{h}(P) = \Theta(m^{2})$};
+
+    % Correspondence visualization
+    \node at (3, -3.5) {Correspondence: $t \leftrightarrow m^{2}$};
+\end{tikzpicture}
+\caption{The Rigby-Tate Correspondence. The isomorphism links the linear growth of structural rank in the rational dynamical system to the quadratic growth of structural rank in the elliptic curve system, establishing a structural equivalence.}
+\end{figure}
+
+\section{Implications for Structural Complexity}
+
+This correspondence reveals a fundamental trade-off between structural complexity and temporal complexity in arithmetic geometry.
+
+\subsection{Standard Arithmetic (Double-and-Add)}
+The standard method calculates $mP$ in $O(\log m)$ group operations. The structural rank of the coordinates involved grows quadratically with $m$. The total arithmetic cost (sum of operations weighted by rank) is proportional to $\tilde{O}(m^2 \log m)$.
+
+\subsection{Rational Dynamical System (Linear Recurrence)}
+The rational system calculates $mP$ in $t = \Theta(m^2)$ steps. Each step involves only integer addition on numbers of structural rank $B = \Theta(t)$. The arithmetic cost per step is proportional to $\tilde{O}(B) = \tilde{O}(t)$. The total arithmetic cost over all steps is $\sum_{k=1}^{t} \tilde{O}(k) = \tilde{O}(t^2) = \tilde{O}((m^2)^2) = \tilde{O}(m^4)$.
+
+This analysis suggests a structural trade-off: a linear recurrence trades the logarithmic step-count of the binary ladder for a quadratic step-count, maintaining a comparable total structural cost in terms of rank accumulation.
+
+
+
+
+
+
+
+
+
+
+\part{Worked Translations and Examples}
+%=========================================================
+
+\section{Worked Translation: Oscillatory Structure Without Trigonometry}
+
+\subsection{Statement}
+The continuum form ``second order oscillation'' is replaced by a triadic barycentric polygonal cycle.
+
+\subsection{Construction}
+Let $s_k\in S_L$ be the state.
+Let a threshold condition be fixed in terms of rank of the inertial basis.
+Evolution follows:
+\begin{enumerate}
+\item vacuum extension by $\lambda$ to increase magnitude history,
+\item when the structural threshold is exceeded, apply reciprocal coupling $\psi$ to enact return and preserve history.
+\end{enumerate}
+
+\subsection{Worked Example}
+Let $s_0=(1,2)$.
+Apply $\lambda$ twice:
+\[
+(1,2)\to (3,2)\to (5,2).
+\]
+Now couple $(5,2)$ with a restoring partner $(1,1)$ using $\psi$:
+\[
+\psi((5,2),(1,1))=((1,5),(2,1)).
+\]
+This yields a return-like transformation in a purely integer cycle.
+Repeated enforcement yields a polygonal triad rather than a sine curve.
+
+\section{Worked Comparison: Vacuum vs Matter Rank Growth}
+
+\subsection{Vacuum Growth Example}
+Let $V_0=(1,1)$.
+Apply $\eta$ repeatedly:
+\[
+(1,1)\to (2,1)\to (3,2)\to (5,3)\to (8,5).
+\]
+Denominators are $1,1,2,3,5$, so ranks are
+\[
+\rho(1)=0,\ \rho(1)=0,\ \rho(2)=1,\ \rho(3)=1,\ \rho(5)=2.
+\]
+Growth is gradual.
+
+\subsection{Matter Growth Example}
+Let $P_0=(1,1,1)$.
+From the earlier worked example, $Z$ changes from $1$ to $8$ in one step, giving
+\[
+\rho(1)=0,\quad \rho(8)=3.
+\]
+Further matter steps produce higher-order products in $Z$ and enforce strict growth.
+
+%=========================================================
+\part{Translation Dictionary}
+%=========================================================
+
+\section{Dictionary (Descriptive to Ontic)}
+\begin{center}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.42\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth}}
+\textbf{Descriptive term} & \textbf{Rigbyspace ontic structure}\\ \hline
+Time & Causal index $k\in\mathbb{Z}_{\ge 0}$ and duration functional $T(\{s_k\})$\\
+Position & Linear state $(n,d)\in S_L$\\
+Momentum & Coupled evolution of $(n,d)$ under $\eta$ and $\psi$\\
+Energy & Vacuum resolution frequency $\Omega_{\mathrm{vac}}$\\
+Mass & Inertial basis $d$ and mass level $\rho(d)$\\
+Wave-like regime & History-free duration condition $H=0$ in the duration functional\\
+Particle-like regime & History-bearing condition $H>0$ in the duration functional\\
+Symmetry & Closed phase cycle $\Phi_N$ and invariant cross-product relations\\
+Field & Coupled state system on $S_L$ and $S_P$ under lawful transformations\\
+Curvature / gravity & Non-vanishing drift $D(N)\ne 0$ in phase viscosity\\
+Constant & Stable triadic barycentric cycle structure with unit-width lock\\
+\end{longtable}
+\end{center}
+
+%=========================================================
+\part{Glossary}
+%=========================================================
+
+\section{Glossary of Terms}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.67\textwidth}}
+\textbf{Term} & \textbf{Definition}\\ \hline
+Accumulator $\lambda$ & Vacuum generator on $S_L$: $\lambda(n,d)=(n+d,d)$.\\
+Arrow of Time & Matter admissibility law enforcing strict increase of structural depth, e.g.\ $\rho(Z')>\rho(Z)$.\\
+Boost state $U$ & A linear state $(n_u,d_u)\in S_L$ used to define integer event transformations.\\
+Causal index & The universal ordered label $k$ of lawful succession.\\
+Constraint vacuum & A suspended linear state $(n,0)$ with $n\ne 0$.\\
+Cross-determinant $\Delta_{\times}$ & Deviation between unreduced pairs: $\Delta_{\times}(a,b)=n_b d_a - n_a d_b$.\\
+Doubling threshold $T_k$ & Integer-doubling sequence: $T_0=1$, $T_{k+1}=2T_k$.\\
+Drift $D(N)$ & Phase viscosity drift: $D(N)=\sum_{k=0}^{T-1}\sigma(\tau_k)$.\\
+Duration functional $T(\{s_k\})$ & Physical duration accumulated by a trajectory: $T=\sum \mathbf{1}_{H(s_k)>0}$.\\
+Event $E$ & Ordered pair of linear states $(S_t,S_x)$.\\
+Extended linear space $S_L^{\mathrm{ext}}$ & $S_L$ together with suspended states $(n,0)$.\\
+Interval $I(E)$ & Integer interval: $I(E)=n_t^2 d_x^2 - n_x^2 d_t^2$.\\
+Linear state space $S_L$ & Unreduced integer pairs $(n,d)$ with $d\ne 0$.\\
+Mass level $m_L$ & Structural mass classification: $m_L=\rho(d)$.\\
+Matter state space $S_P$ & Integer triples $(X,Y,Z)$ with $X,Y,Z\ne 0$.\\
+Non-existence & Ontological exclusion of real numbers, limits, analytic functions, equivalence classes, and continuum structures.\\
+Numerical ZERO & Linear state $(0,d)$ with $d>0$.\\
+Phase space $\Phi_N$ & Directed cycle graph on vertices $\{0,\dots,N-1\}$.\\
+Rank $\rho$ & Structural depth defined by doubling thresholds: $T_{\rho(m)}\le m<T_{\rho(m)+1}$.\\
+Reciprocal $\psi$ & Coupled transformation: $\psi((a,b),(c,d))=((d,a),(b,c))$.\\
+Resolution law & ZERO Logic rule: $\psi((n,0),(c,d))=((0,n),(d,c))$.\\
+Separation principle & Ontic objects determine law; descriptive labels do not.\\
+Successor-with-reset & Phase transformation $\mathrm{succ}_N$ advancing $s$ and resetting at $N-1$ to $0$.\\
+Triadic convergence & Stabilization into the barycentric cycle \{Emission, Memory, Return\} with unit-width lock.\\
+Vacuum resolution frequency $\Omega_{\mathrm{vac}}$ & Smallest $K$ for which rank increase meets a tension threshold along a lawful vacuum trajectory.\\
+\end{longtable}
+
+%=========================================================
+\part{Conclusion}
+%=========================================================
+
+\section{Conclusion}
+Rigbyspace Dynamics is a complete physical foundation expressed solely in integer ontology.
+Cyclicity is a graph property, scale is rank, deviation is cross-determinant, stabilization is triadic lock,
+vacuum evolution is linear, matter evolution is multiplicative and enforces monotone structural depth,
+ZERO Logic resolves suspension without null collapse, interval structure is preserved through integer cross-relations,
+and gravity appears as non-vanishing phase viscosity drift. Constants are stable barycentric cycle structures.
+
+\end{document}

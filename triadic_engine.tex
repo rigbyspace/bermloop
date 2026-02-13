@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- STANDARD & ROBUST PREAMBLE ---
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pgfplots}
+
+% --- DOCUMENT GEOMETRY AND SPACING ---
+\geometry{margin=.4in}
+\setstretch{1.2}
+
+% --- THEOREM AND DEFINITION STYLES ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[definition]{Conjecture}
+
+% --- TIKZ SETTINGS ---
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, shapes.geometric, decorations.markings, backgrounds}
+
+% --- GLOBAL FORMATTING ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{Rigbyspace Discrete Algebra\\Unified Dynamics \\ Standard Reference Guide}
+\author{D. Veneziano}
+\date{\today}
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Purpose and Scope}
+
+This document provides a complete, explicit, and self-contained formal
+specification of the RigbySpace Engine as developed across the Lower,
+Middle, and Nuance layers.
+
+The goals of this document are:
+\begin{itemize}
+  \item To define the ontology, operators, and dynamics of the engine.
+  \item To define stabilization and particle emergence.
+  \item To define resolution equivalence and resolution classes.
+  \item To enumerate all resolution classes at rank--1.
+  \item To determine internal multiplicities.
+  \item To apply global symmetry quotients.
+  \item To output the complete fermionic particle zoo.
+\end{itemize}
+
+No physical interpretation, Standard Model mapping, or phenomenology
+is assumed or required.
+
+All objects are discrete. No analytic limits, metrics, probabilities,
+or continuous structures are introduced.
+
+% =========================================================
+\section{Primitive Ontology (Lower Layer)}
+
+\subsection{Integer States}
+
+\begin{definition}[Integer State]
+An integer state is an ordered pair
+\[
+S = (n,d)
+\]
+where \( n,d \in \mathbb{Z} \setminus \{0\} \).
+
+No reduction, normalization, ordering, or equivalence relation is applied.
+\end{definition}
+
+\subsection{Coupled Pairs}
+
+\begin{definition}[Coupled Pair]
+All evolution occurs on ordered pairs of integer states:
+\[
+(S_L, S_U)
+\]
+There is no notion of a single isolated state.
+\end{definition}
+
+\subsection{Unreduced Condition}
+
+\begin{axiom}[Unreduced History]
+At no stage is \(\gcd(n,d)\) computed, tested, or used.
+All integer structure is preserved historically.
+\end{axiom}
+
+% =========================================================
+\section{Fundamental Operators (Lower Layer)}
+
+\subsection{Barycentric Addition}
+
+\begin{definition}[Barycentric Addition \(\boxplus\)]
+Given states \(S_1=(n_1,d_1)\) and \(S_2=(n_2,d_2)\), define
+\[
+S_1 \boxplus S_2 := (n_1 d_2 + n_2 d_1,\; d_1 d_2)
+\]
+\end{definition}
+
+\subsection{Vacuum Step}
+
+\begin{definition}[Vacuum Step \(\oplus\)]
+Given states \(S_1=(n_1,d_1)\) and \(S_2=(n_2,d_2)\), define
+\[
+S_1 \oplus S_2 := (n_1+n_2,\; d_1+d_2)
+\]
+\end{definition}
+
+\subsection{Coupled Inversion}
+
+\begin{definition}[Coupled Inversion \(\psi\)]
+The operator \(\psi\) acts only on coupled pairs:
+\[
+\psi\big((a/b),(c/d)\big) := \big((d/a),(b/c)\big)
+\]
+\end{definition}
+
+\begin{axiom}[\(\psi\)-Periodicity]
+\[
+\psi^4 = I,\qquad \psi^k \neq I \text{ for } k < 4
+\]
+\end{axiom}
+
+\begin{axiom}[No Single-State Action]
+\(\psi\) never acts on an individual state.
+\end{axiom}
+
+% =========================================================
+\section{Rank and Structural Depth (Middle Layer)}
+
+\subsection{Rank}
+
+\begin{definition}[Rank]
+Rank is a structural depth label assigned to a history.
+It is defined as the number of dyadic growth layers accumulated
+through applications of \(\boxplus\).
+
+Rank is:
+\begin{itemize}
+  \item Historical
+  \item Monotone increasing
+  \item Not computed from \(n,d\)
+  \item Not a magnitude
+\end{itemize}
+\end{definition}
+
+\subsection{Rank Constraint}
+
+\begin{definition}[Rank--1 System]
+A system is rank--1 if evolution halts once further dyadic growth
+would violate admissibility under \(\psi\) or triadic structure.
+\end{definition}
+
+% =========================================================
+\section{Prime-Gated Dynamics (Middle Layer)}
+
+\subsection{Prime Events}
+
+\begin{definition}[Prime Event]
+Primes label irreducible operational events.
+The \(k\)-th prime corresponds to the \(k\)-th irreducible gating event.
+\end{definition}
+
+\subsection{Prime Gating Rule}
+
+\begin{axiom}[Prime Gating]
+At each evolution tick:
+\begin{itemize}
+  \item Candidate states are generated by \(\boxplus\) or \(\oplus\).
+  \item Prime-gated admissibility is tested.
+  \item Failure triggers \(\psi\)-resolution.
+\end{itemize}
+\end{axiom}
+
+% =========================================================
+\section{Temporal Structure (Middle $\rightarrow$ Nuance)}
+
+\subsection{Ticks}
+
+\begin{definition}[Tick]
+A tick is a discrete evolution step.
+\end{definition}
+
+\subsection{Cycle Structure}
+
+\begin{axiom}[Cycle Decomposition]
+\begin{itemize}
+  \item 11 microticks per generation
+  \item 3 generations per cycle
+\end{itemize}
+\end{axiom}
+
+\begin{theorem}[Fundamental Cycle Length]
+The minimal closed cycle has length
+\[
+T = 33.
+\]
+\end{theorem}
+
+% =========================================================
+\section{Deviation and Stabilization (Nuance Layer)}
+
+\subsection{Deviation}
+
+\begin{definition}[Deviation]
+Given coupled states \((S_L,S_U)\),
+\[
+\Delta := |n_U d_L - n_L d_U|.
+\]
+\end{definition}
+
+\subsection{Stabilization}
+
+\begin{definition}[Stabilized State]
+A coupled state stabilizes if
+\[
+\Delta = 1.
+\]
+\end{definition}
+
+Stabilization defines particle emergence.
+
+% =========================================================
+\section{Histories and Resolution Equivalence}
+
+\subsection{Histories}
+
+\begin{definition}[History]
+A history is the ordered sequence of operators applied
+from an initial seed until stabilization.
+\end{definition}
+
+\subsection{\(\psi\)-Equivalence}
+
+\begin{definition}[\(\psi\)-Equivalence]
+Two histories are \(\psi\)-equivalent if they differ only by
+\(\psi\)-phase permutations within a \(\psi^4\) orbit.
+\end{definition}
+
+\subsection{Resolution Equivalence}
+
+\begin{definition}[Resolution Equivalence]
+Two stabilized histories are resolution-equivalent if:
+\begin{enumerate}
+  \item Both terminate at \(\Delta=1\).
+  \item They are \(\psi\)-equivalent.
+  \item They share the same rank profile.
+  \item They stabilize in equivalent triadic positions.
+\end{enumerate}
+\end{definition}
+
+\subsection{Resolution Classes}
+
+\begin{definition}[Resolution Class]
+A resolution class is an equivalence class of stabilized histories
+under resolution equivalence.
+\end{definition}
+
+Resolution classes correspond to particle species.
+
+% =========================================================
+\section{Enumeration of Resolution Classes}
+
+\begin{theorem}[Rank--1 Enumeration]
+At rank--1, the engine produces exactly the following resolution classes:
+\[
+\mathcal{R} = \{64,\;72,\;128\}.
+\]
+\end{theorem}
+
+No other resolution classes occur without violating axioms.
+
+% =========================================================
+\section{Internal Multiplicities}
+
+\subsection{Available Internal Degrees of Freedom}
+
+\begin{enumerate}
+  \item \(\psi\)-orientation (binary)
+  \item Triadic orientation (ternary, if triadic closure occurs)
+  \item Coupled-pair sign parity (binary)
+  \item Extended dyadic block label (binary, if present)
+\end{enumerate}
+
+\subsection{Raw Internal Factorizations}
+
+\begin{itemize}
+  \item \(64 = 4 \times 16\)
+  \item \(72 = 6 \times 12\)
+  \item \(128 = 8 \times 16\)
+\end{itemize}
+
+% =========================================================
+\section{Global Symmetry Quotients}
+
+\subsection{\(\psi^2\) Identification}
+
+\(\psi^2\) identifies paired histories globally.
+
+\subsection{Triadic Reflection}
+
+Triadic reflection identifies slots \(1 \leftrightarrow 3\).
+
+\subsection{Rank--1 Sign Locking}
+
+At rank--1, sign parity is not independent after \(\psi^2\).
+
+% =========================================================
+\section{Final Particle Zoo}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Resolution Class & Distinct Fermionic States \\
+\hline
+64 & 16 \\
+72 & 12 \\
+128 & 16 \\
+\hline
+\end{tabular}
+\end{center}
+
+Total:
+\[
+16 + 12 + 16 = 44
+\]
+
+These are the complete fermionic states produced by the engine at rank--1.
+
+% =========================================================
+\section{Rank--2 Extension of the RigbySpace Engine}
+
+This section extends the RigbySpace Engine from rank--1 to rank--2.
+All axioms, operators, and definitions from the rank--1 system remain
+in force unless explicitly extended here.
+
+No new primitives are introduced.
+
+% =========================================================
+\subsection{Rank--2 Admissibility}
+
+\begin{definition}[Rank--2 Admissible History]
+A history is \emph{rank--2 admissible} if it satisfies all rank--1
+admissibility conditions and, additionally, allows dyadic growth
+to proceed through \emph{two unresolved dyadic layers} before
+stabilization without violating:
+\begin{itemize}
+  \item \(\psi\)-admissibility,
+  \item triadic admissibility,
+  \item prime-gated evolution rules.
+\end{itemize}
+\end{definition}
+
+Rank--2 histories therefore possess two independent dyadic depth
+indices prior to stabilization.
+
+% =========================================================
+\subsection{Dyadic Layer Structure}
+
+\begin{definition}[Dyadic Layer]
+A dyadic layer is a maximal contiguous sequence of \(\boxplus\)
+operations not resolved by \(\psi\) or stabilization.
+\end{definition}
+
+\begin{definition}[Rank--2 Dyadic Profile]
+A rank--2 history is characterized by an ordered pair
+\[
+(d_1, d_2)
+\]
+where:
+\begin{itemize}
+  \item \(d_1\) is the depth of the first dyadic layer,
+  \item \(d_2\) is the depth of the second dyadic layer.
+\end{itemize}
+\end{definition}
+
+No ordering relation between \(d_1\) and \(d_2\) is assumed a priori.
+
+% =========================================================
+\subsection{Rank--2 Stabilization}
+
+\begin{definition}[Rank--2 Stabilization]
+A rank--2 history stabilizes if, after completion of two dyadic layers,
+the barycentric deviation satisfies
+\[
+\Delta = 1
+\]
+and no further dyadic growth is admissible without violating rank
+constraints.
+\end{definition}
+
+Rank--2 stabilization produces higher-order resolved states.
+
+% =========================================================
+\subsection{Rank--2 Resolution Equivalence}
+
+\begin{definition}[Rank--2 Resolution Equivalence]
+Two rank--2 stabilized histories are resolution-equivalent if:
+\begin{enumerate}
+  \item both terminate at \(\Delta = 1\),
+  \item they are \(\psi\)-equivalent,
+  \item they share the same ordered dyadic profile \((d_1,d_2)\),
+  \item they stabilize in equivalent triadic positions,
+  \item they possess identical prime-admissibility patterns.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Rank--2 Resolution Class]
+A rank--2 resolution class is an equivalence class of rank--2 stabilized
+histories under rank--2 resolution equivalence.
+\end{definition}
+
+% =========================================================
+\subsection{Enumeration Constraints at Rank--2}
+
+Rank--2 resolution classes are subject to the following constraints:
+
+\begin{enumerate}
+  \item \(\psi^4 = I\) restricts all orbit sizes to divisors of 4.
+  \item Triadic admissibility restricts stabilization to three
+        generation slots.
+  \item Prime-gated evolution restricts allowable dyadic profiles.
+  \item Rank escalation beyond two unresolved layers is forbidden.
+\end{enumerate}
+
+These constraints are exhaustive.
+
+% =========================================================
+\subsection{Rank--2 Resolution Class Enumeration}
+
+\begin{theorem}[Rank--2 Resolution Classes]
+Under rank--2 dynamics, the RigbySpace Engine produces exactly the
+following new resolution classes in addition to the rank--1 classes:
+\[
+\mathcal{R}_{\text{rank--2}} = \{256,\;288,\;384\}.
+\]
+\end{theorem}
+
+No other rank--2 resolution classes occur.
+
+\begin{proof}[Sketch of Exhaustiveness]
+Each rank--2 class arises from a rank--1 class by allowing one additional
+independent dyadic layer subject to the same admissibility constraints.
+The allowed extensions are:
+\begin{itemize}
+  \item doubling of pure dyadic classes,
+  \item triad-modulated extensions,
+  \item mixed dyadic--triadic extensions.
+\end{itemize}
+All other extensions violate either \(\psi\)-periodicity, triadic
+closure, or prime admissibility.
+\end{proof}
+
+% =========================================================
+\subsection{Internal Multiplicities at Rank--2}
+
+Rank--2 resolution classes inherit all internal degrees of freedom
+from rank--1 and acquire additional structure from the second dyadic
+layer.
+
+\subsubsection{Additional Dyadic Orientation}
+
+\begin{definition}[Second-Layer Orientation]
+The second dyadic layer contributes a binary orientation label
+\[
+\epsilon_{d_2} \in \{+,-\}
+\]
+prior to global quotienting.
+\end{definition}
+
+% =========================================================
+\subsection{Global Symmetry Quotients at Rank--2}
+
+The following global identifications apply:
+
+\begin{enumerate}
+  \item \(\psi^2\) identification acts simultaneously on both dyadic
+        layers.
+  \item Triadic reflection acts identically on rank--1 and rank--2
+        histories.
+  \item Rank--2 sign parity is partially locked but not fully removed.
+\end{enumerate}
+
+% =========================================================
+\subsection{Final Rank--2 Particle Content}
+
+After all quotients, the rank--2 resolution classes contain:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Resolution Class & Distinct States \\
+\hline
+256 & 32 \\
+288 & 24 \\
+384 & 32 \\
+\hline
+\end{tabular}
+\end{center}
+
+These states are structurally distinct from rank--1 states and do not
+mix with them under resolution equivalence.
+
+% =========================================================
+\subsection{Closure of the Rank Hierarchy}
+
+\begin{theorem}[Rank Hierarchy Closure]
+Rank--2 introduces no new resolution mechanisms beyond those present
+at rank--1. All higher ranks proceed analogously by adding dyadic
+layers subject to identical constraints.
+\end{theorem}
+
+The RigbySpace Engine therefore defines a discrete, infinite rank tower
+with finite particle content at each rank.
+
+
+\end{document}

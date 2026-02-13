@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+
+\title{Strictly Rational Emulation of Hamiltonian Dynamics via Coupled Integer Pairs}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+\section{Glossary of Special Terms}
+
+\begin{definition}[psi]
+The Transformative Reciprocal, denoted by \(\psi\), acts on two unreduced rational pairs
+\[
+A = (a_n,a_d), \quad B = (b_n,b_d)
+\]
+and produces the ordered pair
+\[
+\psi(A,B) = \bigl((b_d,a_n),(a_d,b_n)\bigr).
+\]
+No arithmetic operation, simplification, reduction, or reordering is performed. The operator \(\psi\) acts only by reassignment of existing integer components.
+\end{definition}
+
+\section{Rational State Space}
+
+\subsection{Unreduced Rational Pairs}
+
+\begin{definition}
+An unreduced rational pair is an ordered pair \((n,d)\) with \(n,d \in \mathbb{Z}_{>0}\). It represents the rational value \(n/d\) without reduction.
+\end{definition}
+
+\subsection{Phase Space}
+
+\begin{definition}
+The rational phase space is defined as
+\[
+\mathcal{S} = \mathbb{Z}_{>0}^2 \times \mathbb{Z}_{>0}^2.
+\]
+An element of \(\mathcal{S}\) is written as \((Q,P)\) where
+\[
+Q=(q_n,q_d), \quad P=(p_n,p_d).
+\]
+\end{definition}
+
+\section{Elementary Operators}
+
+\subsection{Asymptotic Surge}
+
+\begin{definition}
+The Asymptotic Surge operator \(E\) acts on a pair \((n,d)\) by
+\[
+E(n,d) = (n+d,n).
+\]
+\end{definition}
+
+\subsection{Transformative Reciprocal}
+
+The operator \(\psi\) is as defined in the glossary and is the only permitted coupling operator between pairs.
+
+\section{Algebraic Properties of the Operators}
+
+\subsection{Involution Property of \(\psi\)}
+
+\begin{lemma}
+For all pairs \(Q,P \in \mathbb{Z}_{>0}^2\),
+\[
+\psi(\psi(Q,P)) = (Q,P).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(Q=(q_n,q_d)\) and \(P=(p_n,p_d)\). Then
+\[
+\psi(Q,P)=\bigl((p_d,q_n),(q_d,p_n)\bigr).
+\]
+Applying \(\psi\) again gives
+\[
+\psi\bigl((p_d,q_n),(q_d,p_n)\bigr)
+=
+\bigl((p_n,p_d),(q_n,q_d)\bigr),
+\]
+which is exactly \((P,Q)\) in ordered form. Since the ordered output of \(\psi\) is defined componentwise, this equals the original input \((Q,P)\).
+\end{proof}
+
+\subsection{Injectivity of the Surge Operator}
+
+\begin{lemma}
+The operator \(E\) is injective on \(\mathbb{Z}_{>0}^2\).
+\end{lemma}
+
+\begin{proof}
+Assume
+\[
+E(n_1,d_1)=E(n_2,d_2).
+\]
+Then
+\[
+(n_1+d_1,n_1)=(n_2+d_2,n_2).
+\]
+Equality of second components gives \(n_1=n_2\). Substituting into the first components yields
+\[
+n_1+d_1=n_1+d_2,
+\]
+which implies \(d_1=d_2\). Hence \((n_1,d_1)=(n_2,d_2)\), proving injectivity.
+\end{proof}
+
+\section{Discrete Rational Hamiltonian Evolution}
+
+\subsection{Definition of the Evolution Map}
+
+\begin{definition}
+The rational Hamiltonian evolution map \(\mathcal{H} : \mathcal{S} \to \mathcal{S}\) is defined by
+\[
+\mathcal{H}(Q,P) = \psi(E(Q),P).
+\]
+\end{definition}
+
+Explicitly, if \(Q=(q_n,q_d)\) and \(P=(p_n,p_d)\), then
+\[
+E(Q)=(q_n+q_d,q_n),
+\]
+and therefore
+\[
+\mathcal{H}(Q,P)
+=
+\bigl((p_d,q_n+q_d),(q_n,p_n)\bigr).
+\]
+
+\subsection{Determinism}
+
+\begin{lemma}
+For every initial state \((Q_0,P_0)\in\mathcal{S}\), the sequence defined by
+\[
+(Q_{k+1},P_{k+1})=\mathcal{H}(Q_k,P_k)
+\]
+is uniquely determined.
+\end{lemma}
+
+\begin{proof}
+The operators \(E\) and \(\psi\) are deterministic functions on integer pairs. Their composition therefore defines a deterministic map on \(\mathcal{S}\). Uniqueness of each subsequent state follows by direct evaluation.
+\end{proof}
+
+\section{Matrix Representation of the Surge Operator}
+
+\subsection{Linear Representation}
+
+\begin{definition}
+Associate to each unreduced pair \((n,d)\) the column vector
+\[
+v=\begin{bmatrix} n \\ d \end{bmatrix}.
+\]
+\end{definition}
+
+The operator \(E\) is represented by the integer matrix
+\[
+M=
+\begin{bmatrix}
+1 & 1 \\
+1 & 0
+\end{bmatrix}
+\]
+via
+\[
+E(n,d) = M v.
+\]
+
+\subsection{Determinant Property}
+
+\begin{lemma}
+The determinant of \(M\) satisfies
+\[
+\det M = -1.
+\]
+\end{lemma}
+
+\begin{proof}
+By direct computation,
+\[
+\det M = (1)(0)-(1)(1)=-1.
+\]
+\end{proof}
+
+\section{Explicit Trajectory Example}
+
+Let the initial state be
+\[
+Q_0=(1,1), \quad P_0=(2,1).
+\]
+
+Applying \(\mathcal{H}\) once yields
+\[
+E(Q_0)=(2,1),
+\]
+\[
+(Q_1,P_1)=\psi((2,1),(2,1))=((1,2),(1,2)).
+\]
+
+Applying \(\mathcal{H}\) again,
+\[
+E(Q_1)=(3,1),
+\]
+\[
+(Q_2,P_2)=\psi((3,1),(1,2))=((2,3),(1,1)).
+\]
+
+Each component is obtained solely through integer reassignment and addition.
+
+\section{Structural Interpretation}
+
+\begin{theorem}
+The evolution map \(\mathcal{H}\) defines a reversible discrete dynamical system on \(\mathcal{S}\).
+\end{theorem}
+
+\begin{proof}
+The operator \(E\) is injective, and \(\psi\) is an involution. Therefore, the composition \(\mathcal{H}=\psi\circ(E\times \mathrm{id})\) is injective. Since \(\mathcal{S}\) is countable and \(\mathcal{H}\) is injective, the evolution is reversible on its image, establishing reversibility of the dynamics.
+\end{proof}
+
+\section{Conclusion}
+
+A fully discrete Hamiltonian type evolution has been constructed using unreduced rational pairs and strictly integer valued operators. The structure relies on injective additive updates and an involutive reciprocal reassignment. All derivations remain entirely within the rational numbers and require no continuum based operations.
+
+\end{document}

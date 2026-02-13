@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fontspec}
+% The user has specified this font. If it is not installed on your system,
+% you may need to comment out the following line to compile.
+\setmainfont{Segoe UI This}
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, shapes.geometric}
+
+% Preamble for standalone compilation.
+\geometry{margin=.4in}
+
+% Theorem and Definition Styles from Master Document
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+% Formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{The RigbySpace Field Constraint: A Formal Derivation of Gravitation from the Algebra of Unreduced Pairs}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document presents a formal derivation of the RigbySpace Field Constraint, the discrete analogue of the Einstein Field Equations, from the first principles of an unreduced rational algebra. We establish a framework wherein physical reality is modeled as a deterministic system evolving on a discrete lattice of integer pairs, rejecting the continuum as a foundational primitive. We first define the dual arithmetic structures of the system—Standard Arithmetic for massive interactions and Mediant Arithmetic for topological propagation—and formalize the logic for handling arithmetic singularities. Using this algebraic substrate, we then derive the Field Constraint not as a geometric postulate, but as a necessary conservation law. We demonstrate that the phenomenon of gravity emerges as the necessary balance between the growth of informational complexity (Structural Entropy) in a state's history and the resulting geometric torsion (Structural Tension) in its trajectory. The Stress-Energy Tensor finds its analogue in the rank of the state's denominator, while spacetime curvature is identified with the aggregate drift of the system's evolution path.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\part{The Algebraic Substrate}
+
+\section{The Domain of Explicit Rationals}
+
+The foundation of the theory is a strict adherence to a discrete ontology. Physical states are not points in a continuous manifold but are specific, unreduced integer tuples.
+
+\begin{axiom}[Structural Integrity]
+The syntactic structure of an Explicit Rational Pair must be preserved during all operations. No simplification, reduction, or division by a common factor is permitted. The unreduced integer components contain physical information corresponding to the causal history of the state.
+\end{axiom}
+
+\subsection{The Algebraic State Space}
+
+\begin{definition}[Explicit Rational Pair (ERP)]
+A valid physical state is an Explicit Rational Pair (ERP), a tuple $(n, d) \in \mathbb{Z} \times \mathbb{Z}$ where $d \neq 0$. The set of all valid pairs is the Primary Evolution State space, denoted $S_L$.
+\[ S_L = \{(n, d) \in \mathbb{Z}^2 \mid d \neq 0\} \]
+\end{definition}
+
+\begin{axiom}[Structural Equality]
+Two pairs $A=(n_a, d_a)$ and $B=(n_b, d_b)$ are equal if and only if their components are identical: $n_a = n_b \land d_a = d_b$.
+\end{axiom}
+
+This axiom formally rejects the concept of a quotient field. The pairs $(2, 4)$ and $(1, 2)$ are distinct physical states. While they are observationally equivalent ($2 \cdot 2 = 4 \cdot 1$), the state $(2, 4)$ possesses a higher Structural Entropy ($\rho(4)=2$) than $(1, 2)$ ($\rho(2)=1$).
+
+\section{Dual Arithmetic Structures}
+
+The state space $S_L$ supports two distinct, physically meaningful arithmetic structures. Their interplay governs the full dynamics of the framework.
+
+\begin{axiom}(Operational Locality)
+All arithmetic operations defined on Explicit Rational Pairs act only on the operands provided and produce no side effects elsewhere in the state space. The system evolves deterministically under pairwise composition.
+\end{axiom}
+
+\subsection{Standard Arithmetic (Massive Interaction)}
+
+This mode of arithmetic corresponds to physical interaction, force mediation, and the dynamics of massive states.
+
+\begin{definition}[Standard Addition, $\boxplus$]
+Given two pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the Standard Sum is:
+\[ A \boxplus B := (n_a d_b + n_b d_a, d_a d_b) \]
+\end{definition}
+\textit{Interpretation:} The product of denominators, $d_a d_b$, represents the coupling of the Inertial Masses of the two interacting states. The numerator represents the superposition of their magnitudes, weighted by the opposing state's inertia. This operation is commutative and associative.
+
+\subsection{Mediant Arithmetic (Topological Propagation)}
+
+This mode of arithmetic corresponds to topological traversal of the state space, representing inertial motion and the propagation of massless, wave-like states.
+
+\begin{definition}[Mediant Addition, $\oplus$]
+Given two pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the Mediant Sum is:
+\[ A \oplus B := (n_a + n_b, d_a + d_b) \]
+\end{definition}
+\textit{Interpretation:} Mediant addition describes the lowest-friction path between two states in the Mediant Tree. It is the arithmetic of null geodesics. This operation is also commutative and associative.
+
+\subsection{The Interplay of Dynamics}
+
+The relationship between the two arithmetics defines the structure of physical law.
+
+\begin{theorem}[Distributivity of Interaction over Propagation]
+Standard Addition distributes over Mediant Addition. For any three states $A, B, C \in S_L$:
+\[ A \boxplus (B \oplus C) = (A \boxplus B) \oplus (A \boxplus C) \]
+\end{theorem}
+\begin{proof}
+Let $A=(n_a, d_a)$, $B=(n_b, d_b)$, $C=(n_c, d_c)$.
+The left side is $A \boxplus (n_b+n_c, d_b+d_c) = (n_a(d_b+d_c) + (n_b+n_c)d_a, d_a(d_b+d_c))$.
+The right side is $(n_a d_b + n_b d_a, d_a d_b) \oplus (n_a d_c + n_c d_a, d_a d_c)$.
+Summing the components of the right side yields the components of the left side. The identity holds.
+\end{proof}
+This theorem is the algebraic foundation for the superposition principle, demonstrating that a massive interaction ($\boxplus$) acts linearly on a superposition of propagation paths ($\oplus$).
+
+\section{Vacuum Logic and the Resolution of Singularities}
+
+The framework must provide a deterministic and information-preserving method for handling arithmetic singularities (states with a zero denominator).
+
+\subsection{Singular States}
+
+\begin{definition}[Constraint Vacuum, $V_C$]
+A Constraint Vacuum is a state $(n, 0)$ where the magnitude $n \neq 0$. It is a singular state where the Inertial Mass has vanished, but the historical magnitude is preserved.
+\end{definition}
+
+\begin{axiom}[Numerator Conservation]
+The information encoded in the numerator of a Constraint Vacuum cannot be destroyed. The state must persist until an operator restores its metric context (a non-zero denominator).
+\end{axiom}
+
+\subsection{Resolution Mechanism}
+
+Singularities are resolved by the \textbf{Transformative Reciprocal} operator, $\psi$.
+
+\begin{definition}[Resolution via $\psi$]
+When a system enters a suspended state involving a valid pair $A=(n_a, d_a)$ and a Constraint Vacuum $B=(n_b, 0)$, the $\psi$ operator acts on the coupled pair:
+\[ \psi(A, B) = \psi((n_a, d_a), (n_b, 0)) := ((0, n_a), (d_a, n_b)) \]
+\end{definition}
+\textit{Interpretation:} The operation resolves the singularity. The first resulting pair, $(0, n_a)$, is a Numerical ZERO, a valid state. The second pair, $(d_a, n_b)$, is also a valid state, now carrying the conserved magnitude $n_b$ as its new Inertial Mass. Information is conserved, and the system returns to the valid state space $S_L$.
+
+\begin{axiom}{Stability of Closed Cycles}
+A physical system must evolve through a sequence of states that forms a closed trajectory in the phase lattice. A trajectory is considered stable if, over a complete cycle modulo $N$, the system returns to its initial state and no information is lost.
+
+Formally, let $\{s_t\}$ be the state sequence with $s_0 = s_T$. The system satisfies:
+\[
+\sum_{t=0}^{T-1} \tau_t = 0
+\quad \text{iff} \quad
+D(N) \text{ is bounded}
+\]
+where $\tau_t$ is the structural deviation at each step. Stability requires that the cumulative structural tension over a cycle does not diverge.
+\end{axiom}
+
+\newpage
+\part{The Emergence of Gravitation}
+
+\section{Ontological Mapping of Relativistic Primitives}
+
+The principles of General Relativity emerge as necessary consequences of the unreduced rational algebra. We establish the formal correspondence.
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lp{10cm}@{}}
+\toprule
+\textbf{General Relativity Primitive} & \textbf{RigbySpace Formalism} \\
+\midrule
+\textbf{Stress-Energy Tensor ($T_{\mu\nu}$)} & The \textbf{Structural Entropy} of the state, $S(s) = \rho(d)$. This represents the information density or complexity of the system's causal history, which acts as the source of geometric torsion. \\
+\addlinespace
+\textbf{Einstein Tensor ($G_{\mu\nu}$)} & The \textbf{Viscosity Sum}, $D(N) = \sum \operatorname{sgn}(\operatorname{rem}(\tau_t, N^2))$. This is the aggregate structural tension over a closed cycle, representing the total curvature of the evolution path. \\
+\addlinespace
+\textbf{Spacetime Metric ($g_{\mu\nu}$)} & The \textbf{Metric Denominator} $\Delta_{\text{boost}} = d_u^2 - n_u^2$ of the Rational Lorentz Transformation. It governs the scaling of intervals and defines the light-cone as the singular case $\Delta_{\text{boost}}=0$. \\
+\addlinespace
+\textbf{Cosmological Constant ($\Lambda$)} & The \textbf{Mass-Gap}, represented by the minimal non-zero Inertial Mass $d=1$. It is the fundamental quantum of structural inertia, imparting a baseline "stiffness" to the state space. \\
+\bottomrule
+\end{tabular}
+\caption{Translation Dictionary for General Relativity Primitives.}
+\end{table}
+
+\section{Derivation of the Field Constraint}
+
+The RigbySpace Field Constraint is not a geometric equation but a law of informational consistency. It is the necessary balance between the creation of historical information and the resulting torsion in a system's trajectory.
+
+\begin{axiom}(Monotonicity of Rank)
+For any pair of valid states $s_t = (n_t, d_t)$ and $s_{t+1} = (n_{t+1}, d_{t+1})$ produced by a valid evolution operator:
+\[
+\rho(d_{t+1}) \geq \rho(d_t)
+\]
+Equality holds for null operations or propagation-only regimes. Rank strictly increases under massive interaction.
+\end{axiom}
+
+\subsection{Lemmas of Complexity and Tension}
+
+\begin{definition}(Stepwise Structural Tension $\tau_t$)
+Let $s_t = (n_t, d_t)$ and $s_{t+1} = (n_{t+1}, d_{t+1})$ be consecutive states in the system's evolution. Define the stepwise structural tension as:
+\[
+\tau_t := \rho(d_{t+1}) - \rho(d_t)
+\]
+This quantity measures the increase in Structural Entropy (complexity) across a single transition. The total curvature $D(N)$ over a cycle is defined as the signed sum:
+\[
+D(N) := \sum_{t=0}^{T-1} \text{sgn}(\tau_t)
+\]
+The sign reflects the direction of structural deviation, and the boundedness of this sum is required for cycle closure.
+\end{definition}
+
+\begin{lemma}[Complexity Growth Regimes]
+The growth of Structural Entropy, $S(s) = \rho(d)$, depends on the arithmetic regime:
+\begin{enumerate}
+    \item Under Mediant Addition ($\oplus$), rank growth is logarithmic: $\rho(d_{t+1}) \approx \rho(d_t)$.
+    \item Under Standard Addition ($\boxplus$), rank growth is linear: $\rho(d_{t+1}) \approx \rho(d_t) + \rho(d_{\text{other}})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For mediant addition $d_{t+1} = d_t + d_{\text{other}}$. By the Additive Growth Bound, $\rho(d_{t+1}) \le \rho(d_t) + 1$ (for $\rho(d_{\text{other}})$ small), indicating slow growth. For standard addition $d_{t+1} = d_t \cdot d_{\text{other}}$. By the Multiplicative Growth Bound, $\rho(d_{t+1}) \approx \rho(d_t) + \rho(d_{\text{other}})$, indicating linear growth in rank.
+\end{proof}
+
+\begin{lemma}[Null-Homology of Stable Orbits]
+For a state to be stable, its trajectory over a closed cycle (modulo $N$) must be null-homologous, meaning its aggregate structural tension (Viscosity Sum) must be bounded. An unbounded, linear growth in $D(N)$ would imply the trajectory is spiraling away, and thus not a stable, repeating cycle.
+\end{lemma}
+
+\subsection{The Field Constraint as a Consistency Requirement}
+
+\begin{axiom} (Deterministic Evolution)
+Given a current state $s_t$ and a valid operator ($\boxplus$, $\oplus$, or $\psi$), the next state $s_{t+1}$ is uniquely defined. No stochastic or non-deterministic transition exists within SL.
+\end{axiom}
+
+\begin{theorem}[The RigbySpace Field Constraint]
+For any stable, interacting system, the aggregate structural tension (curvature) over a cycle is proportional to the total structural entropy (information content) generated during that cycle.
+\[ D(N) \propto \Delta S_{\text{total}} \]
+\end{theorem}
+\begin{proof}
+The proof proceeds by demonstrating that a violation of this proportionality leads to an axiomatic contradiction.
+\begin{enumerate}
+    \item A system undergoing massive interaction ($\boxplus$) generates new Structural Entropy at a linear rate with respect to rank (Lemma 5.1). This is the "source" term, analogous to $T_{\mu\nu}$.
+    \item According to the Axiom of Structural Integrity, this new historical information (`d`) cannot be discarded. The state must carry it.
+    \item A state with higher entropy is more complex. A trajectory through the state space involving more complex states incurs greater structural tension ($\tau$), analogous to a heavier object causing a steeper path. The aggregate tension, $D(N)$, is the measure of this path curvature, analogous to $G_{\mu\nu}$.
+    \item For the system to be stable, it must form a closed cycle (Lemma 5.2). This requires that the tension generated at each step is "paid for" or balanced over the cycle. The only "currency" available to the system is its own structural complexity.
+    \item Therefore, the total curvature, $D(N)$, must be a direct function of the total entropy, $\Delta S$, that it is required to contain. If the curvature were less than required, the system's path would not close correctly, violating stability. If it were more, it would imply un-sourced curvature, violating causality.
+\end{enumerate}
+The proportionality is thus a necessary condition for the existence of stable, information-preserving, interacting systems. This is the RigbySpace Field Constraint.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=stealth, scale=1.2]
+    % Mediant Tree / Lattice visualization
+    \node (v0) at (0,0) [circle, fill, inner sep=1.5pt, label=below:{(0,1)}] {};
+    \node (v1) at (2,0) [circle, fill, inner sep=1.5pt, label=below:{(1,1)}] {};
+    \node (v2) at (4,0) [circle, fill, inner sep=1.5pt, label=below:{(1,0)}] {};
+    
+    \node (m1) at (1,1.5) [circle, fill, inner sep=1.5pt, label=left:{(1,2)}] {};
+    \node (m2) at (3,1.5) [circle, fill, inner sep=1.5pt, label=right:{(2,1)}] {};
+    
+    \node (target) at (2,3) [circle, draw, thick, inner sep=2pt, label=above:{Attractor $\alpha$}] {};
+
+    \draw [->, thick] (v0) -- (m1) node [midway, left] {$\tau_1$};
+    \draw [->, thick] (m1) -- (target) node [midway, left] {$\tau_2$};
+    \draw [->, thick] (v2) -- (m2) node [midway, right] {$\tau_3$};
+    \draw [->, thick] (m2) -- (target) node [midway, right] {$\tau_4$};
+    
+    \draw [dashed] (v1) -- (target) node [midway, right, sloped] {Inertial Path};
+    
+    \node at (2,-1) {Mediant Geodesic Flow and Structural Tension $\tau$};
+    \node at (5,2) [align=left, text width=4cm] {Curvature ($G_{\mu\nu} \leftrightarrow \sum \tau_t$) is the necessary deviation from the inertial path required to contain the state's Stress-Energy ($T_{\mu\nu} \leftrightarrow \rho(d)$).};
+\end{tikzpicture}
+\caption{A visualization of the Field Constraint as path deviation in the Mediant Tree. The total tension ($\sum\tau$) required for the trajectory to converge on a stable attractor is determined by the structural entropy of the state.}
+\end{figure}
+
+\end{document}

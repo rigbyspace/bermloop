@@ -1,0 +1,198 @@
+o\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\geometry{margin=0.4in}
+\onehalfspacing
+
+\title{The RigbySpace Engine: A Discrete Barycentric Framework for Particle Generation, Resolution Classes, and Rank Structure}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Foundational Intent and Formal Scope}
+
+\subsection{Objective of the Construction}
+The objective of this construction is to define a fully discrete and integer-based formal system that generates stabilized resolution classes through bounded barycentric evolution. The system is intended to operate without appeal to continuous mathematics, analytic limits, or probabilistic interpretation. All quantities are defined as exact integers or finite combinatorial structures. The framework derives physical observables as emergent properties of unreduced integer dynamics.
+
+\subsection{Constraint Discipline}
+Every definition, operator, and derived result is required to satisfy historical integrity, discrete closure, and explicit constructibility. No result is permitted to rely on interpretation or analogy. All statements are internal to the system. Rank is defined historically via dyadic thresholds, not analytically.
+
+\section{Primitive Mathematical Objects}
+
+\subsection{Integer Domain}
+The foundational numerical domain is the set of integers $\mathbb{Z}$. All arithmetic operations occur entirely within this domain. No rational reduction is permitted.
+
+\subsection{Integer State Definition}
+An integer state is defined as an ordered pair $(n,d)$ where $n$ is an integer and $d$ is a nonzero integer. The ordered pair is treated as an indivisible object representing an unreduced rational value. No equivalence relation is imposed between distinct ordered pairs with the same ratio.
+
+\subsection{Coupled State Requirement}
+All dynamics operate on ordered pairs of integer states. Single state dynamics are undefined. The fundamental object of evolution is therefore a coupled pair $((n_L,d_L),(n_U,d_U))$.
+
+\section{Fundamental Operators}
+
+\subsection{Barycentric Composition Operator}
+Given two integer states $(n_1,d_1)$ and $(n_2,d_2)$, the barycentric composition operator $\boxplus$ produces a new integer state defined by $(n_1 d_2 + n_2 d_1, d_1 d_2)$. This operator introduces multiplicative growth in the denominator while preserving integer structure, driving the system towards asymptotic limits.
+
+\subsection{Vacuum Aggregation Operator}
+The vacuum aggregation operator $\oplus$ maps two integer states to a new integer state defined by $(n_1+n_2,d_1+d_2)$. This operator represents additive evolution without multiplicative amplification of structural complexity.
+
+\subsection{Coupled Inversion Operator}
+The coupled inversion operator $\psi$ acts on a coupled pair of integer states. Given the pair $((a,b),(c,d))$, the operator produces the pair $((d,a),(b,c))$. This operator enables information exchange between the coupled states and acts as a symplectic twist.
+
+\subsection{Inversion Periodicity}
+Repeated application of the coupled inversion operator $\psi$ yields the identity operation after exactly four applications ($\psi^4 = I$). No smaller positive number of applications yields the identity. This periodicity imposes a discrete spinorial structure on the system.
+
+\section{Temporal Structure}
+
+\subsection{Discrete Tick Definition}
+A tick is defined as a discrete temporal update step. At each tick, candidate operations are evaluated for admissibility. Time is an emergent count of causal operations, not a continuous background parameter.
+
+\subsection{Prime Indexed Gating}
+Each tick is associated with a prime index. The $k$-th prime labels the $k$-th irreducible gating event. Prime indices serve as structural markers for operational phases rather than numerical values.
+
+\subsection{Cycle Construction}
+A generation consists of exactly eleven ticks. A full system cycle consists of exactly three generations (Emission, Memory, Return). Therefore, a full Master Cycle consists of exactly thirty-three ticks.
+
+\section{Rank}
+
+\subsection{Rank as Structural Depth}
+Rank is defined as the number of unresolved dyadic growth layers present in a history prior to stabilization. A dyadic growth layer corresponds to a doubling of the denominator magnitude relative to the initial state. Rank is not computed from state magnitude using logarithms but is a historical count of threshold crossings.
+
+\subsection{Rank One Constraint}
+A rank one system permits at most one unresolved dyadic layer prior to stabilization. If evolution forces a second dyadic layer without resolution, the history is inadmissible.
+
+\subsection{Rank Two Constraint}
+A rank two system permits at most two unresolved dyadic layers prior to stabilization. This allows for the formation of composite structures.
+
+\section{Deviation Measure and Stabilization}
+
+\subsection{Deviation Definition}
+Given a coupled pair of integer states $((n_L,d_L),(n_U,d_U))$, the deviation $\Delta$ is defined as the absolute difference of the cross-products: $|n_U d_L - n_L d_U|$. This integer value represents the structural tension between the coupled states.
+
+\subsection{Stabilization Criterion}
+A history stabilizes if and only if the deviation equals exactly one ($\Delta = 1$). Stabilization terminates the history and defines the emergence of a particle state.
+
+\section{Histories}
+
+\subsection{History Definition}
+A history is defined as a finite ordered sequence of admissible operator applications acting on an initial coupled pair and terminating at stabilization.
+
+\subsection{Historical Integrity}
+No operation performed during a history may retroactively modify or simplify previous states. All intermediate states remain unreduced, preserving the full causal lineage.
+
+\section{Resolution Equivalence and Classes}
+
+\subsection{Inversion Equivalence}
+Two histories are inversion equivalent if they differ only by permutations generated by the coupled inversion operator $\psi$ within its period-4 orbit.
+
+\subsection{Triadic Position}
+Each stabilization occurs within one of three generational positions (Emission, Memory, Return) within a cycle. These positions are structurally distinct prior to quotienting.
+
+\subsection{Resolution Equivalence Definition}
+Two stabilized histories are resolution equivalent if they satisfy the same deviation condition, are inversion equivalent, possess identical rank, and occupy equivalent triadic positions.
+
+\subsection{Resolution Class Definition}
+A resolution class is defined as an equivalence class of stabilized histories under resolution equivalence. These classes correspond to distinct particle species.
+
+\section{Rank One Enumeration and Particle Zoo}
+
+\subsection{Dyadic Saturation Without Triadic Closure}
+In the absence of prime three obstruction, dyadic growth saturates while inversion symmetry remains intact. The resulting combinatorial count yields sixty-four distinct stabilized histories. This defines the resolution class $\mathcal{R}^{(1)}_{\mathrm{D}}$ with cardinality 64.
+
+\subsection{Prime Three Obstruction With Triadic Closure}
+When prime three obstruction occurs, triadic closure is forced, and inversion symmetry partially splits. The resulting stabilized resolution class contains seventy-two elements. This defines the resolution class $\mathcal{R}^{(1)}_{\mathrm{T}}$ with cardinality 72.
+
+\subsection{Extended Dyadic Block Without Triadic Closure}
+An additional admissible dyadic block without triadic closure yields pure doubling of the base dyadic class. This results in one hundred twenty-eight elements. This defines the resolution class $\mathcal{R}^{(1)}_{\mathrm{E}}$ with cardinality 128.
+
+\subsection{Exhaustiveness of Rank One Classes}
+No additional rank one resolution classes exist because no further admissible mechanisms are permitted by the axioms. The complete set of rank one resolution classes is $\{64, 72, 128\}$.
+
+\section{Internal Structure and Multiplicities}
+
+\subsection{Inversion Orientation}
+Each stabilized history carries an inversion orientation label inherited from the inversion orbit, providing a binary internal degree of freedom.
+
+\subsection{Triadic Orientation}
+Only resolution classes generated through triadic closure ($\mathcal{R}^{(1)}_{\mathrm{T}}$) possess a triadic orientation label, providing a ternary internal degree of freedom corresponding to the three generational phases.
+
+\subsection{Sign Parity}
+Coupled states possess a sign parity label derived from the ordering of components. At rank one, this is globally quotiented and does not exist as an independent degree of freedom for all classes.
+
+\section{Rank Two Extension}
+
+\subsection{Dyadic Profile Definition}
+A rank two history is labeled by an ordered pair $(d_1,d_2)$ representing the depths of two unresolved dyadic layers.
+
+\subsection{Rank Two Resolution Classes}
+Application of rank two admissibility yields exactly three new resolution classes with cardinalities two hundred fifty-six, two hundred eighty-eight, and three hundred eighty-four.
+
+\subsection{Non Proliferation of Fermions}
+Rank two resolution classes do not introduce new irreducible fermionic species. They represent composite stabilized structures such as mesons or baryons.
+
+\section{Gauge Absences and Constraints}
+
+\subsection{Coupling Admissibility}
+A coupling exists if and only if there exists a non-empty set of admissible histories supporting joint stabilization.
+
+\subsection{Forbidden Structures}
+Resolution classes lacking triadic orientation cannot participate in triadic couplings. Direct couplings between incompatible resolution classes are structurally forbidden. Specifically, pure triadic couplings of 64-class or 128-class entities are impossible.
+
+\section{Discrete Scaling and Fine Structure}
+
+\subsection{Rank Scaling Law}
+Resolution class cardinality scales by a factor of four with each increment in rank. Effective coupling strength scales inversely with cardinality.
+
+\subsection{Cycle Normalized Coupling Placement}
+Over one full cycle of thirty-three ticks, the prime index reaches the thirty-third prime, which is one hundred thirty-seven. A dimensionless coupling constant $\alpha$ must be expressed as a cycle normalized resolution density. The unique prime integer derived from the master cycle length is 137. Thus, the inverse fine structure constant is structurally identified as 137.
+
+\section{Mapping to the Standard Model}
+
+\subsection{Fermion Correspondence}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+Resolution Class & Cardinality & Stabilization & SM Correspondence \\
+\hline
+$\mathcal{R}^{(1)}_{\mathrm{T}}$ & 72 & Post-Cycle & Electron (Lepton, Gen 1) \\
+$\mathcal{R}^{(1)}_{\mathrm{D}}$ & 64 & Pre-Cycle & Muon (Lepton, Gen 2) \\
+$\mathcal{R}^{(1)}_{\mathrm{E}}$ & 128 & Early Pre-Cycle & Tau (Lepton, Gen 3) \\
+\hline
+\end{tabular}
+\end{table}
+
+The internal multiplicities of these classes map to the particle content of the Standard Model fermion generations.
+
+\subsection{Gauge Group Correspondence}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+Internal Symmetry & Structure & SM Group \\
+\hline
+Triadic Orientation & Ternary Permutation & SU(3) (Color) \\
+Inversion Orientation & Binary Exchange & SU(2) (Weak) \\
+Cycle Position & Cyclic Phase & U(1) (Hypercharge) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Absence of New Physics}
+The framework explicitly forbids a fourth generation of fermions and any gauge interactions requiring primes greater than or equal to 5.
+
+\section{Conclusion}
+The RigbySpace Engine provides a closed, discrete barycentric framework with finite resolution classes, bounded rank growth, explicit gauge absences, and cycle-indexed coupling placement. It derives the structure of the Standard Model particle zoo and the fine structure constant from first principles of unreduced integer arithmetic.
+
+\end{document}

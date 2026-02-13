@@ -1,0 +1,264 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=.4in}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} % Domain of Explicit Rationals
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PExp}{\mathbb{P}^2(\QExp)} % Projective Plane of Explicit Rationals
+\newcommand{\PLine}{\mathbb{P}^1(\QExp)} % Projective Line
+\newcommand{\sigmaOp}{\sigma}   % Stability Potential
+
+\title{\textbf{Projective Geometry over the Domain of Explicit Rationals: \\ Conservation of Arithmetic History in Homogeneous Coordinates}}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We construct a rigorous formulation of projective geometry over the domain of Explicit Rationals ($\QExp$). Unlike standard projective geometry, which treats points as equivalence classes of homogeneous coordinates under scalar multiplication, we define the \textit{Explicit Projective Point} as a distinct configurational state in $\Z^3$. We establish that while projective equivalence relations describe the \textit{position} of a point in the continuum approximation, the specific integer coordinates encode the \textit{arithmetic history} and \textit{stability potential} of the state. We derive the laws of linear transformations and Möbius maps within this unreduced framework, demonstrating that matrix actions on explicit triples preserve the structural lineage of the system. This formalism provides the necessary geometric substrate for tracking the growth of arithmetic complexity in dynamical systems.
+\end{abstract}
+
+\section{Introduction}
+
+The standard construction of the projective plane $\mathbb{P}^2(\mathbb{Q})$ relies on the identification of all collinear integer triples. A point is defined as the equivalence class $[x : y : z]$, where $(x, y, z) \sim (\lambda x, \lambda y, \lambda z)$ for any non-zero scalar $\lambda$. In this classical view, the triples $(1, 1, 1)$ and $(5, 5, 5)$ are indistinguishable; they represent the exact same geometric object.
+
+We argue that for systems governed by arithmetic dynamics, this identification is a lossy compression. If a physical or number-theoretic process evolves the state $(1, 1, 1)$ into $(5, 5, 5)$ through a series of interactions, the accumulation of magnitude in the coordinates represents a tangible change in the system's internal state—specifically, an increase in its \textit{Stability Potential} ($\sigma$).
+
+Therefore, we define the geometry of \textit{Explicit Rationals}, denoted $\PExp$. In this geometry, the fundamental objects are the unreduced integer triples themselves. The equivalence class serves only as a mapping to a value in the continuum, while the dynamics operate strictly on the specific representatives of the class. This approach allows us to utilize the powerful machinery of linear algebra and Möbius transformations while maintaining the conservation of arithmetic information required by the axioms of Unreduced Rational Dynamics.
+
+\section{The Explicit Projective Plane}
+
+We begin by defining the ambient space for our geometry. We extend the definition of the Explicit Rational Pair from the foundational algebra to the three-dimensional case required for the projective plane.
+
+\begin{definition}[Explicit Homogeneous Triple]
+An Explicit Homogeneous Triple is an ordered tuple $\mathbf{p} = (x, y, z) \in \Z^3$, subject to the constraint that at least one component is non-zero. The set of all such triples constitutes the state space of the Explicit Projective Plane, denoted $\PExp$.
+\end{definition}
+
+It is crucial to distinguish between the \textit{State} and the \textit{Locus}. The State is the triple itself. The Locus is the ray passing through the origin which contains the state.
+
+\begin{definition}[Projective Projection]
+We define the projection map $\pi: \PExp \to \mathbb{P}^2(\mathbb{Q})$ which maps an explicit triple to its classical equivalence class:
+\[
+\pi(x, y, z) = [x : y : z] = \{ (\lambda x, \lambda y, \lambda z) \mid \lambda \in \mathbb{Q}_{\neq 0} \}.
+\]
+\end{definition}
+
+\begin{remark}[The Distinction of States]
+In $\PExp$, we assert that $(x, y, z) \neq (\lambda x, \lambda y, \lambda z)$ for any $|\lambda| \neq 1$. The state $(2, 4, 2)$ is algebraically distinct from $(1, 2, 1)$. The former implies a history of doubling or accumulation that the latter lacks. This distinction is not merely notational; it carries the physical implication of ``mass'' or ``inertia'' in the corresponding dynamical systems.
+\end{remark}
+
+\subsection{Visualizing the Explicit Ray}
+To illustrate this concept, consider the projective point corresponding to the value $1$ (or the slope $1$ in the plane). In standard geometry, this is a single point at infinity or a single line. In Explicit Geometry, this is a discrete lattice of states lying on the line $y=x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    % Draw axes
+    \draw[->] (-0.5,0) -- (4.5,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,4.5) node[above] {$y$};
+    
+    % Draw the ray
+    \draw[dashed, blue] (0,0) -- (4.2,4.2) node[right] {Locus $[1:1]$};
+    
+    % Draw points
+    \filldraw[black] (1,1) circle (2pt) node[anchor=north west] {$(1,1)$};
+    \filldraw[black] (2,2) circle (2pt) node[anchor=north west] {$(2,2)$};
+    \filldraw[black] (3,3) circle (2pt) node[anchor=north west] {$(3,3)$};
+    \filldraw[black] (4,4) circle (2pt) node[anchor=north west] {$(4,4)$};
+    
+    % Annotations
+    \node at (2.5, 0.5) {Distinct States in $\QExp$};
+\end{tikzpicture}
+\captionof{figure}{The Projective Ray as a Lattice of States. Each black dot represents a unique valid state in the geometry. Standard geometry collapses these to a single object; we retain them as a sequence of increasing complexity.}
+\end{center}
+
+\section{Linear Transformations on Explicit States}
+
+The primary engine of movement in projective geometry is the linear transformation. We define these transformations as acting directly on the integer coordinates of the Explicit Triples.
+
+\begin{definition}[Explicit Linear Transformation]
+Let $M \in GL_3(\Z)$ be an invertible $3 \times 3$ matrix with integer entries. The action of $M$ on a state $\mathbf{p} = (x, y, z)^{\top} \in \PExp$ is defined by standard matrix-vector multiplication:
+\[
+\mathbf{p}' = M \mathbf{p} = \begin{pmatrix}
+a & b & c \\
+d & e & f \\
+g & h & i
+\end{pmatrix}
+\begin{pmatrix}
+x \\ y \\ z
+\end{pmatrix}
+=
+\begin{pmatrix}
+ax + by + cz \\
+dx + ey + fz \\
+gx + hy + iz
+\end{pmatrix}.
+\]
+\end{definition}
+
+The resulting state $\mathbf{p}'$ is computed using exact integer arithmetic. No division is performed, and no greatest common divisor (GCD) is computed to reduce the result.
+
+\begin{remark}[Preservation of Integrality]
+Since $M$ consists of integers and the initial state $\mathbf{p}$ consists of integers, the closure of the ring $\Z$ under addition and multiplication guarantees that $\mathbf{p}'$ is a valid integer triple. The determinant of $M$ being $\pm 1$ (for $SL_3(\Z)$) or non-zero ensures the transformation is invertible and preserves the dimension of the space, but even non-unimodular matrices are valid operators in this framework, provided they do not map non-zero states to the zero vector.
+\end{remark}
+
+\subsection{Example: The Projective Shear}
+Consider a shear transformation that displaces the $x$-coordinate based on the $y$-coordinate. This is a fundamental operation in generating complexity.
+Let the transformation matrix be:
+\[
+T = \begin{pmatrix}
+1 & 1 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{pmatrix}.
+\]
+Let the initial state be $\mathbf{p}_0 = (2, 3, 1)$. The transformed state is:
+\[
+\mathbf{p}_1 = T \mathbf{p}_0 = \begin{pmatrix}
+1(2) + 1(3) + 0(1) \\
+0(2) + 1(3) + 0(1) \\
+0(0) + 0(3) + 1(1)
+\end{pmatrix}
+=
+\begin{pmatrix}
+5 \\ 3 \\ 1
+\end{pmatrix}.
+\]
+The state evolves from $(2, 3, 1)$ to $(5, 3, 1)$. In this specific case, the denominator ($z$-coordinate) remains constant, but the internal complexity of the numerator has increased.
+
+\section{The Explicit Projective Line and Möbius Maps}
+
+A subset of particular interest is the Projective Line $\PLine$, which corresponds to the set of Explicit Rational Pairs $(n, d)$ discussed in the foundational algebra. Transformations on this line are governed by the Möbius group.
+
+\begin{definition}[Explicit Möbius Transformation]
+Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in GL_2(\Z)$. The action of $A$ on an Explicit Pair $\mathbf{x} = (n, q)^{\top}$ is:
+\[
+\mathbf{x}' = A \mathbf{x} = \begin{pmatrix} an + bq \\ cn + dq \end{pmatrix}.
+\]
+\end{definition}
+
+This definition aligns perfectly with the standard fractional linear transformation $f(z) = \frac{az+b}{cz+d}$, but with a crucial distinction: we calculate the numerator and denominator separately and explicitly.
+
+\begin{proposition}[Symbolic Consistency]
+The value projection $V(\mathbf{x}')$ of the transformed pair corresponds to the standard evaluation of the Möbius function on the value $V(\mathbf{x})$.
+\end{proposition}
+
+\begin{proof}
+Let $V(\mathbf{x}) = n/q$. The standard evaluation yields:
+\[
+\frac{a(n/q) + b}{c(n/q) + d} = \frac{\frac{an + bq}{q}}{\frac{cn + dq}{q}} = \frac{an + bq}{cn + dq}.
+\]
+This matches the ratio of the components of $\mathbf{x}'$. Thus, the Explicit Geometry is consistent with standard value theory, while retaining the structural information (the common factor $q$ that was implicitly canceled in the standard derivation).
+\end{proof}
+
+\subsection{Computational Trajectory: A Case Study}
+To demonstrate the divergence of the Explicit State from the reduced form, we examine the iteration of a simple Möbius map.
+Let $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$. This matrix generates the Fibonacci sequence and corresponds to the continued fraction expansion of the Golden Ratio.
+We start with the state $\mathbf{x}_0 = (1, 1)$.
+
+\begin{table}[h]
+\centering
+\caption{Evolution of Explicit States under $M$}
+\label{tab:mobius_evolution}
+\begin{tabular}{cccc}
+\toprule
+Step $k$ & Matrix Operation & Explicit State $(n_k, d_k)$ & Projected Value \\
+\midrule
+0 & Initial & $(1, 1)$ & $1$ \\
+1 & $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ & $(2, 1)$ & $2$ \\
+2 & $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ & $(3, 2)$ & $1.5$ \\
+3 & $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 3 \\ 2 \end{pmatrix}$ & $(5, 3)$ & $1.666\dots$ \\
+4 & $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 5 \\ 3 \end{pmatrix}$ & $(8, 5)$ & $1.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this sequence, the states $(n_k, d_k)$ are inherently coprime, so the Explicit State and the reduced fraction coincide. However, consider the matrix $M' = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ (a shear) acting on $(1, 1)$.
+
+\begin{table}[h]
+\centering
+\caption{Evolution of Explicit States under Shear $M'$}
+\label{tab:shear_evolution}
+\begin{tabular}{cccc}
+\toprule
+Step $k$ & Explicit State $(n_k, d_k)$ & Stability Potential $\sigma$ & Reduced Form \\
+\midrule
+0 & $(1, 1)$ & 0 & $1/1$ \\
+1 & $(2, 1)$ & 0 & $2/1$ \\
+2 & $(3, 1)$ & 0 & $3/1$ \\
+3 & $(4, 1)$ & 0 & $4/1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Now consider a scaling matrix $S = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$ acting on $(1, 1)$.
+
+\begin{table}[h]
+\centering
+\caption{Evolution under Scalar Multiplication}
+\label{tab:scalar_evolution}
+\begin{tabular}{cccc}
+\toprule
+Step $k$ & Explicit State $(n_k, d_k)$ & Stability Potential $\sigma$ & Reduced Form \\
+\midrule
+0 & $(1, 1)$ & 0 & $1/1$ \\
+1 & $(2, 2)$ & 1 & $1/1$ \\
+2 & $(4, 4)$ & 2 & $1/1$ \\
+3 & $(8, 8)$ & 3 & $1/1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table \ref{tab:scalar_evolution} illustrates the core divergence. In standard projective geometry, the system is static; the point is invariant under $S$. In Explicit Geometry, the system is dynamic; the state evolves, accumulating $\sigma$ (bit-depth complexity). This accumulation represents the ``aging'' or ``weighting'' of the point, a property essential for the physical interpretations in later works.
+
+\section{Stability Potential in Geometric Context}
+
+We formally define the metric of complexity within the projective plane.
+
+\begin{definition}[Unreduced Projective Height]
+For a state $\mathbf{p} = (x, y, z) \in \PExp$, the Unreduced Projective Height $H(\mathbf{p})$ is defined as the maximum magnitude among its components:
+\[
+H(\mathbf{p}) = \max(|x|, |y|, |z|).
+\]
+\end{definition}
+
+\begin{definition}[Geometric Stability Potential]
+The geometric stability potential $\sigma_G$ is the dyadic depth of the height:
+\[
+\sigma_G(\mathbf{p}) = D(H(\mathbf{p})),
+\]
+where $D$ is the integer bit-depth function defined in the foundational algebra.
+\end{definition}
+
+This metric provides a coordinate-independent measure of the computational resources required to represent the state. Unlike the standard logarithmic height used in Diophantine geometry, which operates on reduced fractions (and thus measures the complexity of the \textit{value}), $\sigma_G$ measures the complexity of the \textit{representation}.
+
+\section{Conclusion}
+
+We have defined the Projective Plane of Explicit Rationals, $\PExp$, as a geometry of distinct integer states rather than equivalence classes. We have shown that linear transformations in $GL_3(\Z)$ act lawfully on these states, preserving integrality and determinism.
+
+By refusing to identify scalar multiples of vectors, we retain the ability to track the arithmetic history of a point. This allows us to distinguish between a ``fresh'' point $(1, 1, 1)$ and a ``heavy'' point $(100, 100, 100)$ that has undergone significant processing. This distinction is the geometric foundation for the concept of Arithmetic Friction and will serve as the basis for the dynamical systems analyzed in subsequent papers.
+
+\end{document}

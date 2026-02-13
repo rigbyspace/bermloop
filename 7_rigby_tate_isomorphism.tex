@@ -1,0 +1,128 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=.4in}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} 
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\etaOp}{\eta}       
+\newcommand{\psiOp}{\psi}       
+\newcommand{\sigmaOp}{\sigma}   
+\newcommand{\State}{\mathcal{S}}
+
+\title{The Rigby-Tate Correspondence: Isomorphism of Dynamical Time and Canonical Height in Unreduced Systems}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We establish a rigorous isomorphism between the time evolution of a rational dynamical system and the scalar multiplication operation on elliptic curves. We replace heuristic magnitude arguments with strict bounds on the Stability Potential of the integer components. We prove that the dynamical time required to simulate the arithmetic operation of multiplying a point by a scalar scales quadratically with the scalar. This result, termed the Rigby-Tate Correspondence, identifies the dynamical resource of time in the automaton with the arithmetic resource of height in Diophantine geometry. This unification suggests that the complexity of a number is physically identical to the history of its generation.
+\end{abstract}
+
+\section{Introduction}
+
+In Arithmetic Geometry, the complexity of a rational point on an elliptic curve is measured by its Canonical Height. This metric quantifies the size of the coordinates required to represent the point. A fundamental property of the height is its quadratic growth: the height of a point multiplied by an integer scales with the square of that integer.
+
+In Computational Complexity and Dynamical Systems, the cost of a process is measured by Time, defined as the number of iterations or state transitions required to reach a target state.
+
+We propose that within the framework of Unreduced Rational Dynamics, these two measures are identical. We demonstrate that the Rational Euler Automaton, defined in previous works, generates arithmetic complexity at a linear rate per time step. Consequently, to generate the state corresponding to a scalar multiple, the automaton must run for a time proportional to the square of the scalar. This correspondence bridges the gap between the static properties of numbers (geometry) and the dynamic properties of their generation (physics).
+
+\section{The Dynamical System}
+
+We utilize the Rational Euler Cycle defined in Paper 3. The system state is a vector in the product space of Explicit Rationals. The evolution is driven by the transition matrix derived from the Aggregate Transform and the Reciprocal Exchange.
+
+\subsection{Dynamical Growth Rate}
+Let the state at time t be denoted by the vector v. The evolution is governed by the linear recurrence relation defined by the transition matrix.
+\[
+v_{t+1} = M_{\mathcal{E}} v_t
+\]
+Since the matrix has a dominant real eigenvalue strictly greater than one, the magnitude of the integer components of the state vector grows geometrically.
+\[
+|v_t| \approx \lambda^t |v_0|
+\]
+We define the Stability Potential of the state as the integer denominator. Since the denominator is a component of the state vector, it also grows geometrically.
+\[
+\sigmaOp(S_t) \approx \lambda^t \sigmaOp(S_0)
+\]
+This implies that the number of digits (or the order of magnitude) required to represent the state grows linearly with time. Each cycle of the automaton adds a constant amount of information to the system.
+
+\section{Arithmetic Bit-Width Growth}
+
+We now analyze the growth of the coordinates of a point on an elliptic curve under scalar multiplication. Let P be a point on an elliptic curve. Let the coordinates of P be represented by Explicit Rational Pairs.
+
+\subsection{Division Polynomials}
+The coordinates of the multiple mP are given by the division polynomials. If the x-coordinate of P is the rational pair (n, d), then the x-coordinate of mP is given by a rational function involving polynomials of degree m squared.
+\[
+x(mP) = \frac{\phi_m(P)}{\psi_m(P)^2}
+\]
+In the domain of Explicit Rationals, we do not evaluate the fraction to a real number. Instead, we compute the numerator and denominator explicitly.
+The numerator is a homogeneous polynomial of degree m squared in terms of the initial coordinates.
+The denominator is a homogeneous polynomial of degree m squared minus one (adjusted to m squared in projective coordinates).
+
+\subsection{Growth of Stability Potential}
+Let the initial Stability Potential of P be sigma zero. Since the polynomials are homogeneous of degree m squared, the magnitude of the resulting coordinates for mP will be raised to the power of m squared relative to the inputs.
+\[
+\sigmaOp(mP) \approx \sigmaOp(P)^{m^2}
+\]
+This is a purely algebraic consequence of the group law on the curve. The complexity of the point explodes quadratically in the exponent.
+
+\section{The Rigby-Tate Correspondence}
+
+We now equate the information content of the two systems. We seek the dynamical time t required for the automaton to generate a state with the same Stability Potential as the point mP.
+
+\subsection{The Equivalence Equation}
+From the dynamical analysis, the Stability Potential grows as the eigenvalue raised to the power of time.
+\[
+\sigmaOp_{dyn}(t) \approx \lambda^t
+\]
+From the arithmetic analysis, the Stability Potential grows as the base raised to the power of the scalar squared.
+\[
+\sigmaOp_{arith}(m) \approx B^{m^2}
+\]
+To find the correspondence, we equate the magnitudes of the Stability Potentials.
+\[
+\lambda^t \approx B^{m^2}
+\]
+We solve for t in terms of m. Since both sides represent exponential growth of the integer values, we compare the exponents of the growth.
+\[
+t \cdot \text{constant}_1 \approx m^2 \cdot \text{constant}_2
+\]
+\[
+t \propto m^2
+\]
+
+\subsection{The Theorem}
+We formally state the Rigby-Tate Correspondence. Let t be the number of steps in the rational dynamical system required to generate a state with Arithmetic Friction equal to the Unreduced Height of mP. Then t scales as the square of m.
+\[
+t = \Theta(m^2)
+\]
+This theorem proves that the "Time" of the dynamical system is isomorphic to the "Height" of the arithmetic geometry.
+
+\section{Physical Interpretation}
+
+This correspondence has profound implications for the physical interpretation of the system.
+
+\subsection{Time is Height}
+In the dynamical view, the system evolves linearly in time. In the geometric view, the system climbs the "height" of the elliptic curve. The correspondence implies that what we perceive as the static complexity of an object (its height or mass) is actually a record of the dynamical time required to create it.
+
+\subsection{Mass is Friction}
+In Paper 5 (Relativity), we identified Stability Potential with Mass. In this paper, we identified Stability Potential with Height. By transitivity, Mass is Height.
+A particle is "heavy" because it is "high up" in the arithmetic tree of the universe. Its mass is a measure of the computational work (time) that has been invested in its history.
+
+\section{Conclusion}
+
+We have established the Rigby-Tate Correspondence, a rigorous link between the dynamical time of an unreduced automaton and the canonical height of arithmetic geometry. By analyzing the growth rates of Stability Potential in both systems, we proved that the time required to simulate scalar multiplication scales quadratically.
+
+This result unifies the physical concept of time with the number-theoretic concept of height. It suggests that the "Rational Torus" is not merely a simulation of an elliptic curve, but a computational isomorph that unfolds the algebraic complexity of the group law into a linear time dimension.
+
+\end{document}

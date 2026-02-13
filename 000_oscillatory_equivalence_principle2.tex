@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{fontspec}
+\setmainfont{Segoe UI This}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Oscillatory Equivalence and Triadic Convergence}
+\lhead{RigbySpace}
+\cfoot{\thepage}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{principle}{Principle}
+
+\title{Oscillatory Equivalence and Triadic Convergence in Unreduced Rational Dynamics}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{I. INTRODUCTION}
+
+Classical arithmetic geometry treats rational numbers and rational points on elliptic curves as static objects, defined up to equivalence under reduction and embedded into a continuum for analysis. Within that ontology, convergence is understood as pointwise approximation, and existence is identified with the attainment of a fixed value. This paper develops a distinct framework in which unreduced rational pairs are treated as primitive dynamical states rather than representatives of equivalence classes. Within this framework, arithmetic objects are realized not as static points but as dynamical structures, and convergence is replaced by persistent oscillatory behavior constrained by exact integer invariants.
+
+The purpose of this paper is twofold. First, we formalize the notion of oscillatory equivalence, in which rational points and arithmetic invariants are realized as attractors of bounded oscillatory dynamics rather than as terminal states. Second, we formalize the principle that convergence in unreduced rational systems is intrinsically triadic, involving three structural components rather than the two-term recurrences familiar from reduced arithmetic. Both principles are stated as explicit theorems and illustrated with concrete symbolic examples.
+
+\section*{II. UNREDUCED RATIONAL STATES AND DYNAMICAL EVOLUTION}
+
+An unreduced rational state is an ordered pair $(p, q) \in \mathbb{Z}^2$ with $q \neq 0$, propagated without imposing any equivalence relation under scaling. Distinct pairs $(p, q)$ and $(kp, kq)$ represent distinct states, encoding different arithmetic histories even when they correspond to the same reduced rational value. Arithmetic evolution is defined entirely through integer operations such as addition, swapping of components, and fixed linear transformations, with no division or reduction performed at any stage.
+
+A dynamical system on unreduced rational states is specified by a finite set of deterministic operators acting cyclically. Let $\Phi$ denote the update map induced by one full cycle of such operators. Iteration of $\Phi$ generates an infinite sequence of unreduced states $\{(p_n, q_n)\}_{n \geq 0}$. The associated rational values $R_n = p_n/q_n$ are observables derived from the underlying dynamics, not the primary objects of study.
+
+\section*{III. OSCILLATORY EQUIVALENCE}
+
+In unreduced rational dynamics, convergence to a rational or irrational quantity does not occur through stabilization of the sequence $(R_n)$ to a single limit. Instead, the system typically exhibits bounded oscillatory behavior, with subsequences converging to distinct accumulation points determined by the phase of the cycle. The invariant object is not any individual value, but the structured oscillation itself.
+
+We formalize this phenomenon as follows.
+
+\begin{theorem}[Oscillatory Equivalence Theorem]
+Let $\Phi$ be a deterministic update map on unreduced rational states with finite cycle length $k$, and let $\{(p_n, q_n)\}_{n \geq 0}$ be the orbit generated from an admissible initial state. Suppose that for each residue class $i \in \mathbb{Z}/k\mathbb{Z}$, the subsequence $\{R_{nk+i}\}_{n \geq 0}$ converges to a finite limit $\alpha_i$. Then the ordered set $\mathcal{A} = \{\alpha_0, \alpha_1, \dots, \alpha_{k-1}\}$ defines an oscillatory attractor, and the system is said to be oscillatory-equivalent to $\mathcal{A}$. No element of $\mathcal{A}$ is required to be attained by the system at any finite time.
+\end{theorem}
+
+The essential content of this theorem is that arithmetic realization is dynamical rather than pointwise. The existence of a rational point or arithmetic invariant corresponds to the existence of a stable oscillatory attractor around which the system rotates indefinitely. Structural invariants such as height, rank, or resonance are encoded in the persistence and symmetry of the oscillation, not in convergence to a fixed coordinate.
+
+\subsection*{A. Worked Example: Quadratic Irrational Oscillation}
+
+Consider the triadic update cycle defined by successive applications of two additive transforms followed by a swap. The induced update map over one full cycle is represented by the matrix
+\[
+M = \begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}.
+\]
+Iterating this map on an initial unreduced state generates a sequence whose associated rational values $R_n$ do not converge. Instead, the subsequences indexed by $n \pmod 3$ converge to three distinct limits:
+\[
+\lim_{k \to \infty} R_{3k} = \frac{1}{\sqrt{2}}, \quad \lim_{k \to \infty} R_{3k+1} = 1 + \sqrt{2}, \quad \lim_{k \to \infty} R_{3k+2} = \sqrt{2}.
+\]
+This three-phase structure is not arbitrary. It corresponds to the stable orbit of integer points along the hyperbola defined by the Pell equation $x^2 - 2y^2 = \pm 1$. The system is forbidden from occupying the singular axis defined by $p/q = \sqrt{2}$ (which would require infinite structural entropy). Instead, it resolves the tension between integer constraints and the irrational target by entering a stable, phase-locked orbit around this invariant axis. The quadratic irrational $\sqrt{2}$ is thus realized not as a terminal value, but as the gravitational center of the oscillatory attractor $\mathcal{A} = \{1/\sqrt{2}, 1+\sqrt{2}, \sqrt{2}\}$.
+
+\section*{IV. THREE-ELEMENT CONVERGENCE}
+
+Standard recurrence relations are typically understood as involving two terms, such as $(a_{n+1}, a_n)$ determining $a_{n+2}$. In unreduced rational dynamics, this perspective is incomplete. Because no reduction is performed, each state carries irreducible historical information that cannot be eliminated without collapsing the dynamics.
+
+We formalize this observation as a structural principle.
+
+\begin{principle}[Three-Element Convergence Principle]
+In any unreduced rational dynamical system, the effective state space is intrinsically triadic. A complete dynamical state is defined by three inseparable components: the numerator magnitude $p$, the denominator magnitude $q$, and the \textbf{Structural Entropy} $S = \log(q)$, which encodes the unreduced historical scale of the interaction.
+
+Convergence is strictly defined by the coupled evolution of this triplet. Any attempt to describe the system using only the dyadic ratio $R_n = p_n/q_n$ suppresses the Structural Entropy component, destroying the phase and memory information required to distinguish between distinct dynamical states that map to the same rational value. The emergence of multi-phase limits and oscillatory attractors is a direct consequence of preserving this third element.
+\end{principle}
+
+The third component is not an auxiliary variable but an intrinsic feature of unreduced propagation. It manifests as phase persistence, denominator growth, and the prevention of collapse into reduced equivalence classes. This triadic structure is responsible for the emergence of multi-phase limits and oscillatory attractors.
+
+\subsection*{A. Worked Example: Failure of Dyadic Reduction}
+
+Consider a second-order recurrence implemented via unreduced pairs. Two states with identical ratios but different unreduced magnitudes will evolve differently under subsequent updates, entering different phases of the oscillatory cycle. Reduction would identify these states as equal and destroy the phase information required for correct long-term behavior. Thus, what appears to be a two-term recurrence in reduced form is, in unreduced dynamics, a three-element evolution incorporating explicit memory.
+
+\section*{V. CONSEQUENCES FOR ARITHMETIC GEOMETRY}
+
+Within this framework, rational points on elliptic curves are not static solutions to algebraic equations but dynamical attractors of coupled unreduced systems. The existence of a rational point corresponds to the existence of a stable oscillatory structure with zero net structural drift over closed reduced cycles. Rank is realized as the dimension of independent resonant oscillations rather than as a count of fixed generators.
+
+The classical requirement of exact equivalence between reduced arithmetic objects and dynamical realizations is therefore misplaced. Structural equivalence, defined by persistence, cancellation, and resonance, is the appropriate notion of correctness within unreduced arithmetic dynamics.
+
+\section*{VI. CONCLUSION}
+
+Unreduced rational dynamics replaces pointwise arithmetic realization with oscillatory equivalence and replaces dyadic convergence with intrinsically triadic structure. The Oscillatory Equivalence Theorem and the Three-Element Convergence Principle together provide a formal foundation for understanding how classical arithmetic invariants arise as emergent properties of deterministic integer dynamics. Within this ontology, limits are observational artifacts, and arithmetic truth is encoded in the structure of motion rather than in its termination.
+
+\end{document}

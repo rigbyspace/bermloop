@@ -1,0 +1,463 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+%\usetkzobj{all}
+\usepackage{fontspec}
+\setmainfont{Segoe UI This}
+
+\geometry{
+  a4paper,
+  margin=.4in,
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  xleftmargin=1em,
+  xrightmargin=1em,
+}
+
+\title{The Algebra of Explicit Rationals: Axioms of Unreduced Arithmetic and Vacuum Logic}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We introduce the algebra of Explicit Rational Pairs, a discrete domain where rational numbers are treated not as equivalence classes but as distinct configurational states. We reject the axiom of simplification and the continuum hypothesis, constructing a system where arithmetic history is conserved within the state itself. We define three fundamental dynamical operators: the Aggregate Transform, the Linear Transform, and the Transformative Reciprocal. Furthermore, we formalize a Vacuum Logic to handle arithmetic singularities, distinguishing between Numerical Vacuum and Constraint Vacuum. We prove that operations on Constraint Vacua result in stable Suspended States rather than undefined behavior, establishing a deterministic arithmetic capable of handling singularities through structural preservation. This framework provides a foundation for simulating complex physical dynamics where irrationality emerges as a statistical artifact of high-frequency rational oscillation, rather than an ontological primitive.
+\end{abstract}
+
+\section{Introduction}
+
+In classical number theory, the rational numbers are constructed as the quotient field of integer pairs under an equivalence relation. This reduction, typically performed by dividing out the greatest common divisor (GCD), discards the structural history of the number's formation. We posit that for dynamical systems simulating physical or arithmetic complexity, this loss of information is non-trivial. The act of simplification is an anthropomorphic projection of our own computational poverty onto a system that has infinite capacity. The universe, in this view, does not perform a GCD operation to save memory; rather, the unreduced state is the only true physical state.
+
+We therefore construct the domain of Explicit Rationals, where no reduction is performed. In this domain, the denominator serves as a strictly increasing metric of interaction history, which we term Stability Potential. This paper establishes the definitions, operators, and logic required to compute consistently within this unreduced framework, specifically addressing the handling of arithmetic singularities through a conservation law of the numerator. We demonstrate that this framework provides a consistent foundation for the study of unreduced rational systems, where complex dynamics and irrational constants emerge as statistical artifacts of discrete, integer-only operations.
+
+\section{The Domain of Explicit Rationals}
+
+\subsection{Definition of the Explicit Rational Pair}
+
+An Explicit Rational Pair (ERP) is an ordered tuple $(n, d)$ where $n$ and $d$ are integers. The set of all such pairs is denoted by the symbol for Explicit Rationals. The pair represents the rational value $n/d$.
+
+\subsection{Axiom of Structural Equality}
+
+Two pairs $A$ and $B$ are equal if and only if their components are identical. Equality of value does not imply equality of state. The pairs $(2, 4)$ and $(1, 2)$ are distinct states. While they map to the same value under projection to the rationals, $(2, 4)$ possesses higher entropy than $(1, 2)$. The prime factorization of the components encodes the lineage of the state.
+
+\subsection{Axiom of Structural Integrity}
+
+The syntactic structure of an Explicit Rational Pair must be preserved during all operations. No simplification, reduction, or division is permitted unless explicitly directed. The unreduced history of integer operations contains structural information essential for physical modeling.
+
+\section{Dual Arithmetic Structures}
+
+The domain supports two distinct arithmetic structures. The choice of arithmetic dictates the identity element and the growth characteristics of the system.
+
+\subsection{Standard Arithmetic}
+
+This mode corresponds to the standard addition of fractions, representing physical interaction and mass generation. For pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the sum is defined as the pair consisting of the cross-product sum in the numerator and the product of denominators in the denominator.
+
+\begin{definition}[Standard Addition $\boxplus$]
+Given two Explicit Rational Pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the Standard Sum is defined as:
+$$A \boxplus B := (n_a d_b + n_b d_a, d_a d_b)$$
+\end{definition}
+
+The identity element for Standard Addition is the Standard Vacuum $(0, 1)$. Adding this element to any pair preserves the pair exactly. Under Standard Addition, the denominator magnitude grows quadratically relative to the inputs. This corresponds to the accumulation of inertial mass. Both associativity and commutativity hold for this operation.
+
+\subsubsection{Proof of Commutativity for Standard Addition}
+
+We demonstrate that the order of operands does not affect the resulting state. Let $A = (n_a, d_a)$ and $B = (n_b, d_b)$ be two Explicit Rational Pairs. We calculate $A \boxplus B$ and $B \boxplus A$ separately.
+
+$$A \boxplus B = (n_a d_b + n_b d_a, d_a d_b)$$
+$$B \boxplus A = (n_b d_a + n_a d_b, d_b d_a)$$
+
+Since integer addition and multiplication are commutative, we have $n_a d_b + n_b d_a = n_b d_a + n_a d_b$ and $d_a d_b = d_b d_a$. Therefore, the resulting pairs are structurally identical.
+
+\begin{proposition}[Commutativity of Standard Addition]
+For any two Explicit Rational Pairs $A$ and $B$, $A \boxplus B = B \boxplus A$.
+\end{proposition}
+
+\subsubsection{Proof of Associativity for Standard Addition}
+
+We demonstrate that the grouping of operands does not affect the resulting state. Let $A = (n_a, d_a)$, $B = (n_b, d_b)$, and $C = (n_c, d_c)$ be three Explicit Rational Pairs. We calculate $(A \boxplus B) \boxplus C$ and $A \boxplus (B \boxplus C)$ separately.
+
+First, calculate the left side: $(A \boxplus B) \boxplus C$.
+$$A \boxplus B = (n_a d_b + n_b d_a, d_a d_b)$$
+$$(A \boxplus B) \boxplus C = (n_{A \boxplus B} d_c + n_c d_{A \boxplus B}, d_{A \boxplus B} d_c)$$
+Substitute the components of $A \boxplus B$:
+$$(A \boxplus B) \boxplus C = ((n_a d_b + n_b d_a) d_c + n_c (d_a d_b), (d_a d_b) d_c)$$
+Expand the numerator:
+$$n_{LHS} = n_a d_b d_c + n_b d_a d_c + n_c d_a d_b$$
+Expand the denominator:
+$$d_{LHS} = d_a d_b d_c$$
+
+Next, calculate the right side: $A \boxplus (B \boxplus C)$.
+$$B \boxplus C = (n_b d_c + n_c d_b, d_b d_c)$$
+$$A \boxplus (B \boxplus C) = (n_a d_{B \boxplus C} + n_{B \boxplus C} d_a, d_a d_{B \boxplus C})$$
+Substitute the components of $B \boxplus C$:
+$$A \boxplus (B \boxplus C) = (n_a (d_b d_c) + (n_b d_c + n_c d_b) d_a, d_a (d_b d_c))$$
+Expand the numerator:
+$$n_{RHS} = n_a d_b d_c + n_b d_c d_a + n_c d_b d_a$$
+Expand the denominator:
+$$d_{RHS} = d_a d_b d_c$$
+
+Since integer addition and multiplication are commutative, $n_{LHS} = n_{RHS}$ and $d_{LHS} = d_{RHS}$. Therefore, the resulting pairs are structurally identical.
+
+\begin{proposition}[Associativity of Standard Addition]
+For any three Explicit Rational Pairs $A$, $B$, and $C$, $(A \boxplus B) \boxplus C = A \boxplus (B \boxplus C)$.
+\end{proposition}
+
+\subsection{Mediant Arithmetic}
+
+This mode corresponds to the mediant operation, representing topological traversal and low-friction exploration. For pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the Mediant Sum is defined as the component-wise sum of the numerators and denominators.
+
+\begin{definition}[Mediant Addition $\oplus$]
+Given two Explicit Rational Pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the Mediant Sum is defined as:
+$$A \oplus B := (n_a + n_b, d_a + d_b)$$
+\end{definition}
+
+The identity element for Mediant Addition is the Mediant Vacuum $(0, 0)$. Adding this element to any pair preserves the pair exactly. The distinction between the Standard Vacuum and the Mediant Vacuum is strictly operational. If the system is operating under Mediant Arithmetic rules, the identity is $(0, 0)$. If the system is operating under Standard Arithmetic rules, the identity is $(0, 1)$. Attempting to use the Standard Vacuum in a Mediant context results in damping, while using the Mediant Vacuum in a Standard context is undefined without Vacuum Logic.
+
+\subsubsection{Proof of Commutativity for Mediant Addition}
+
+We demonstrate that the order of operands does not affect the resulting state. Let $A = (n_a, d_a)$ and $B = (n_b, d_b)$ be two Explicit Rational Pairs. We calculate $A \oplus B$ and $B \oplus A$ separately.
+
+$$A \oplus B = (n_a + n_b, d_a + d_b)$$
+$$B \oplus A = (n_b + n_a, d_b + d_a)$$
+
+Since integer addition is commutative, we have $n_a + n_b = n_b + n_a$ and $d_a + d_b = d_b + d_a$. Therefore, the resulting pairs are structurally identical.
+
+\begin{proposition}[Commutativity of Mediant Addition]
+For any two Explicit Rational Pairs $A$ and $B$, $A \oplus B = B \oplus A$.
+\end{proposition}
+
+\subsubsection{Proof of Associativity for Mediant Addition}
+
+We demonstrate that the grouping of operands does not affect the resulting state. Let $A = (n_a, d_a)$, $B = (n_b, d_b)$, and $C = (n_c, d_c)$ be three Explicit Rational Pairs. We calculate $(A \oplus B) \oplus C$ and $A \oplus (B \oplus C)$ separately.
+
+First, calculate the left side: $(A \oplus B) \oplus C$.
+$$A \oplus B = (n_a + n_b, d_a + d_b)$$
+$$(A \oplus B) \oplus C = ((n_a + n_b) + n_c, (d_a + d_b) + d_c)$$
+Expand the components:
+$$n_{LHS} = n_a + n_b + n_c$$
+$$d_{LHS} = d_a + d_b + d_c$$
+
+Next, calculate the right side: $A \oplus (B \oplus C)$.
+$$B \oplus C = (n_b + n_c, d_b + d_c)$$
+$$A \oplus (B \oplus C) = (n_a + (n_b + n_c), d_a + (d_b + d_c))$$
+Expand the components:
+$$n_{RHS} = n_a + n_b + n_c$$
+$$d_{RHS} = d_a + d_b + d_c$$
+
+Since integer addition is associative, $n_{LHS} = n_{RHS}$ and $d_{LHS} = d_{RHS}$. Therefore, the resulting pairs are structurally identical.
+
+\begin{proposition}[Associativity of Mediant Addition]
+For any three Explicit Rational Pairs $A$, $B$, and $C$, $(A \oplus B) \oplus C = A \oplus (B \oplus C)$.
+\end{proposition}
+
+\subsubsection{Analysis of Distributivity}
+
+We investigate the interaction between Standard Addition ($\boxplus$) and Mediant Addition ($\oplus$) by testing distributivity. We calculate $A \boxplus (B \oplus C)$ and $(A \boxplus B) \oplus (A \boxplus C)$ separately.
+
+First, calculate the left side: $A \boxplus (B \oplus C)$.
+$$B \oplus C = (n_b + n_c, d_b + d_c)$$
+$$A \boxplus (B \oplus C) = (n_a (d_b + d_c) + (n_b + n_c) d_a, d_a (d_b + d_c))$$
+Expand the numerator:
+$$n_{LHS} = n_a d_b + n_a d_c + n_b d_a + n_c d_a$$
+Expand the denominator:
+$$d_{LHS} = d_a d_b + d_a d_c$$
+
+Next, calculate the right side: $(A \boxplus B) \oplus (A \boxplus C)$.
+$$A \boxplus B = (n_a d_b + n_b d_a, d_a d_b)$$
+$$A \boxplus C = (n_a d_c + n_c d_a, d_a d_c)$$
+$$(A \boxplus B) \oplus (A \boxplus C) = ((n_a d_b + n_b d_a) + (n_a d_c + n_c d_a), (d_a d_b) + (d_a d_c))$$
+Expand the numerator:
+$$n_{RHS} = n_a d_b + n_b d_a + n_a d_c + n_c d_a$$
+Expand the denominator:
+$$d_{RHS} = d_a d_b + d_a d_c$$
+
+Since $n_{LHS} = n_{RHS}$ and $d_{LHS} = d_{RHS}$, distributivity holds.
+
+\begin{proposition}[Distributivity]
+Standard Addition distributes over Mediant Addition: $A \boxplus (B \oplus C) = (A \boxplus B) \oplus (A \boxplus C)$.
+\end{proposition}
+
+\section{Fundamental Dynamical Operators}
+
+We define the unary and binary operators that drive the dynamics of the system.
+
+\subsection{Aggregate Transform}
+
+The operator $\eta$ accumulates the denominator into the numerator. This operator drives asymptotic growth and is central to the generation of continued fraction structures.
+
+\begin{definition}[Aggregate Transform $\eta$]
+Given an Explicit Rational Pair $(n, d)$, the Aggregate Transform is defined as:
+$$\eta(n, d) = (n + d, n)$$
+\end{definition}
+
+\subsection{Linear Transform}
+
+The operator $\lambda$ increments the numerator by the denominator, preserving the denominator.
+
+\begin{definition}[Linear Transform $\lambda$]
+Given an Explicit Rational Pair $(n, d)$, the Linear Transform is defined as:
+$$\lambda(n, d) = (n + d, d)$$
+\end{definition}
+
+\subsection{Transformative Reciprocal}
+
+The operator $\psi$ acts on two coupled streams $A$ and $B$. It exchanges the denominator of one with the numerator of the other.
+
+\begin{definition}[Transformative Reciprocal $\psi$]
+Given two coupled Explicit Rational Pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$, the Transformative Reciprocal is defined as:
+$$\psi(A, B) = ((d_b, n_a), (d_a, n_b))$$
+\end{definition}
+
+This operator is the source of non-linearity. It couples the history of one stream to the force of another, enabling complex feedback loops without arithmetic reduction.
+
+\subsection{Algebraic Properties of the Transformative Reciprocal}
+
+The operator $\psi$ is an involution composed with a permutation. Applying it twice returns the original states, but swapped.
+
+\begin{proposition}[Involution Property of $\psi$]
+The operator $\psi$ is an involution on the coupled state space $\mathcal{S} \times \mathcal{S}$ that swaps the components:
+$$\psi(\psi(A, B)) = (B, A)$$
+\end{proposition}
+
+\begin{proof}
+Let $A = (n_a, d_a)$ and $B = (n_b, d_b)$. We apply $\psi$ once:
+$$\psi(A, B) = ((d_b, n_a), (d_a, n_b)) = (A', B')$$
+where $A' = (n_{a'}, d_{a'}) = (d_b, n_a)$ and $B' = (n_{b'}, d_{b'}) = (d_a, n_b)$.
+
+Now we apply $\psi$ again to the resulting pair $(A', B')$:
+$$\psi(A', B') = ((d_{b'}, n_{a'}), (d_{a'}, n_{b'}))$$
+Substitute the components of $A'$ and $B'$:
+$$d_{b'} = n_b$$
+$$n_{a'} = d_b$$
+$$d_{a'} = n_a$$
+$$n_{b'} = d_a$$
+So, $\psi(A', B') = ((n_b, d_b), (n_a, d_a)) = (B, A)$.
+\end{proof}
+
+This property ensures that the operation is reversible and information-conserving.
+
+\section{Vacuum Logic and Suspended States}
+
+Standard arithmetic is undefined for denominators of zero. In this framework, we define a rigorous logic to handle these states without system failure.
+
+\subsection{The Constraint Vacuum}
+
+A Constraint Vacuum is a state where the denominator is zero but the numerator is non-zero.
+
+\begin{axiom}[Constraint Vacuum $V_C$]
+A state where the reference frame is lost but historical magnitude is preserved.
+$$\forall s \in \mathcal{S}, \quad [d_s = 0 \land n_s \neq 0] \implies s \in V_C$$
+This state never collapses. It persists as a suspended potential.
+\end{axiom}
+
+\subsection{Axiom of Numerator Conservation}
+
+Information encoded in the numerator of a Constraint Vacuum cannot be destroyed by the absence of a denominator. The state must persist until a lawful operation restores its context.
+
+\subsection{Suspended States}
+
+When an operation requires a denominator that is absent, the operation does not evaluate. Instead, it yields a Suspended State. The addition of a valid pair and a Constraint Vacuum yields a tuple containing both operands. The system enters a dual-state propagation mode where the components evolve independently until resolved.
+
+\begin{axiom}[Vacuum Propagation]
+For any standard arithmetic operator $\mathcal{O}$ (excluding $\psi$), an operation involving a Constraint Vacuum results in a state tuple (Superposition):
+$$\mathcal{O}(s \in V_C, x) \to [s, x]$$
+The states propagate independently until a context-restoring operator is applied.
+\end{axiom}
+
+\subsection{Resolution via Transformative Reciprocal}
+
+A Suspended State may be resolved by the Transformative Reciprocal operator, which restores denominator context. Applying the Transformative Reciprocal to the tuple components moves the zero denominator to the numerator position. The term with a zero numerator collapses to the Standard Vacuum. The term with the restored denominator becomes a valid pair. The singularity is resolved.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2cm, auto]
+    % Nodes
+    \node (A) at (0, 0) [draw, rectangle, minimum width=3cm, minimum height=1cm] {State A $(n_a, d_a)$};
+    \node (B) at (6, 0) [draw, rectangle, minimum width=3cm, minimum height=1cm] {Vacuum B $(n_b, 0)$};
+    \node (Suspended) at (3, -2) [draw, rectangle, minimum width=5cm, minimum height=1cm] {Suspended State $[(n_a, d_a), (n_b, 0)]$};
+    \node (Resolved) at (3, -4) [draw, rectangle, minimum width=5cm, minimum height=1cm] {Resolved State $((d_b, n_a), (d_a, n_b))$};
+    \node (Final) at (3, -6) [draw, rectangle, minimum width=5cm, minimum height=1cm] {Final State $((0, 1), (d_a, n_b))$};
+
+    % Arrows
+    \draw[->, thick] (A) -- (Suspended) node[midway, left] {Suspension};
+    \draw[->, thick] (B) -- (Suspended) node[midway, right] {Suspension};
+    \draw[->, thick] (Suspended) -- (Resolved) node[midway, right] {Twist $\psi$};
+    \draw[->, thick] (Resolved) -- (Final) node[midway, right] {Collapse};
+\end{tikzpicture}
+\caption{The Resolution of a Suspended State via the Transformative Reciprocal. This flowchart illustrates the deterministic process by which a constraint vacuum, when encountered during an arithmetic operation, results in a suspended state. The Transformative Reciprocal operator $\psi$ then resolves this state by rearranging components, leading to a final state where the constraint vacuum collapses to a numerical vacuum and the original numerator is preserved.}
+\end{figure}
+
+\section{Mechanics Demonstration: Constraint Vacuum Resolution}
+
+We demonstrate the resolution process with a worked example. Consider a system state where a standard addition operation is required between a valid pair $A = (5, 3)$ and a constraint vacuum $B = (11, 0)$.
+
+\subsection{Step 1: The Suspended State}
+
+The operation required is $A \boxplus B$. Since $B$ is a constraint vacuum, standard arithmetic rules (Definition 3.1) cannot be applied directly. According to the Axiom of Vacuum Propagation (Axiom 5.3), the operation does not evaluate to a single scalar value. Instead, it yields a Suspended State, which is a composite tuple containing both operands.
+
+$$A \boxplus B \to [A, B] = [(5, 3), (11, 0)]$$
+
+The system now enters a dual-state propagation mode where the components evolve independently until resolved. The numerator $n_b = 11$ is conserved, as required by the Axiom of Numerator Conservation (Axiom 5.2).
+
+\subsection{Step 2: Resolution via Transformative Reciprocal}
+
+The Transformative Reciprocal operator $\psi$ is the sole lawful method to resolve a Constraint Vacuum. We apply $\psi$ to the composite state $[A, B]$.
+
+$$\psi(A, B) = \psi((n_a, d_a), (n_b, d_b)) = ((d_b, n_a), (d_a, n_b))$$
+
+Substituting the values $A = (5, 3)$ and $B = (11, 0)$:
+
+$$\psi((5, 3), (11, 0)) = ((0, 5), (3, 11))$$
+
+The result is a new composite state where the zero denominator from $B$ has been moved to the numerator position of the first component, and the numerator from $B$ has been moved to the denominator position of the second component.
+
+\subsection{Step 3: Collapse to Standard Vacuum}
+
+The first component of the resolved state is $(0, 5)$. According to Axiom 3.1 (Fractional Zero), a zero magnitude with a valid reference context collapses to the canonical unit vacuum $(0, 1)$.
+
+$$(0, 5) \to (0, 1)$$
+
+The final state of the system after resolution is $((0, 1), (3, 11))$. The constraint vacuum has been resolved, and its numerator (11) has been preserved in the denominator of the new state $(3, 11)$.
+
+\section{Stability Potential}
+
+We require a metric for the complexity or weight of a state. To avoid continuum functions, we define this strictly as the integer denominator.
+
+\subsection{Definition of Stability Potential}
+
+The Stability Potential $\sigma$ of a state is its integer denominator.
+
+\begin{definition}[Stability Potential $\sigma$]
+Given an Explicit Rational Pair $(n, d)$, the Stability Potential is defined as:
+$$\sigma(n, d) = d$$
+\end{definition}
+
+\subsection{Interpretation}
+
+This metric quantifies the inertia of the state against change. High Stability Potential implies a long history of interaction or deep topological traversal. In this framework, we compare complexities directly using integer inequalities on the squared magnitude of the denominators.
+
+\section{Computational Validation}
+
+To demonstrate the deterministic nature of the Vacuum Logic and the resolution process, we provide a Python implementation of the core operators and a simulation of the constraint vacuum resolution. The code strictly adheres to integer arithmetic and avoids all forbidden operations.
+
+\begin{lstlisting}
+# Python Implementation of Explicit Rational Algebra and Vacuum Logic
+
+# --- Core Definitions ---
+
+# Explicit Rational Pair (n, d) represented as a tuple.
+# Structural equality: (n1, d1) == (n2, d2) iff n1 == n2 and d1 == d2.
+
+# --- Vacuum Logic Axioms ---
+
+def numerical_vacuum_collapse(pair):
+    """Axiom 3.1: Collapse (0, d) -> (0, 1) if d != 0."""
+    n, d = pair
+    if n == 0 and d != 0:
+        return (0, 1)
+    return pair
+
+def is_constraint_vacuum(pair):
+    """Axiom 3.3: Check for Constraint Vacuum (n, 0) where n != 0."""
+    n, d = pair
+    return d == 0 and n != 0
+
+# --- Arithmetic Operators ---
+
+def standard_addition(A, B):
+    """Definition 3.1: Standard Addition (n_a, d_a) + (n_b, d_b) = (n_a*d_b + n_b*d_a, d_a*d_b)."""
+    n_a, d_a = A
+    n_b, d_b = B
+    return (n_a * d_b + n_b * d_a, d_a * d_b)
+
+def mediant_addition(A, B):
+    """Definition 3.2: Mediant Addition (n_a, d_a) + (n_b, d_b) = (n_a + n_b, d_a + d_b)."""
+    n_a, d_a = A
+    n_b, d_b = B
+    return (n_a + n_b, d_a + d_b)
+
+# --- Dynamical Operators ---
+
+def aggregate_transform(pair):
+    """Definition 4.1: Aggregate Transform eta(n, d) = (n + d, n)."""
+    n, d = pair
+    return (n + d, n)
+
+def transformative_reciprocal(A, B):
+    """Definition 4.3: Transformative Reciprocal psi(A, B) = ((d_b, n_a), (d_a, n_b))."""
+    n_a, d_a = A
+    n_b, d_b = B
+    return ((d_b, n_a), (d_a, n_b))
+
+# --- Simulation of Constraint Vacuum Resolution ---
+
+def simulate_vacuum_resolution(A, B):
+    """Demonstrates the resolution of a constraint vacuum via psi."""
+    print(f"Initial State A: {A}")
+    print(f"Initial State B: {B}")
+
+    # Step 1: Attempt Standard Addition (Axiom 5.3: Vacuum Propagation)
+    if is_constraint_vacuum(B):
+        print("\nStep 1: Attempting Standard Addition A + B.")
+        print("Axiom 5.3 triggered: Standard arithmetic on Constraint Vacuum is undefined.")
+        print("Result: Suspended State (Superposition) [A, B].")
+        suspended_state = (A, B)
+        print(f"Suspended State: {suspended_state}")
+    else:
+        suspended_state = standard_addition(A, B)
+        print(f"Standard Addition Result: {suspended_state}")
+        return
+
+    # Step 2: Resolution via Transformative Reciprocal (Axiom 5.4)
+    print("\nStep 2: Applying Transformative Reciprocal (psi) to resolve Suspended State.")
+    resolved_state = transformative_reciprocal(suspended_state[0], suspended_state[1])
+    print(f"Resolved State (pre-collapse): {resolved_state}")
+
+    # Step 3: Collapse to Standard Vacuum (Axiom 3.1)
+    print("\nStep 3: Applying Numerical Vacuum Collapse (Axiom 3.1).")
+    final_state_component1 = numerical_vacuum_collapse(resolved_state[0])
+    final_state_component2 = numerical_vacuum_collapse(resolved_state[1])
+    final_state = (final_state_component1, final_state_component2)
+    print(f"Final State (post-collapse): {final_state}")
+
+# --- Run Simulation ---
+if __name__ == "__main__":
+    # Example: A valid pair (5, 3) and a constraint vacuum (11, 0)
+    A = (5, 3)
+    B = (11, 0)
+    simulate_vacuum_resolution(A, B)
+\end{lstlisting}
+
+\section{Conclusion}
+
+We have established the Algebra of Explicit Rationals as a rigorous algebraic structure capable of supporting complex arithmetic dynamics. By distinguishing between Standard and Mediant arithmetic, and by implementing a Vacuum Logic that conserves information during singularities, we provide a consistent foundation for the study of unreduced rational systems. The framework's core principle of structural integrity ensures that all information, including the history of arithmetic operations, is preserved within the state itself. This approach allows for the simulation of complex physical phenomena, where irrationality emerges as a statistical artifact of high-frequency rational oscillation, rather than an ontological primitive.
+
+\end{document}

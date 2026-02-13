@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- STANDARD & ROBUST PREAMBLE ---
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pgfplots}
+
+% --- DOCUMENT GEOMETRY AND SPACING ---
+\geometry{margin=.4in}
+\setstretch{1.2}
+
+% --- THEOREM AND DEFINITION STYLES ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[definition]{Conjecture}
+
+% --- TIKZ SETTINGS ---
+\usetikzlibrary{matrix, arrows.meta, positioning, calc, shapes.geometric, decorations.markings, backgrounds}
+
+% --- GLOBAL FORMATTING ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{Rigbyspace Discrete Algebra\\Unified Dynamics \\ Engine}
+\author{D. Veneziano}
+\date{\today}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Scope and Methodology}
+
+This document presents the RigbySpace Engine as a fully discrete,
+axiomatic system. It formalizes:
+
+\begin{itemize}
+  \item The primitive ontology and operators
+  \item The evolution rules and termination criteria
+  \item Resolution equivalence and particle emergence
+  \item Complete rank--1 enumeration (particle zoo)
+  \item Rank--2 extension
+  \item Gauge absences (forbidden interactions)
+  \item Discrete running across rank
+\end{itemize}
+
+No continuous mathematics, probability, metric structure, or
+renormalization is used. All quantities are discrete and integer-based.
+
+Mappings to known physical theories are explicitly excluded from the
+engine itself.
+
+% =========================================================
+\section{Primitive Ontology}
+
+\subsection{Integer States}
+
+\begin{definition}[Integer State]
+An integer state is an ordered pair
+\[
+S = (n,d)
+\]
+with \(n,d \in \mathbb{Z}\setminus\{0\}\).
+\end{definition}
+
+No normalization, reduction, ordering, or equivalence is applied.
+
+\subsection{Coupled Pairs}
+
+\begin{definition}[Coupled Pair]
+All dynamics act on ordered pairs of integer states:
+\[
+(S_L,S_U).
+\]
+Single-state evolution is not defined.
+\end{definition}
+
+\subsection{Unreduced History}
+
+\begin{axiom}[Unreduced Evolution]
+At no stage is \(\gcd(n,d)\) computed or used.
+All integer structure is preserved historically.
+\end{axiom}
+
+% =========================================================
+\section{Fundamental Operators}
+
+\subsection{Barycentric Addition}
+
+\begin{definition}[Barycentric Addition]
+Given states \(S_1=(n_1,d_1)\) and \(S_2=(n_2,d_2)\),
+\[
+S_1 \boxplus S_2 := (n_1 d_2 + n_2 d_1,\; d_1 d_2).
+\]
+\end{definition}
+
+\subsection{Vacuum Step}
+
+\begin{definition}[Vacuum Step]
+\[
+S_1 \oplus S_2 := (n_1+n_2,\; d_1+d_2).
+\]
+\end{definition}
+
+\subsection{Coupled Inversion}
+
+\begin{definition}[Coupled Inversion]
+The operator \(\psi\) acts only on coupled pairs:
+\[
+\psi\big((a/b),(c/d)\big) := \big((d/a),(b/c)\big).
+\]
+\end{definition}
+
+\begin{axiom}[\(\psi\)-Periodicity]
+\[
+\psi^4 = I,\qquad \psi^k \neq I \text{ for } k<4.
+\]
+\end{axiom}
+
+% =========================================================
+\section{Rank}
+
+\begin{definition}[Rank]
+Rank is a structural depth label defined by the number of unresolved
+dyadic growth layers accumulated in a history.
+\end{definition}
+
+Rank:
+\begin{itemize}
+  \item is historical
+  \item is monotone increasing
+  \item is not computed from state values
+  \item is not a magnitude
+\end{itemize}
+
+\begin{definition}[Rank--1 System]
+A system is rank--1 if at most one unresolved dyadic layer is permitted
+prior to stabilization.
+\end{definition}
+
+\begin{definition}[Rank--2 System]
+A system is rank--2 if at most two unresolved dyadic layers are permitted
+prior to stabilization.
+\end{definition}
+
+% =========================================================
+\section{Prime-Gated Dynamics}
+
+\begin{definition}[Prime Event]
+Primes label irreducible operational gating events.
+The \(k\)-th prime corresponds to the \(k\)-th irreducible event.
+\end{definition}
+
+\begin{axiom}[Prime Gating]
+At each evolution tick:
+\begin{enumerate}
+  \item Candidate states are generated.
+  \item Prime-gated admissibility is tested.
+  \item Failure triggers \(\psi\)-resolution.
+\end{enumerate}
+\end{axiom}
+
+% =========================================================
+\section{Temporal Structure}
+
+\begin{definition}[Tick]
+A tick is a discrete evolution step.
+\end{definition}
+
+\begin{axiom}[Cycle Structure]
+\begin{itemize}
+  \item 11 microticks per generation
+  \item 3 generations per cycle
+\end{itemize}
+\end{axiom}
+
+\begin{theorem}[Fundamental Cycle Length]
+\[
+T = 33.
+\]
+\end{theorem}
+
+% =========================================================
+\section{Deviation and Stabilization}
+
+\begin{definition}[Deviation]
+For coupled states \((S_L,S_U)\),
+\[
+\Delta := |n_U d_L - n_L d_U|.
+\]
+\end{definition}
+
+\begin{definition}[Stabilization]
+A history stabilizes if
+\[
+\Delta = 1.
+\]
+\end{definition}
+
+Stabilization defines particle emergence.
+
+% =========================================================
+\section{Histories and Resolution Equivalence}
+
+\begin{definition}[History]
+A history is the ordered sequence of operators applied from an initial
+seed until stabilization.
+\end{definition}
+
+\begin{definition}[\(\psi\)-Equivalence]
+Two histories are \(\psi\)-equivalent if they differ only by
+\(\psi\)-phase permutations within a \(\psi^4\) orbit.
+\end{definition}
+
+\begin{definition}[Resolution Equivalence]
+Two stabilized histories are resolution-equivalent if:
+\begin{enumerate}
+  \item both stabilize at \(\Delta=1\),
+  \item they are \(\psi\)-equivalent,
+  \item they share the same rank profile,
+  \item they stabilize in equivalent triadic positions.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Resolution Class]
+A resolution class is an equivalence class of stabilized histories under
+resolution equivalence.
+\end{definition}
+
+% =========================================================
+\section{Rank--1 Enumeration}
+
+\begin{theorem}[Rank--1 Resolution Classes]
+At rank--1, the engine produces exactly:
+\[
+\mathcal R_1 = \{64,\;72,\;128\}.
+\]
+\end{theorem}
+
+No other rank--1 resolution classes exist.
+
+% =========================================================
+\section{Internal Degrees of Freedom}
+
+Available internal labels:
+\begin{itemize}
+  \item \(\psi\)-orientation (binary)
+  \item triadic orientation (ternary when present)
+  \item coupled-pair sign parity (binary)
+  \item extended dyadic block label (binary)
+\end{itemize}
+
+\section{Global Symmetry Quotients}
+
+\subsection{\(\psi^2\) Identification}
+Histories related by \(\psi^2\) are globally identified.
+
+\subsection{Triadic Reflection}
+Triadic slots satisfy the identification \(1 \leftrightarrow 3\).
+
+\subsection{Rank--1 Sign Locking}
+At rank--1, sign parity does not survive as an independent label.
+
+% =========================================================
+\section{Final Rank--1 Particle Zoo}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Resolution Class & Distinct Fermionic States \\
+\hline
+64 & 16 \\
+72 & 12 \\
+128 & 16 \\
+\hline
+\end{tabular}
+\end{center}
+
+Total fermionic states at rank--1:
+\[
+44.
+\]
+
+% =========================================================
+\section{Rank--2 Extension}
+
+\begin{definition}[Rank--2 Dyadic Profile]
+A rank--2 history is characterized by an ordered pair
+\[
+(d_1,d_2)
+\]
+of dyadic layer depths.
+\end{definition}
+
+\begin{definition}[Rank--2 Resolution Equivalence]
+Rank--2 histories are resolution-equivalent if they satisfy all
+rank--1 equivalence conditions and share the same dyadic profile.
+\end{definition}
+
+\begin{theorem}[Rank--2 Resolution Classes]
+The rank--2 engine produces exactly:
+\[
+\mathcal R_2 = \{256,\;288,\;384\}.
+\]
+\end{theorem}
+
+\section{Rank--2 Internal States}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Resolution Class & Distinct States \\
+\hline
+256 & 32 \\
+288 & 24 \\
+384 & 32 \\
+\hline
+\end{tabular}
+\end{center}
+
+% =========================================================
+\section{Gauge Absences}
+
+\begin{axiom}[Coupling Existence]
+A coupling exists if and only if there exists a nonempty set of
+admissible histories supporting joint stabilization.
+\end{axiom}
+
+\begin{itemize}
+  \item No 64--64--64 triadic coupling
+  \item No 128--128--128 triadic coupling
+  \item No direct 64--128 coupling at rank--1
+  \item Only 72-mediated mixed couplings are admissible
+\end{itemize}
+
+These absences persist across all ranks.
+
+% =========================================================
+\section{Discrete Running Across Rank}
+
+\begin{definition}[Effective Coupling]
+An effective dimensionless coupling is inversely proportional to the
+resolution class cardinality.
+\end{definition}
+
+\begin{theorem}[Discrete Scaling Law]
+If \(A_r\) is a representative resolution class at rank \(r\),
+\[
+A_{r+1} = 4A_r,
+\quad
+\alpha_{r+1} = \frac{1}{4}\alpha_r.
+\]
+\end{theorem}
+
+This defines exact, discrete running without renormalization.
+
+% =========================================================
+\section{Closure}
+
+The RigbySpace Engine defines:
+\begin{itemize}
+  \item a finite fermion zoo at rank--1,
+  \item composite structures at rank--2,
+  \item strict interaction absences,
+  \item exact discrete running across rank.
+\end{itemize}
+
+No tunable parameters are present.
+
+\end{document}

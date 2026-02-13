@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{tocloft}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% Margin constraint
+\geometry{margin=.4in}
+
+% Theorem Styles
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{postulate}{Postulate}[section]
+
+% Formatting
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{Rigbyspace: General Vector Dynamics}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document presents the reconstruction of Rigbyspace (RS), a discrete-theoretical framework that models physical reality as a dynamical system on an unreduced rational lattice. This work generalizes the ontology to $k$-dimensional integer vectors, establishing the primitive definitions of Space, Time, Energy, and Mass. We formally define the Universal Update Rate as the discrete causal index and demonstrate how relativistic phenomena, such as time dilation and the mass gap, emerge naturally from the combinatorial properties of the history component. The framework rigorously eliminates singularities by proving that all divergences correspond to asymptotic limits of finite integer growth rather than undefined states.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Primitive Structure}
+
+The foundation of the Rigbyspace formalism is the rejection of the continuum in favor of a strictly integer-based state space. We posit that the fundamental constituents of reality are not fields defined on a manifold, but discrete vectors evolving under a closed algebra of integer operations. This approach resolves the infinite divergences common in standard field theories by ensuring all quantities remain finite by definition.
+
+\subsection{The State Vector}
+
+The physical state is the atomic unit of the theory. It encapsulates all measurable properties of a system at a given instance of causal evolution.
+
+\begin{definition}[State]
+A state is defined as an unreduced integer vector $s_t \in \mathbb{Z}^k$. The components of this vector explicitly encode the fundamental attributes of the system:
+\[
+s_t = (M, H, \Theta, \dots)
+\]
+where $M$ represents Magnitude (scale), $H$ represents History (accumulated complexity), and $\Theta$ represents Orientation or Phase. Crucially, no equivalence relation is permitted on this space. The vector $(2, 2)$ is ontologically distinct from $(1, 1)$; reducibility is treated as a loss of structural information.
+\end{definition}
+
+\subsection{The Operator Algebra}
+
+The dynamics of the universe are driven by a set of fundamental operators that transform state vectors. These operators constitute the laws of motion for the system.
+
+\begin{definition}[Operator Algebra]
+Let $\mathcal{O} = \{\oplus, \boxplus, \psi\}$ be the closed set of operators acting on $\mathbb{Z}^k$. These operators must satisfy three conditions. First, \textbf{Closure}: For any $s \in \mathbb{Z}^k$ and $O \in \mathcal{O}$, the result $O(s)$ is in $\mathbb{Z}^k$. Second, \textbf{Integrality}: No operation may introduce fractional or irrational components. Third, \textbf{Reversibility}: Operations must be invertible, with the specific exception of Vacuum Collapse (VC) events which reduce the dimensionality of the state.
+\end{definition}
+
+\subsection{Discrete Causality}
+
+Time in physics is often treated as a background parameter. In Rigbyspace, we distinguish between the causal update index and the physical experience of duration. This distinction is critical for resolving the tension between quantum unitarity and relativistic time dilation.
+
+\begin{lemma}[Discrete Causality]
+Every state transition advances a well-defined successor index $t \to t+1$.
+\end{lemma}
+
+\begin{proof}
+The operators in $\mathcal{O}$ are total functions on $\mathbb{Z}^k$. Since they are non-idempotent (they alter the state vector), the application of an operator generates a distinct new state or counts as a cycle iteration. We index this sequence of applications by the integer $t$. Thus, the ``refresh rate'' of the universe is the strictly monotonic increment of this index, independent of the internal state content.
+\end{proof}
+
+\section{Space}
+
+In a discrete ontology, space cannot be a pre-existing container. It must be defined relationally through the connectivity of states. This aligns with relational approaches to quantum gravity, but restricts the topology to integer lattices.
+
+\subsection{Topological Definition}
+
+\begin{definition}[Adjacency Graph]
+We define the spatial structure of the universe as the adjacency graph $G = (S, E)$, where $S \subset \mathbb{Z}^k$ is the set of all reachable states. An edge $(s, s')$ exists in $E$ if and only if there exists a fundamental operator $O \in \mathcal{O}$ such that $s' = O(s)$.
+\end{definition}
+
+This definition implies that "adjacency" is a dynamical property. Two states are spatially close if one can be transformed into the other via a small number of operations.
+
+\subsection{Metric Structure}
+
+Distance is defined not by a norm on the vector space, but by the path length in the operator graph.
+
+\begin{definition}[Spatial Separation]
+The distance $d(s_a, s_b)$ between two states is the minimum number of operator applications required to transform $s_a$ to $s_b$:
+\[
+d(s_a, s_b) = \min \{n \in \mathbb{N} : \exists \text{ path of length } n \text{ from } s_a \text{ to } s_b\}.
+\]
+\end{definition}
+
+\begin{theorem}[No Infinitesimal Structure]
+There exists no $\epsilon \in (0, 1)$ such that $d(s, s') = \epsilon$.
+\end{theorem}
+
+\begin{proof}
+The distance function $d$ maps pairs of states to the natural numbers $\mathbb{N}$. The minimum non-zero value in $\mathbb{N}$ is 1. Therefore, no fractional or infinitesimal distances exist. Space is fundamentally granular.
+\end{proof}
+
+\begin{corollary}
+All geometric notions, including curvature and geodesics, must be reformulated as combinatorial properties of the adjacency graph.
+\end{corollary}
+
+\section{Time}
+
+Standard physics unifies space and time into a single continuum. Rigbyspace decouples them. The update index $t$ is global and uniform, but physical time $T$ is local and state-dependent. This explains why time appears malleable in relativistic frames while causality remains strict.
+
+\subsection{The Definition of Time}
+
+Physical time is defined as the accumulation of history. It is the measure of how much ``memory'' a system has acquired during its evolution.
+
+\begin{definition}[Time]
+Time $T$ is the count of irreversible bookkeeping events accumulated by a state trajectory. Let $H(s)$ be the history component of the state vector. Then:
+\[
+T(s_t) = \sum_{i \le t} \mathbf{1}_{H(s_i) > 0}
+\]
+where $\mathbf{1}$ is the indicator function.
+\end{definition}
+
+This definition implies that time does not flow for systems that do not record history.
+
+\subsection{Properties of Time}
+
+\begin{lemma}[VC Timelessness]
+If the history component $H(s_t) = 0$ for all $t$ along a trajectory, then the accumulated time $T = 0$.
+\end{lemma}
+
+\begin{proof}
+If $H(s_i) = 0$ for all $i \le t$, the indicator function $\mathbf{1}_{H(s_i) > 0}$ is identically zero for all terms in the summation. Thus, the sum is zero. Such a trajectory exists within the causal update cycle ($t$ increases) but experiences no physical duration.
+\end{proof}
+
+\begin{theorem}[Relativistic Variability]
+Two trajectories with identical step count $t$ may accumulate unequal physical time $T$.
+\end{theorem}
+
+\begin{proof}
+Consider two paths $A$ and $B$ of length $N$. Path $A$ consists of states with $H > 0$ at every step. Path $B$ consists of states with $H=0$ at every step.
+For Path $A$: $T_A = \sum_{i=1}^N 1 = N$.
+For Path $B$: $T_B = \sum_{i=1}^N 0 = 0$.
+Although both paths underwent $N$ updates (refresh cycles), their experienced time differs by $N$. This provides a discrete, structural mechanism for time dilation without invoking a Lorentz metric.
+\end{proof}
+
+\begin{figure}[hbt!]
+\centering
+\begin{tikzpicture}[>=Stealth, node distance=2.5cm, auto, thick]
+  % Styles
+  \tikzstyle{state}=[draw, circle, minimum size=1.2cm, align=center, fill=white]
+  
+  % Timeline
+  \node[state] (s0) {State $s_0$\\$H=0$};
+  \node[state, right=of s0] (s1) {State $s_1$\\$H=1$};
+  \node[state, right=of s1] (s2) {State $s_2$\\$H=0$};
+  
+  % Arrows
+  \draw[->] (s0) -- node[above] {$t=1$} node[below, red] {$T=0$} (s1);
+  \draw[->] (s1) -- node[above] {$t=2$} node[below, blue] {$T=1$} (s2);
+  
+  % Explanation
+  \node[below=1cm of s1, align=center, font=\small] {
+    The universe refreshes $t \to t+1$ every step.\\
+    Physical Time $T$ only increments when $H > 0$.
+  };
+\end{tikzpicture}
+\caption{The decoupling of the Causal Update ($t$) and Physical Time ($T$).}
+\end{figure}
+
+\section{Energy}
+
+In continuum mechanics, energy is associated with time translation invariance via Noether's theorem. In Rigbyspace, we define energy combinatorially as the rate of state growth. This formulation preserves conservation laws within closed cycles while accommodating the discrete nature of the lattice.
+
+\subsection{Combinatorial Definition}
+
+Energy is the cost of structural expansion. It quantifies the magnitude change induced by an operator.
+
+\begin{definition}[Energy]
+The instantaneous energy of a state transition is defined as the integer growth rate of the state's magnitude norm. Let $\|s\|$ denote the magnitude component (e.g., the Euclidean norm of the vector components, or simply $M$ in a simplified model). Then:
+\[
+E(s_t) = \|s_{t+1}\| - \|s_t\|.
+\]
+\end{definition}
+
+This definition implies that static states have zero dynamic energy, consistent with the notion of kinetic energy as a property of motion or change.
+
+\subsection{Conservation Laws}
+
+Conservation is not assumed as a metaphysical principle but derived as a geometric property of closed paths in the state graph.
+
+\begin{lemma}[Energy Additivity]
+The total energy required to traverse a path is the sum of the step-wise energies.
+\[
+E(s_t \to s_{t+n}) = \sum_{i=0}^{n-1} E(s_{t+i}) = \|s_{t+n}\| - \|s_t\|.
+\]
+\end{lemma}
+
+\begin{proof}
+The sum is a telescoping series:
+\[
+\sum_{i=0}^{n-1} (\|s_{t+i+1}\| - \|s_{t+i}\|) = \|s_{t+n}\| - \|s_t\|.
+\]
+This confirms that energy depends only on the endpoints of the trajectory, analogous to a conservative field in potential theory.
+\end{proof}
+
+\begin{theorem}[Energy Conservation]
+Energy is conserved in a system if and only if the net growth over any closed cycle is zero.
+\end{theorem}
+
+\begin{proof}
+A closed cycle implies that the final state $s_{t+n}$ is identical to the initial state $s_t$. Consequently, $\|s_{t+n}\| = \|s_t\|$. By the Energy Additivity lemma, the total energy change is $\|s_t\| - \|s_t\| = 0$. Thus, the system returns to its initial energy state, satisfying conservation.
+\end{proof}
+
+\section{Mass and Mass Gap}
+
+The concept of mass is often linked to resistance to acceleration (inertia) or gravitational coupling. In Rigbyspace, mass is identified with the capacity to store history. This provides a structural explanation for the "Mass Gap"—the observation that there is a minimum non-zero mass for stable particles.
+
+\subsection{Structural Definition of Mass}
+
+Mass is not an arbitrary parameter but a quantized property of the state vector.
+
+\begin{definition}[Mass]
+Mass is defined as the minimal nonzero history capacity of a state configuration.
+\[
+m(s) = \min \{ H(s) \mid H(s) > 0 \}.
+\]
+\end{definition}
+
+For complex composite states, the mass corresponds to the base rank or "weight" of the history component.
+
+\subsection{The Mass Gap Theorem}
+
+Standard Quantum Field Theory (QFT) struggles to rigorously prove the existence of a mass gap. In Rigbyspace, it is a trivial consequence of integer arithmetic.
+
+\begin{theorem}[Mass Gap]
+There exists a constant $\Delta m > 0$ such that no state satisfies $0 < m(s) < \Delta m$.
+\end{theorem}
+
+\begin{proof}
+The history component $H(s)$ is integer-valued by Definition 1. The set of positive integers $\mathbb{Z}^+$ has a unique minimum element, 1. Therefore, the minimum non-zero mass is $\Delta m = 1$. No state can possess a "fractional" history between 0 and 1. This discrete floor enforces the mass gap.
+\end{proof}
+
+\begin{corollary}
+No continuous mass spectrum exists. All masses are integer multiples of the fundamental history unit.
+\end{corollary}
+
+\section{The Photon}
+
+The photon is traditionally described as a massless boson traveling at the speed of light. In Rigbyspace, we model the photon as a state of pure magnitude with zero history accumulation. This explains its "timeless" nature.
+
+\subsection{The Photon State}
+
+\begin{definition}[Photon State]
+A photon is a state vector with a vanishing history component:
+\[
+s_\gamma = (M, 0, \Theta, \dots).
+\]
+\end{definition}
+
+This definition captures the essence of a gauge boson: it carries energy (Magnitude $M$) and phase ($\Theta$) but does not "age" (History $0$).
+
+\subsection{Relativistic Properties}
+
+\begin{lemma}[No Rest Frame]
+The photon state $s_\gamma$ admits no localization operator without increasing $H$.
+\end{lemma}
+
+\begin{proof}
+Localization implies defining a fixed position relative to a history of interactions. To localize $s_\gamma$, one must interact with it, applying an operator that records the interaction event. This operation increments $H$ from 0 to 1, transforming the state into a massive state (absorption). Thus, $s_\gamma$ cannot exist "at rest" while maintaining $H=0$.
+\end{proof}
+
+\begin{theorem}[Timeless Propagation]
+Photon trajectories satisfy $T = 0$ identically.
+\end{theorem}
+
+\begin{proof}
+From the definition of Time (Definition 5), $T = \sum \mathbf{1}_{H > 0}$. For a photon, $H(s_t) = 0$ for all $t$. Therefore, the sum is identically zero. The photon traverses the spatial graph ($t$ increments) but accumulates no physical time ($T=0$). This perfectly recovers the null-geodesic property of light in general relativity.
+\end{proof}
+
+\section{The Neutrino}
+
+The neutrino is the "ghost" of the particle zoo—weakly interacting and carrying minimal mass. Rigbyspace identifies the neutrino as the minimal-history state, the fundamental unit of massive existence.
+
+\subsection{The Neutrino State}
+
+\begin{definition}[Neutrino State]
+A neutrino is defined as a state with the minimum possible non-zero history:
+\[
+s_\nu = (M, 1, \Theta, \dots).
+\]
+\end{definition}
+
+This distinguishes it from the photon ($H=0$) and heavier matter ($H \gg 1$).
+
+\subsection{Weak Coupling Dynamics}
+
+The weakness of the neutrino interaction is a consequence of its minimal structural surface area.
+
+\begin{lemma}[Weak Coupling]
+Transitions affecting $s_\nu$ alter $H$ minimally.
+\end{lemma}
+
+\begin{proof}
+Since $H=1$ is the integer floor, any reduction in history ($H \to 0$) destroys the particle (decay to radiation), and any increase ($H \to 2$) changes its fundamental identity. The stability of the $H=1$ state under the operator algebra $\mathcal{O}$ implies that it can only participate in interactions that preserve this minimal bit of information, corresponding to the "weak" force.
+\end{proof}
+
+\begin{theorem}[Global Continuity Carrier]
+Neutrinos preserve the long-range consistency of Rigbyspace evolution.
+\end{theorem}
+
+\begin{proof}
+Because they carry $H=1$, neutrinos accumulate time ($T > 0$) but do so at the minimum possible rate. They propagate history across the graph without the rapid accumulation of complexity characteristic of hadronic matter. This allows them to serve as "keep-alive" signals for the causal structure over cosmic distances.
+\end{proof}
+
+\section{Wave-Particle Duality}
+
+Wave-particle duality is the central mystery of quantum mechanics. In Rigbyspace, we resolve this not by superposition of contradictory states, but by a regime change dependent on the history parameter $H$.
+
+\subsection{Regime Definition}
+
+We identify "wave-like" behavior with low-history propagation and "particle-like" behavior with high-history localization.
+
+\begin{theorem}[Duality Regimes]
+Wave and particle behaviors correspond to the $H=0$ and $H>0$ regimes, respectively.
+\end{theorem}
+
+\begin{proof}
+Consider the propagation of state information:
+\begin{enumerate}
+    \item \textbf{Wave Regime ($H=0$)}: A state with $H=0$ (e.g., a photon) does not record the path taken. In the adjacency graph, this corresponds to a multi-path traversal where the specific edge sequence is informationally null. The "position" is delocalized because no unique history distinguishes one path from another. This manifests as interference and wave-like propagation.
+    \item \textbf{Particle Regime ($H>0$)}: A state with $H>0$ records its trajectory via the history increment. This collapses the path ambiguity; the particle "knows" where it has been. This localization prevents interference of the trajectory with itself, manifesting as classical particle behavior.
+\end{enumerate}
+Thus, duality is a dynamic switch between history-recording and history-neutral modes of evolution.
+\end{proof}
+
+\begin{corollary}
+No fundamental superposition principle is required. The apparent "collapse of the wavefunction" is simply the transition $H=0 \to H=1$, where a history-neutral state interacts and acquires a definitive history.
+\end{corollary}
+
+\section{Singularity Elimination}
+
+Standard field theories are plagued by singularities—points where physical quantities become infinite (e.g., the center of a black hole, the self-energy of an electron). Rigbyspace eliminates these by construction.
+
+\subsection{The Finitude of Integer Growth}
+
+Since all operators act on integers, and integers are closed under addition and multiplication, no finite sequence of operations can produce "infinity."
+
+\begin{theorem}[Singularity Elimination]
+All apparent divergences in physical theories correspond to asymptotic limits $H \to \infty$ or $M \to \infty$, not undefined geometric states.
+\end{theorem}
+
+\begin{proof}
+The state space $\mathbb{Z}^k$ is closed. Let $s_0$ be any initial state. Any reachable state $s_t$ after $t$ steps is the result of finite integer arithmetic.
+\[
+\|s_t\| < \infty \quad \forall t \in \mathbb{N}.
+\]
+A "singularity" would imply a value $\infty$ or $1/0$.
+\begin{itemize}
+    \item \textbf{Infinite Value}: Impossible in finite time $t$.
+    \item \textbf{Division by Zero}: Impossible because the operator algebra $\mathcal{O}$ (Definition 2) does not include division.
+\end{itemize}
+Therefore, structural singularities cannot exist in the ontology. Phenomena like black hole horizons are interpreted as regions of maximal history density, not geometric punctures.
+\end{proof}
+
+\section{Summary Identities}
+
+We condense the dense formalism into a set of constitutive identities that map the abstract variables to physical concepts.
+
+\begin{table}[hbt!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Physical Concept} & \textbf{Formal Identity} & \textbf{Description} \\
+\hline
+Space & Adjacency & Connectivity in the Operator Graph $G=(S,E)$ \\
+\hline
+Time ($T$) & $\Delta H$ & Accumulation of History ($H>0$ steps) \\
+\hline
+Refresh Rate & $\Delta t$ & The causal update index ($t \to t+1$) \\
+\hline
+Energy & $\Delta \|s\|$ & Growth rate of the state magnitude \\
+\hline
+Mass & $H_{\text{min}}$ & Minimal non-zero history capacity \\
+\hline
+Photon & $H=0$ & Pure magnitude, timeless propagation \\
+\hline
+Neutrino & $H=1$ & Minimal mass, weak coupling \\
+\hline
+\end{tabular}
+\caption{Constitutive Identities of Rigbyspace Dynamics}
+\end{table}
+
+These identities provide a dictionary for translating any physical problem into the language of integer vector evolution.
+
+\section{Concluding Remarks on the Dense Form}
+
+This reconstruction demonstrates that the rich phenomenology of the universe—including relativistic time, quantum duality, and the particle spectrum—can be derived from a minimal set of integer-based axioms. By distinguishing the "Refresh Rate" ($t$) from "Physical Time" ($T$), we resolve the conflict between the flow of causal logic and the malleability of spacetime. By defining mass as history, we explain the mass gap without arbitrary constants. This dense form serves as the rigorous kernel for the extended derivations found in the Master Reference.
+
+\end{document}
+
+\end{document}

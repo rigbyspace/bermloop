@@ -1,0 +1,178 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% Geometry settings
+\geometry{margin=.4in}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} % Domain of Explicit Rationals
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\etaOp}{\eta}       % Aggregate Transform
+\newcommand{\psiOp}{\psi}       % Reciprocal Exchange
+\newcommand{\sigmaOp}{\sigma}   % Stability Potential
+\newcommand{\Event}{\mathbf{E}} % Spacetime Event
+
+\title{\textbf{Rational Special Relativity: \\ Exact Invariance of the Spacetime Interval in $\mathbb{Q}_{\text{Exp}}$}}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Standard formulations of Special Relativity rely on the real continuum to define the Lorentz transformation, specifically through the factor $\gamma = 1/\sqrt{1-v^2/c^2}$. For rational velocities, $\gamma$ is almost always irrational, implying that a discrete system cannot undergo acceleration without exiting the rational domain. We present an alternative formulation strictly within $\QExp$, the algebra of Explicit Rational Pairs. We parametrize the Lorentz boost using rational points on the unit hyperbola, deriving an integer-only transition matrix that preserves the spacetime interval $s^2 = t^2 - x^2$ exactly. We demonstrate that the speed of light $c$ corresponds to a singularity in the metric determinant, where the system enters a Constraint Vacuum (Suspended State). Furthermore, we show that relativistic "mass increase" is isomorphic to the growth of Stability Potential ($\sigma$), interpreting inertia as the accumulation of arithmetic history.
+\end{abstract}
+
+\section{Introduction}
+
+Einstein's Special Relativity postulates the invariance of the spacetime interval $s^2 = t^2 - x^2$. In the continuum, this symmetry is realized by the Lorentz group $SO(1, 1)$. However, the standard parametrization via velocity $v$ introduces square roots, making the theory incompatible with strictly finite-state arithmetic.
+
+We propose that the physical universe operates on a "Rational Lattice" where states are elements of $\QExp$. In this framework, the "continuum" Lorentz transformation is an approximation of a discrete, rational map. We construct this map using the half-angle substitution $u = \tanh(\phi/2)$, which allows us to express rotations in hyperbolic space using only integer addition and multiplication.
+
+This formulation yields two significant results:
+\begin{enumerate}
+    \item \textbf{Exact Conservation:} The spacetime interval is preserved in the rational value of the state, with no truncation error.
+    \item \textbf{Arithmetic Causality:} The speed of light emerges not as an arbitrary limit, but as the boundary where the arithmetic transformation becomes non-invertible (determinant zero).
+\end{enumerate}
+
+\section{Rational Minkowski Space}
+
+We define the spacetime arena as a product of Explicit Rational domains.
+
+\begin{definition}[Rational Event]
+A spacetime event is a vector $\Event = [T, X]^\top$, where $T, X \in \QExp$.
+Let $T = (n_t, d_t)$ and $X = (n_x, d_x)$.
+\end{definition}
+
+\begin{definition}[The Rational Interval]
+The squared spacetime interval $s^2$ is the rational value derived from the components:
+\[
+s^2 = V(T)^2 - V(X)^2 = \left(\frac{n_t}{d_t}\right)^2 - \left(\frac{n_x}{d_x}\right)^2.
+\]
+\end{definition}
+
+\section{The Rational Lorentz Transformation}
+
+To remain within $\QExp$, we cannot use the velocity $v$ directly if it leads to irrational $\gamma$. Instead, we parametrize the boost by a generator $u \in \QExp$.
+
+\subsection{Derivation of the Integer Boost Matrix}
+Recall the hyperbolic identities for the Lorentz factor $\gamma = \cosh \phi$ and $\gamma v = \sinh \phi$. Using the substitution $u = \tanh(\phi/2)$:
+\[
+\cosh \phi = \frac{1+u^2}{1-u^2}, \quad \sinh \phi = \frac{2u}{1-u^2}.
+\]
+Let the generator be an Explicit Pair $u = (n_u, d_u)$. Substituting into the identities:
+\[
+\cosh \phi = \frac{1 + (n_u/d_u)^2}{1 - (n_u/d_u)^2} = \frac{d_u^2 + n_u^2}{d_u^2 - n_u^2}, \quad \sinh \phi = \frac{2(n_u/d_u)}{1 - (n_u/d_u)^2} = \frac{2n_u d_u}{d_u^2 - n_u^2}.
+\]
+We identify three integer components:
+\begin{align*}
+    \alpha &= d_u^2 + n_u^2 \quad \text{(Hyperbolic Cosine Term)} \\
+    \beta &= 2 n_u d_u \quad \text{(Hyperbolic Sine Term)} \\
+    \delta &= d_u^2 - n_u^2 \quad \text{(Metric Determinant)}
+\end{align*}
+
+\begin{definition}[Rational Boost Operator $\Lambda_u$]
+The boost operator acting on the value space is the matrix:
+\[
+\Lambda_u = \frac{1}{\delta} \begin{pmatrix} \alpha & \beta \\ \beta & \alpha \end{pmatrix}.
+\]
+In the domain $\QExp$, this is implemented as a linear transformation on the numerators, combined with a scalar multiplication of the denominators by $\delta$.
+\end{definition}
+
+\begin{theorem}[Group Closure]
+The set of matrices of the form $\begin{pmatrix} \alpha & \beta \\ \beta & \alpha \end{pmatrix}$ where $\alpha^2 - \beta^2 = \delta^2$ forms a commutative group under matrix multiplication, isomorphic to the group of rational points on the unit hyperbola.
+\end{theorem}
+
+\section{Proof of Interval Conservation}
+
+We must prove that the transformation preserves the physical interval $s^2$.
+
+\begin{theorem}[Exact Invariance]
+Let $\Event = (t, x)$ be a rational event. Let $\Event' = (t', x')$ be the transformed event under $\Lambda_u$. Then $t'^2 - x'^2 = t^2 - x^2$.
+\end{theorem}
+
+\begin{proof}
+Let us operate in the value projection for clarity (the structural preservation follows from the integer arithmetic).
+\[
+\begin{pmatrix} t' \\ x' \end{pmatrix} = \frac{1}{\delta} \begin{pmatrix} \alpha & \beta \\ \beta & \alpha \end{pmatrix} \begin{pmatrix} t \\ x \end{pmatrix} = \frac{1}{\delta} \begin{pmatrix} \alpha t + \beta x \\ \beta t + \alpha x \end{pmatrix}.
+\]
+Compute the squared interval of the transformed coordinates:
+\begin{align*}
+    s'^2 &= (t')^2 - (x')^2 \\
+         &= \frac{1}{\delta^2} \left[ (\alpha t + \beta x)^2 - (\beta t + \alpha x)^2 \right] \\
+         &= \frac{1}{\delta^2} \left[ (\alpha^2 t^2 + 2\alpha\beta tx + \beta^2 x^2) - (\beta^2 t^2 + 2\alpha\beta tx + \alpha^2 x^2) \right] \\
+         &= \frac{1}{\delta^2} \left[ (\alpha^2 - \beta^2)t^2 - (\alpha^2 - \beta^2)x^2 \right] \\
+         &= \frac{\alpha^2 - \beta^2}{\delta^2} (t^2 - x^2).
+\end{align*}
+We check the identity $\alpha^2 - \beta^2$:
+\[
+\alpha^2 - \beta^2 = (d_u^2 + n_u^2)^2 - (2n_u d_u)^2 = (d_u^4 + 2n_u^2 d_u^2 + n_u^4) - 4n_u^2 d_u^2 = (d_u^2 - n_u^2)^2 = \delta^2.
+\]
+Substituting back:
+\[
+s'^2 = \frac{\delta^2}{\delta^2} (t^2 - x^2) = s^2.
+\]
+The interval is exactly conserved.
+\end{proof}
+
+\section{The Light Cone as Arithmetic Singularity}
+
+In standard physics, $c$ is a physical constant. In Rational Relativity, it is an arithmetic boundary.
+
+\begin{proposition}[The Singularity Condition]
+The boost is well-defined if and only if the Metric Determinant $\delta \neq 0$.
+\end{proposition}
+
+\begin{proof}
+Recall $\delta = d_u^2 - n_u^2$.
+\begin{itemize}
+    \item \textbf{Subluminal ($n_u < d_u$):} $\delta > 0$. The transformation is valid.
+    \item \textbf{Luminal ($n_u = d_u$):} $\delta = 0$. The transformation involves division by zero (in the value projection) or creates a Constraint Vacuum (in $\QExp$).
+    \item \textbf{Superluminal ($n_u > d_u$):} $\delta < 0$. The metric signature flips.
+\end{itemize}
+At the speed of light ($u=1$), the system encounters a \textbf{Constraint Vacuum}. The denominator of the transformation vanishes. By the axioms of Paper 0, the system enters a Suspended State. This implies that a massive object cannot accelerate to $c$ because the arithmetic machinery required to represent its state collapses.
+\end{proof}
+
+\section{Arithmetic Friction and Mass}
+
+While the *value* of the interval is conserved, the *representation* changes.
+
+\begin{definition}[Metric Scaling]
+The transformation scales the integer components of the event by a factor of $\delta$.
+\end{definition}
+
+\begin{corollary}[Growth of Stability Potential]
+For a boost with generator $u=(n, d)$, the Stability Potential $\sigma$ of the event coordinates increases by approximately $\log_2(\delta) \approx 2 \sigma(u)$.
+\end{corollary}
+
+\begin{remark}[Inertia as History]
+This provides a rigorous definition of Relativistic Mass. As a particle undergoes boosts (acceleration), its Stability Potential $\sigma$ increases. It becomes "heavier" in the sense that its integer coordinates become larger, requiring more computational resources (energy) to transform further. "Mass" is simply the accumulated history of acceleration.
+\end{remark}
+
+\section{Conclusion}
+
+We have formulated Special Relativity strictly within the domain of Explicit Rationals. By parametrizing boosts via the rational generator $u$, we eliminate the need for irrational Lorentz factors. We have proven that the spacetime interval is exactly conserved under these integer operations.
+
+Crucially, we have identified the speed of light as an arithmetic singularity where the metric determinant vanishes, and we have linked relativistic inertia to the growth of Stability Potential. This suggests that the laws of physics are consequences of the algebraic structure of $\QExp$.
+
+\end{document}

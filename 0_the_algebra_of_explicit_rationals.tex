@@ -1,0 +1,203 @@
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{geometry}
+\usepackage{titlesec}
+
+% Geometry settings
+\geometry{margin=.4in}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{remark}{Remark}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Custom Commands
+\newcommand{\QExp}{\mathbb{Q}_{\text{Exp}}} % Domain of Explicit Rationals
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\etaOp}{\eta}       % Aggregate Transform
+\newcommand{\lambdaOp}{\lambda} % Linear Transform
+\newcommand{\psiOp}{\psi}       % Reciprocal Exchange
+\newcommand{\sigmaOp}{\sigma}   % Stability Potential
+\newcommand{\zeroStd}{\mathbf{0}_{S}} % Standard Zero (0,1)
+\newcommand{\zeroMed}{\mathbf{0}_{M}} % Mediant Zero (0,0)
+
+\title{\textbf{The Algebra of Explicit Rationals: \\ Axioms of Unreduced Arithmetic and Vacuum Logic}}
+\author{D. Veneziano}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present the axiomatic foundations for $\QExp$, the algebra of Explicit Rational Pairs. This system rejects the equivalence class assumption of standard rational arithmetic, treating the pair $(n, d)$ as a distinct configurational state preserving arithmetic history. We define two orthogonal modes of arithmetic operation over this domain: Standard Arithmetic (governed by quadratic friction growth) and Mediant Arithmetic (governed by linear topological traversal), each with a distinct identity element. We introduce a rigorous ``Vacuum Logic'' to handle singularities, defining the Constraint Vacuum $(n, 0)$ not as an error but as a Suspended State subject to the Axiom of Numerator Conservation. Finally, we define the operators $\eta$, $\lambda$, and $\psi$ as the generators of dynamics within this unreduced space.
+\end{abstract}
+
+\section{Introduction}
+
+In classical number theory, the rational numbers $\mathbb{Q}$ are constructed as the quotient field of $\mathbb{Z} \times \mathbb{Z}_{\neq 0}$ under the equivalence relation $(a, b) \sim (c, d) \iff ad = bc$. This reduction (simplification) discards the structural history of the number's formation.
+
+We posit that for dynamical systems simulating physical or arithmetic complexity, this loss of information is non-trivial. We therefore construct the domain of \textit{Explicit Rationals} ($\QExp$), where no reduction is performed. In this domain, the denominator serves as a strictly increasing metric of interaction history, which we term \textit{Stability Potential} ($\sigma$).
+
+This paper establishes the definitions, operators, and logic required to compute consistently within this unreduced framework, specifically addressing the handling of arithmetic singularities (division by zero) through a conservation law of the numerator.
+
+\section{The Domain $\QExp$}
+
+\begin{definition}[Explicit Rational Pair]
+An Explicit Rational Pair $z$ is an ordered tuple $(n, d) \in \Z \times \Z$. The set of all such pairs is denoted $\QExp$.
+\end{definition}
+
+\begin{axiom}[Structural Equality]
+Two pairs $A = (n_a, d_a)$ and $B = (n_b, d_b)$ are equal if and only if their components are identical:
+\[
+A = B \iff n_a = n_b \land d_a = d_b.
+\]
+\end{axiom}
+
+\begin{remark}[The Fiction of Simplification]
+The pairs $(2, 4)$ and $(1, 2)$ are distinct states in $\QExp$. While they map to the same value under projection to $\mathbb{Q}$, $(2, 4)$ possesses higher entropy (history) than $(1, 2)$. The prime factorization of the components encodes the lineage of the state.
+\end{remark}
+
+\section{Dual Arithmetic Structures}
+
+The domain $\QExp$ supports two distinct arithmetic structures, each with its own identity element and growth characteristics.
+
+\subsection{Standard Arithmetic (Interaction Mode)}
+This mode corresponds to the standard addition of fractions, representing physical interaction and mass generation.
+
+\begin{definition}[Standard Addition]
+For $A = (n_a, d_a)$ and $B = (n_b, d_b)$:
+\[
+A + B = (n_a d_b + n_b d_a, d_a d_b).
+\]
+\end{definition}
+
+\begin{definition}[Standard Identity]
+The identity element for Standard Addition is the \textbf{Numerical Vacuum}:
+\[
+\zeroStd = (0, 1).
+\]
+Proof: $(n, d) + (0, 1) = (n \cdot 1 + 0 \cdot d, d \cdot 1) = (n, d)$.
+\end{definition}
+
+\begin{proposition}[Quadratic Friction Growth]
+Under Standard Addition, the denominator magnitude grows quadratically relative to the inputs ($d_{\text{new}} \approx d_a d_b$). This corresponds to the accumulation of inertial mass or canonical height.
+\end{proposition}
+
+\subsection{Mediant Arithmetic (Topological Mode)}
+This mode corresponds to the mediant operation, representing topological traversal (e.g., Stern-Brocot navigation) and low-friction exploration.
+
+\begin{definition}[Mediant Addition]
+For $A = (n_a, d_a)$ and $B = (n_b, d_b)$:
+\[
+A \oplus B = (n_a + n_b, d_a + d_b).
+\]
+\end{definition}
+
+\begin{definition}[Mediant Identity]
+The identity element for Mediant Addition is the \textbf{True Void}:
+\[
+\zeroMed = (0, 0).
+\]
+Proof: $(n, d) \oplus (0, 0) = (n + 0, d + 0) = (n, d)$.
+\end{definition}
+
+\begin{remark}[The Role of Zero]
+The distinction between $\zeroStd$ and $\zeroMed$ is fundamental. $\zeroMed$ represents a state prior to the initialization of history. $\zeroStd$ represents a state with zero magnitude but initialized history ($d=1$). Adding $\zeroStd$ via mediant addition acts as a dampener: $(n, d) \oplus (0, 1) = (n, d+1)$.
+\end{remark}
+
+\section{Fundamental Operators}
+
+We define the unary and binary operators that drive the dynamics of the system.
+
+\begin{definition}[Aggregate Transform $\eta$]
+The operator $\eta: \QExp \to \QExp$ accumulates the denominator into the numerator:
+\[
+\eta(n, d) = (n + d, n).
+\]
+This operator drives asymptotic growth and is central to the generation of continued fraction structures.
+\end{definition}
+
+\begin{definition}[Linear Transform $\lambda$]
+The operator $\lambda: \QExp \to \QExp$ increments the numerator by the denominator, preserving the denominator:
+\[
+\lambda(n, d) = (n + d, d).
+\]
+\end{definition}
+
+\begin{definition}[Reciprocal Exchange $\psi$]
+The operator $\psi$ acts on two coupled streams $A = (n_a, d_a)$ and $B = (n_b, d_b)$. It exchanges the denominator of one with the numerator of the other:
+\[
+\psi(A, B) = ((d_b, n_a), (d_a, n_b)).
+\]
+\end{definition}
+
+\begin{remark}
+The $\psi$ operator is the source of non-linearity. It couples the ``history'' (denominator) of one stream to the ``force'' (numerator) of another, enabling complex feedback loops without arithmetic reduction.
+\end{remark}
+
+\section{Vacuum Logic and Suspended States}
+
+Standard arithmetic is undefined for denominators of zero. In $\QExp$, we define a rigorous logic to handle these states without system failure.
+
+\subsection{The Constraint Vacuum}
+\begin{definition}[Constraint Vacuum]
+A state of the form $\mathcal{V}_n = (n, 0)$ with $n \neq 0$.
+\end{definition}
+
+\begin{axiom}[Conservation of Numerator]
+Information encoded in the numerator of a Constraint Vacuum cannot be destroyed by the absence of a denominator. The state $(n, 0)$ must persist until a lawful operation restores its context.
+\end{axiom}
+
+\subsection{Suspended States}
+When an operation requires a denominator that is absent (e.g., Standard Addition with a Constraint Vacuum), the operation does not evaluate. Instead, it yields a \textbf{Suspended State}.
+
+\begin{definition}[Suspended Addition]
+Let $A = (n_a, d_a)$ with $d_a \neq 0$, and $B = (n_b, 0)$. The operation $A + B$ yields the tuple:
+\[
+S = [A, B] = [(n_a, d_a), (n_b, 0)].
+\]
+The system enters a dual-state propagation mode where $A$ and $B$ evolve independently until resolved.
+\end{definition}
+
+\begin{theorem}[Resolution via $\psi$]
+A Suspended State may be resolved by the $\psi$ operator, which restores denominator context.
+\end{theorem}
+\begin{proof}
+Let $S = [(n_a, d_a), (n_b, 0)]$. Applying $\psi$ to the components:
+\[
+\psi((n_a, d_a), (n_b, 0)) = ((0, n_a), (d_a, n_b)).
+\]
+The first term $(0, n_a)$ collapses to $\zeroStd = (0, 1)$ (Numerical Vacuum). The second term $(d_a, n_b)$ is a valid pair in $\QExp$ (assuming $n_b \neq 0$). The singularity is resolved.
+\end{proof}
+
+\section{Stability Potential ($\sigma$)}
+
+We define a metric for the complexity of a state that relies solely on integer properties, avoiding continuum functions.
+
+\begin{definition}[Dyadic Depth]
+For $x \in \Z_{\neq 0}$, let $D(x)$ be the unique integer $k$ such that $2^{k-1} \le |x| < 2^k$. For $x=0$, $D(0)=0$.
+\end{definition}
+
+\begin{definition}[Stability Potential]
+The Stability Potential $\sigma$ of a state $(n, d)$ is the Dyadic Depth of its denominator:
+\[
+\sigma(n, d) = D(d).
+\]
+\end{definition}
+
+This metric quantifies the ``inertia'' of the state against change. High $\sigma$ implies a long history of interaction (Standard Arithmetic) or deep topological traversal (Mediant Arithmetic).
+
+\section{Conclusion}
+
+We have defined $\QExp$ as a rigorous algebraic structure capable of supporting complex arithmetic dynamics. By distinguishing between Standard and Mediant arithmetic, and by implementing a Vacuum Logic that conserves information during singularities, we provide a consistent foundation for the study of unreduced rational systems.
+
+\end{document}

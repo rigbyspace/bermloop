@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- STANDARD & ROBUST PREAMBLE ---
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% --- DOCUMENT GEOMETRY AND SPACING ---
+\geometry{margin=.4in}
+\setstretch{1.2}
+
+% --- THEOREM AND DEFINITION STYLES (FROM MASTER DOCUMENT) ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+% --- GLOBAL FORMATTING ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\title{\textbf{RigbySpace Electrodynamics: \\ A Discrete Derivation of Maxwellian Constraints}}
+\author{D. Veneziano}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document presents a formal derivation of the Maxwellian field constraints from the first principles of RigbySpace Dynamics. We demonstrate that the laws of electromagnetism are not fundamental postulates but emerge as necessary bookkeeping identities for the conservation of structural information in a discrete, relativistic state machine. By defining the electromagnetic field in terms of structural tension and the sources in terms of state magnitude, we derive Gauss's laws, Faraday's Law of Induction, and the Ampere-Maxwell law as direct consequences of the algebraic properties of the system's operators, particularly the Transformative Reciprocal ($\psi$). In this ontology, electromagnetic phenomena are the discrete manifestations of symplectic flux and structural torque incurred during the propagation of unreduced integer pairs.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Foundational Principles for Electrodynamics}
+
+The derivation of Maxwell's equations within RigbySpace rests upon the system's core axioms and the distinction between different propagation regimes.
+
+\begin{postulate}[Axiom of Structural Integrity]
+The unreduced integer components of a state, $(n,d)$, must be preserved in all operations. This information, particularly the Inertial Mass $d$, represents the state's causal history.
+\end{postulate}
+
+\begin{postulate}[The Vacuum State]
+The physical vacuum is the set of \textbf{Constraint Vacua} $V_c = \{(n,0) \mid n \neq 0\}$. These are characterized as wave-like states possessing preserved historical magnitude ($n$) but zero Inertial Mass ($d=0$).
+\end{postulate}
+
+\begin{axiom}[Non-Event Transition]
+Propagation through the vacuum (i.e., the evolution of a Constraint Vacuum state) occurs without the accumulation of structural history ($d$ remains 0). This renders the motion causal but without the experience of physical time.
+\end{axiom}
+
+\section{Ontological Mapping of Electrodynamic Primitives}
+
+The constituent elements of Maxwell's Equations are mapped with strict ontological correspondence to the discrete primitives of RigbySpace Dynamics.
+
+\begin{definition}[The Electric Field]
+The \textbf{Electric Field}, $E$, is identified with the \textbf{Longitudinal Structural Tension}, $\tau_L$. For a projective matter state, this is the tension $\tau = X_t Z_{t+1} - X_{t+1} Z_t$. For a linear state, it is the oriented displacement or change in magnitude, representing a force along the direction of propagation.
+\end{definition}
+
+\begin{definition}[The Magnetic Field]
+The \textbf{Magnetic Field}, $B$, is identified with the \textbf{Transverse Structural Tension}, $\tau_T$. This is the structural tension induced in a coupled channel by the application of the Transformative Reciprocal, $\psi$. It represents a force perpendicular to the primary direction of evolution.
+\end{definition}
+
+\begin{definition}[Charge Density]
+\textbf{Charge Density}, $\rho_q$, is identified with the \textbf{Magnitude Source}, $n$, of an Explicit Rational Pair. It is the fundamental source of structural entropy generation. A state with $n \neq 0$ is a source of tension.
+\end{definition}
+
+\begin{definition}[Current Density]
+\textbf{Current Density}, $J$, is identified with \textbf{Mediant Geodesic Flow}. This represents the deterministic transport of historical magnitude ($n$) along the paths of the Mediant Tree, corresponding to propagation under the $\oplus$ operator.
+\end{definition}
+
+\section{Derivation of the Maxwellian Constraints}
+
+The four Maxwell's equations emerge as distinct theorems and consequences of the axiomatic structure, reflecting the requirements for informational consistency.
+
+\subsection{Gauss's Law for Electricity: The Source Constraint}
+
+\begin{theorem}[Gauss's Law for Electricity]
+The total flux of Longitudinal Structural Tension emanating from any closed region is proportional to the total Magnitude Source (charge) contained within.
+\end{theorem}
+\begin{proof}
+Let a state $s=(n,d)$ be a source. According to the mechanics of the Matter Generators ($\boxplus$), the presence of a non-zero magnitude $n$ in an interaction leads to a growth in the total structural entropy of the system. By the Axiom of Structural Integrity, this new information cannot be lost. By the Field Constraint, this increase in entropy, sourced by $n$, must induce a corresponding structural tension ($\tau$) in the surrounding state space. The total tension flux is the aggregate measure of this response. Therefore, the total flux must be proportional to the source magnitude $n$ that necessitated it. A region with zero net magnitude source ($n=0$) cannot sustainably generate a net tension flux without violating causality (un-sourced tension).
+\end{proof}
+
+\subsection{Gauss's Law for Magnetism: The Closure Constraint}
+
+\begin{theorem}[Gauss's Law for Magnetism]
+The total flux of Transverse Structural Tension through any closed surface is identically zero.
+\end{theorem}
+\begin{proof}
+The Transverse Structural Tension (Magnetic Field) is defined as the tension induced by the $\psi$ operator. The $\psi$ operator acts on coupled states, for example $(s_A, s_B)$. Its fundamental action is to enforce an anti-symmetric relationship between the channels, such that the tension induced in one is equal and opposite to the tension induced in the other: $\tau_A(t) = - \tau_B(t)$.
+A closed surface in the discrete state space corresponds to a closed cycle of operations. For any closed cycle, the requirement of stability (Null-Homology) dictates that the aggregate tension must be bounded. Because the transverse tension is generated in perfectly anti-symmetric pairs at every step, the total sum of all transverse tensions over any region or cycle must be identically zero.
+\[ \sum_{\text{cycle}} \tau_T = \sum_{\text{cycle}} (\tau_A + \tau_B) = \sum_{\text{cycle}} (\tau_A - \tau_A) = 0. \]
+This proves that there can be no net source of transverse tension, which is the formal statement of the non-existence of magnetic monopoles.
+\end{proof}
+
+\subsection{Faraday's Law and the Ampere-Maxwell Law: The Coupling Constraints}
+
+Faraday's Law and the Ampere-Maxwell Law are not independent laws in RigbySpace but are two facets of the same underlying mechanism: the information-preserving nature of the $\psi$ operator. They are the first-order identities of this operator.
+
+\begin{theorem}[The Coupling Constraints]
+A change in the Transverse Tension (Magnetic Field) over a causal step induces a rotational Longitudinal Tension (Electric Field), and conversely.
+\end{theorem}
+\begin{proof}
+The proof follows from the definition of the Transformative Reciprocal on a coupled state. Let the state be $(s_A, s_B) = ((n_A, d_A), (n_B, d_B))$. The $\psi$ operator maps this to $((d_B, n_A), (d_A, n_B))$.
+
+\begin{enumerate}
+    \item \textbf{Faraday's Law (Induction):} Consider a change in the "magnetic" channel, $B$. This is represented by a change in its components, for instance, an increase in its Inertial Mass $d_B$. When the $\psi$ operator acts, this changed $d_B$ becomes the new magnitude $n_A'$ of the "electric" channel, $A$. This change in magnitude, $\Delta n_A = n_A' - n_A$, constitutes a Longitudinal Tension ($\tau_L$), or an Electric Field. Thus, a change in $B$ induces an $E$.
+    
+    \item \textbf{Ampere-Maxwell Law (Reciprocal Induction):} Conversely, consider a change in the "electric" channel, $A$, such as an accelerating magnitude $n_A$ (a current). When $\psi$ acts, this changing $n_A$ becomes the new Inertial Mass $d_B'$ of the "magnetic" channel, $B$. This change in Inertial Mass, $\Delta d_B = d_B' - d_B$, represents an induced Transverse Tension ($\tau_T$), or a Magnetic Field. Thus, a changing $E$ (or a current $J$) induces a $B$.
+\end{enumerate}
+
+These two effects are symmetric consequences of the single, information-swapping action of $\psi$. To maintain the Invariant Spacetime Interval, the rate of this phase-rotation (induction) must be perfectly synchronized with the rate of bit-generation (interaction). The derivation proves that the structural torque generated by the displacement in the electric channel is exactly compensated by the reciprocal flux in the magnetic channel, ensuring the arithmetic flow remains phase-locked.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=stealth]
+    % Axes
+    \draw[->, thick] (0,0) -- (6,0) node[right] {Geodesic Flow ($J$)};
+    \draw[->, thick] (0,-1) -- (0,3);
+
+    % Electric Field Vectors (Longitudinal)
+    \foreach \x in {1, 3, 5} {
+        \draw[->, blue, thick] (\x, 0) -- (\x, 2) node[above] {$\tau_E$};
+    }
+
+    % Magnetic Field Vectors (Transverse)
+    \foreach \x in {1, 3, 5} {
+        \draw[->, red, thick] (\x, 0) -- (\x-0.5, -0.866) node[below] {$\tau_B$};
+    }
+
+    % Psi operator
+    \node at (3, 2.5) [text width=8cm, align=center] {
+        The longitudinal tension ($\tau_E$, Electric Field) and transverse tension ($\tau_B$, Magnetic Field) are coupled via the $\psi$ operator, ensuring zero net drift.
+    };
+\end{tikzpicture}
+\caption{Visualization of Discrete Electromagnetic Induction. The longitudinal (electric) and transverse (magnetic) structural tensions are generated as a first-order consistency requirement to maintain the stability of the geodesic flow.}
+\end{figure}
+
+\section{Conclusion}
+
+The Maxwellian constraints are not arbitrary laws of nature but are the necessary rules of structural bookkeeping in a discrete, information-preserving universe. Gauss's Law for electricity is the law of entropy conservation from a source. Gauss's Law for magnetism is the law of cycle closure for transverse tension. Faraday's and Ampere's laws are the symmetric, time-dependent consequences of the fundamental coupling operator, $\psi$. Electromagnetic radiation is realized as a persistent, high-frequency rational oscillation that appears as a continuum field only under low-resolution observation, consistent with the Mask Postulate.
+
+\end{document}
